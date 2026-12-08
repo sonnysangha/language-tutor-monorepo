@@ -1,0 +1,28 @@
+{
+  "lessonKey": "fr.m03.request_change",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 8,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Request a change politely",
+  "objective": "Request a change politely",
+  "examplePhrase": "Est-ce que je pourrais changer ma réservation ?",
+  "englishMeaning": "Could I change my reservation?",
+  "pronunciationCue": "ehs-kuh zhuh poo-REH shahn-ZHAY mah ray-zair-vah-SYOHN",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.request_change.wav",
+    "sha256": "27e912fc66b9a861d67a126dd9743c560b566cecd8bb8cd318e1a535e462479a",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Je vois votre dossier à l’écran. Que souhaitez-vous faire ?",
+    "acceptableVariants": [
+      "Est-ce que je pourrais changer ma réservation",
+      "Je voudrais modifier ma réservation"
+    ],
+    "retryHint": "Ask politely: Est-ce que je pourrais changer ma réservation ?",
+    "completionRubric": "Hear the learner politely request a reservation change in French."
+  }
+}

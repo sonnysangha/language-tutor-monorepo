@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m02.where_to_have_order",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 2,
+  "position": 8,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say where you’ll have your order",
+  "objective": "Say where you’ll have your order",
+  "examplePhrase": "Sur place, s’il vous plaît.",
+  "englishMeaning": "For here, please.",
+  "pronunciationCue": "soor plahs, seel voo PLEH",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m02.where_to_have_order.wav",
+    "sha256": "3a0eb93c3f7967e2314636495d1b9310ffdf59e3d5a7a6181f7ef7bc846c9934",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "C’est sur place ou à emporter ?",
+    "acceptableVariants": [
+      "Sur place, s'il vous plaît",
+      "Sur place",
+      "À emporter, s'il vous plaît"
+    ],
+    "retryHint": "Answer: Sur place, s’il vous plaît.",
+    "completionRubric": "Hear the learner indicate for-here or to-go in French."
+  }
+}

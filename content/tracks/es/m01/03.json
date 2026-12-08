@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m01.ask_name",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 3,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask their name",
+  "objective": "Ask the tutor’s name",
+  "examplePhrase": "¿Cómo te llamas?",
+  "englishMeaning": "What is your name?",
+  "pronunciationCue": "KOH-moh teh YAH-mahs",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.ask_name.wav",
+    "sha256": "402742f24c6e3d38aa82201eceb8c86c8417535fc648e2ba8b223c44046f1bbf",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Hola! Pregúntame cómo me llamo.",
+    "acceptableVariants": [
+      "Cómo te llamas",
+      "Cómo se llama",
+      "Cuál es tu nombre"
+    ],
+    "retryHint": "Try asking: ¿Cómo te llamas?",
+    "completionRubric": "Hear the learner ask the tutor's name in Spanish."
+  }
+}

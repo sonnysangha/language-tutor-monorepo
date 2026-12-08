@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.ask_recommendation",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask for a recommendation",
+  "objective": "Ask for a recommendation",
+  "examplePhrase": "¿Qué recomienda?",
+  "englishMeaning": "What do you recommend?",
+  "pronunciationCue": "keh reh-koh-MYEHN-dah",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.ask_recommendation.wav",
+    "sha256": "c4f6ca4fc16d16caa156b7ccc89c853d9c4f8971ec7bbacad8373d248dccd81b",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hoy tenemos varias especialidades de la casa.",
+    "acceptableVariants": [
+      "Qué recomienda",
+      "Qué me recomienda",
+      "Qué sugiere"
+    ],
+    "retryHint": "Ask: ¿Qué recomienda?",
+    "completionRubric": "Hear the learner ask for a recommendation in Spanish."
+  }
+}

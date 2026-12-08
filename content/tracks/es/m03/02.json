@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m03.repeat_slowly",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 2,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask someone to repeat more slowly",
+  "objective": "Ask someone to repeat more slowly",
+  "examplePhrase": "¿Puede repetirlo más despacio?",
+  "englishMeaning": "Could you repeat that more slowly?",
+  "pronunciationCue": "PWEH-deh reh-peh-TEER-loh mahs dehs-PAH-syoh",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.repeat_slowly.wav",
+    "sha256": "c2aa1f575a8731c804cc6b490d68c6df7fafe7dd6715667713c6d859edf52deb",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "El tren saldrá del andén catorce tras el cambio de vía a las diecisiete y veinte.",
+    "acceptableVariants": [
+      "Puede repetirlo más despacio",
+      "Puede hablar más despacio",
+      "Repita más despacio"
+    ],
+    "retryHint": "Ask: ¿Puede repetirlo más despacio?",
+    "completionRubric": "Hear the learner politely ask the tutor to repeat more slowly in Spanish."
+  }
+}

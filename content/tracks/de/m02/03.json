@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m02.ask_menu",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 2,
+  "position": 3,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask to see the menu",
+  "objective": "Ask to see the menu",
+  "examplePhrase": "Haben Sie eine Speisekarte?",
+  "englishMeaning": "Do you have a menu?",
+  "pronunciationCue": "HAH-ben zee EYE-neh SHPY-zeh-kar-teh",
+  "referenceAudio": {
+    "file": "content/media/de/de.m02.ask_menu.wav",
+    "sha256": "2136b94de20c922cdc8769a07ee0962bef70068899470c34d9a4e6b9cb428816",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Willkommen im Café! Kann ich Ihnen helfen?",
+    "acceptableVariants": [
+      "Haben Sie eine Speisekarte",
+      "Kann ich die Karte sehen",
+      "Die Speisekarte, bitte"
+    ],
+    "retryHint": "Ask: Haben Sie eine Speisekarte?",
+    "completionRubric": "Hear the learner ask for the menu in German."
+  }
+}

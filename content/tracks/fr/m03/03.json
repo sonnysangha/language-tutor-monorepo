@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m03.clarify_misunderstanding",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 3,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Clarify a misunderstanding",
+  "objective": "Clarify a misunderstanding",
+  "examplePhrase": "Je voulais dire demain matin.",
+  "englishMeaning": "I meant tomorrow morning.",
+  "pronunciationCue": "zhuh voo-leh deer duh-MAHN mah-TAHN",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.clarify_misunderstanding.wav",
+    "sha256": "1bf90a5b93a28fef89409dee5f2550e8bf3cdb85ebe9c8b421cd1db270fc4c69",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "D’accord, je vous réserve donc pour ce soir ?",
+    "acceptableVariants": [
+      "Je voulais dire demain matin",
+      "Non, demain matin",
+      "Je parlais de demain matin"
+    ],
+    "retryHint": "Clarify with: Je voulais dire demain matin.",
+    "completionRubric": "Hear the learner clarify the misunderstanding in French."
+  }
+}

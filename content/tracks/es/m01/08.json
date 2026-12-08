@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m01.say_language",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 8,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say which language you speak",
+  "objective": "Say which language you speak",
+  "examplePhrase": "Hablo inglés.",
+  "englishMeaning": "I speak English.",
+  "pronunciationCue": "AH-bloh een-GLEHS",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.say_language.wav",
+    "sha256": "caff28420110f9d2552b8051acf0f6e21d29e780d8f51e90dda9b0a3b99783a7",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¿Qué idiomas hablas?",
+    "acceptableVariants": [
+      "Hablo inglés",
+      "Hablo español",
+      "Hablo un poco de español"
+    ],
+    "retryHint": "Say 'Hablo' followed by inglés or español.",
+    "completionRubric": "Hear the learner state a language they speak in Spanish."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "lessonKey": "de.m03.check_ticket_validity",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 3,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask whether your ticket is valid",
+  "objective": "Ask whether your ticket is valid",
+  "examplePhrase": "Gilt meine Fahrkarte auch für den nächsten Zug?",
+  "englishMeaning": "Is my ticket valid for the next train?",
+  "pronunciationCue": "gilt MY-neh FAR-kar-teh owkh foor dayn NEKH-sten tsoog",
+  "referenceAudio": {
+    "file": "content/media/de/de.m03.check_ticket_validity.wav",
+    "sha256": "d7d200e08f8c4cf95c52342447d4452b1c2d972099172aa830e87a92ed0f8dea",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Der nächste Zug fährt in dreißig Minuten ab.",
+    "acceptableVariants": [
+      "Gilt meine Fahrkarte",
+      "Ist mein Ticket gültig"
+    ],
+    "retryHint": "Ask: Gilt meine Fahrkarte auch für den nächsten Zug?",
+    "completionRubric": "Hear the learner ask if their ticket is valid for the next train in German."
+  }
+}

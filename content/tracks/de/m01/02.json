@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m01.say_name",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 1,
+  "position": 2,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say your name",
+  "objective": "State your name",
+  "examplePhrase": "Ich heiße Alex.",
+  "englishMeaning": "My name is Alex.",
+  "pronunciationCue": "ikh HIGH-seh Alex",
+  "referenceAudio": {
+    "file": "content/media/de/de.m01.say_name.wav",
+    "sha256": "be5756440eb88957a23a44812703755b1c087abdf6cc7f2064197a5b33e9b79e",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hallo! Ich heiße Lukas. Und du?",
+    "acceptableVariants": [
+      "Ich heiße",
+      "Ich bin",
+      "Mein Name ist"
+    ],
+    "retryHint": "Say 'Ich heiße' followed by your name.",
+    "completionRubric": "Hear the learner introduce themselves in German using Ich heiße <name>, Ich bin <name>, or Mein Name ist <name>."
+  }
+}

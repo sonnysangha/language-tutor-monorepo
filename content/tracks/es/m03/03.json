@@ -1,0 +1,28 @@
+{
+  "lessonKey": "es.m03.clarify_misunderstanding",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 3,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Clarify a misunderstanding",
+  "objective": "Clarify a misunderstanding",
+  "examplePhrase": "Quería decir mañana por la mañana.",
+  "englishMeaning": "I meant tomorrow morning.",
+  "pronunciationCue": "keh-REE-ah deh-SEER mah-NYAH-nah pohr lah mah-NYAH-nah",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.clarify_misunderstanding.wav",
+    "sha256": "efce89538e449323779123111b7d29ad701096c095fb2c4884dd224293830cf5",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Perfecto, ¿entonces reservo para esta noche?",
+    "acceptableVariants": [
+      "Quería decir mañana por la mañana",
+      "No, mañana por la mañana"
+    ],
+    "retryHint": "Clarify with: Quería decir mañana por la mañana.",
+    "completionRubric": "Hear the learner clarify the misunderstanding in Spanish."
+  }
+}

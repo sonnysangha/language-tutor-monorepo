@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m02.cafe_roleplay",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 2,
+  "position": 10,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Complete a café role-play",
+  "objective": "Order, answer a follow-up, and ask for the bill",
+  "examplePhrase": "Die Rechnung, bitte.",
+  "englishMeaning": "The bill, please.",
+  "pronunciationCue": "dee REKH-noong, BIH-teh",
+  "referenceAudio": {
+    "file": "content/media/de/de.m02.cafe_roleplay.wav",
+    "sha256": "1474ddd24f9c3c94ba8b36414e22487d56084c5a63425d87ca91dbb8b5300777",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hallo! Willkommen im Café. Was möchten Sie bestellen?",
+    "acceptableVariants": [
+      "Die Rechnung, bitte",
+      "Einen Kaffee, bitte",
+      "Zum Hiertrinken"
+    ],
+    "retryHint": "Order a drink, answer the follow-up, then say: Die Rechnung, bitte.",
+    "completionRubric": "Capstone: Hear the learner order a drink, answer a follow-up, and ask for the bill in German."
+  }
+}

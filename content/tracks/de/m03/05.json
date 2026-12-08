@@ -1,0 +1,28 @@
+{
+  "lessonKey": "de.m03.next_departure",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 3,
+  "position": 5,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask about the next departure",
+  "objective": "Ask about the next departure",
+  "examplePhrase": "Wann fährt der nächste Zug?",
+  "englishMeaning": "What time does the next train leave?",
+  "pronunciationCue": "vahn fairt dair NEKH-steh tsoog",
+  "referenceAudio": {
+    "file": "content/media/de/de.m03.next_departure.wav",
+    "sha256": "65476c3e758869ecc97e7e44b2546f3280571c4f7238f28170a1799b43b996c6",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Ich schaue nach den nächsten Abfahrten für Sie.",
+    "acceptableVariants": [
+      "Wann fährt der nächste Zug",
+      "Um wie viel Uhr fährt der nächste Zug"
+    ],
+    "retryHint": "Ask: Wann fährt der nächste Zug?",
+    "completionRubric": "Hear the learner ask about the next train departure in German."
+  }
+}

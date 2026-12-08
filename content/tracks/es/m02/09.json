@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.pay_by_card",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 9,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask to pay by card",
+  "objective": "Ask to pay by card",
+  "examplePhrase": "¿Puedo pagar con tarjeta?",
+  "englishMeaning": "Can I pay by card?",
+  "pronunciationCue": "PWEH-doh pah-GAHR kohn tahr-HEH-tah",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.pay_by_card.wav",
+    "sha256": "0ec9239f114980719f2002b1cee8db00bea754e3d57f08bf18573a073224140e",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Son cuatro euros con cincuenta.",
+    "acceptableVariants": [
+      "Puedo pagar con tarjeta",
+      "Aceptan tarjeta",
+      "Con tarjeta, por favor"
+    ],
+    "retryHint": "Ask: ¿Puedo pagar con tarjeta?",
+    "completionRubric": "Hear the learner ask to pay by card in Spanish."
+  }
+}

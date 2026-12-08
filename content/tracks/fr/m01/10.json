@@ -1,0 +1,30 @@
+{
+  "lessonKey": "fr.m01.meet_someone",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 1,
+  "position": 10,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Meet someone",
+  "objective": "Greet, introduce yourself, and ask a question",
+  "examplePhrase": "Bonjour ! Je m’appelle Alex. Et toi ?",
+  "englishMeaning": "Hello! My name is Alex. And you?",
+  "pronunciationCue": "bohn-ZHOOR, zhuh mah-PEL Alex, eh twah",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m01.meet_someone.wav",
+    "sha256": "9f130c6c8cb423d96e37d6ccb03a77d0e01f4c8099e60fbf7b38c943ac6b3003",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour ! On ne se connaît pas encore.",
+    "acceptableVariants": [
+      "Bonjour, je m'appelle",
+      "Salut, je m'appelle",
+      "Et toi",
+      "Comment tu t'appelles"
+    ],
+    "retryHint": "Combine a greeting, 'Je m’appelle ...', and a question like 'Et toi ?'.",
+    "completionRubric": "Capstone: Hear the learner greet, introduce themselves, and ask a follow-up question in French."
+  }
+}

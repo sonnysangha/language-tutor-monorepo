@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m01.ask_origin",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask where someone is from",
+  "objective": "Ask where someone is from",
+  "examplePhrase": "¿De dónde eres?",
+  "englishMeaning": "Where are you from?",
+  "pronunciationCue": "deh DOHN-deh EH-rehs",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.ask_origin.wav",
+    "sha256": "eac6b765668b04272b34ee8197dcb091491da0171cc8bad6d742cc4aca285708",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Me encanta viajar! Pregúntame de dónde soy.",
+    "acceptableVariants": [
+      "De dónde eres",
+      "De dónde es",
+      "De dónde vienes"
+    ],
+    "retryHint": "Try asking: ¿De dónde eres?",
+    "completionRubric": "Hear the learner ask where the tutor is from in Spanish."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m01.ask_origin",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 1,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask where someone is from",
+  "objective": "Ask where someone is from",
+  "examplePhrase": "Tu viens d’où ?",
+  "englishMeaning": "Where are you from?",
+  "pronunciationCue": "too vyahn DOO",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m01.ask_origin.wav",
+    "sha256": "3d515600d3e6b6e58afe0dfa9487c8423f8bc3a4ec7e0281329e6f1d5f275fa3",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "J’adore voyager ! Demande-moi d’où je viens.",
+    "acceptableVariants": [
+      "Tu viens d'où",
+      "D'où viens-tu",
+      "Vous venez d'où"
+    ],
+    "retryHint": "Try asking: Tu viens d’où ?",
+    "completionRubric": "Hear the learner ask where the tutor is from in French."
+  }
+}

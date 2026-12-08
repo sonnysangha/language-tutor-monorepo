@@ -1,0 +1,30 @@
+{
+  "lessonKey": "fr.m01.hello",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 1,
+  "position": 1,
+  "accessTier": "free",
+  "publishState": "published",
+  "title": "Say hello",
+  "objective": "Greet the tutor",
+  "examplePhrase": "Bonjour !",
+  "englishMeaning": "Hello!",
+  "pronunciationCue": "bohn-ZHOOR",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m01.hello.wav",
+    "sha256": "36764b2a3300910f69eeb6f2366806f41842af3ce04101b0c4e667b1e51230ac",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour !",
+    "acceptableVariants": [
+      "Bonjour",
+      "Salut",
+      "Bonsoir"
+    ],
+    "retryHint": "Try saying bonjour, then repeat the phrase once.",
+    "completionRubric": "Hear a recognizable French greeting. Accept bonjour and appropriate equivalents such as salut. If a learner says hello in English, model bonjour and invite another try. Acknowledgments and silence do not meet the tutor's criterion.",
+    "feedbackGuidance": "Nice. Try saying the two parts together: bon-jour."
+  }
+}

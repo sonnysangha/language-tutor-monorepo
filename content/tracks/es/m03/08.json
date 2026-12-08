@@ -1,0 +1,28 @@
+{
+  "lessonKey": "es.m03.request_change",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 8,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Request a change politely",
+  "objective": "Request a change politely",
+  "examplePhrase": "¿Podría cambiar mi reserva?",
+  "englishMeaning": "Could I change my reservation?",
+  "pronunciationCue": "poh-DREE-ah kahm-BYAHR mee reh-SEHR-vah",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.request_change.wav",
+    "sha256": "00d739a4507e94c37c31d94a45034416efd2c941e51bd88e17717207f33d37b2",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Tengo su reserva en pantalla. ¿Qué le gustaría hacer?",
+    "acceptableVariants": [
+      "Podría cambiar mi reserva",
+      "Quisiera modificar mi reserva"
+    ],
+    "retryHint": "Ask politely: ¿Podría cambiar mi reserva?",
+    "completionRubric": "Hear the learner politely request a reservation change in Spanish."
+  }
+}

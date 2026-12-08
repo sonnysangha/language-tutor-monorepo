@@ -1,0 +1,28 @@
+{
+  "lessonKey": "es.m03.confirm_new_plan",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 9,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Repeat the new plan back to confirm",
+  "objective": "Repeat the new plan back to confirm",
+  "examplePhrase": "Si he entendido bien, tengo que hacer transbordo en Madrid.",
+  "englishMeaning": "If I understood correctly, I need to transfer in Lyon / Cologne / Madrid.",
+  "pronunciationCue": "see eh ehn-tehn-DEE-doh byehn, TEHN-goh keh ah-SEHR trahns-BOHR-doh ehn mah-DREED",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.confirm_new_plan.wav",
+    "sha256": "79bc592a850dc0935987ef02e167ad406473787facbcf9fa7694da06f61499e1",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Su nuevo tren sale a las quince horas con transbordo en Madrid.",
+    "acceptableVariants": [
+      "Si he entendido bien",
+      "Tengo que hacer transbordo en Madrid"
+    ],
+    "retryHint": "Confirm with: Si he entendido bien, tengo que hacer transbordo en Madrid.",
+    "completionRubric": "Hear the learner repeat back and confirm the new transfer plan in Spanish."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m02.where_to_have_order",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 2,
+  "position": 8,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say where you’ll have your order",
+  "objective": "Say where you’ll have your order",
+  "examplePhrase": "Zum Hiertrinken, bitte.",
+  "englishMeaning": "For here, please.",
+  "pronunciationCue": "tsoom HEER-tring-ken, BIH-teh",
+  "referenceAudio": {
+    "file": "content/media/de/de.m02.where_to_have_order.wav",
+    "sha256": "1eec17a0ac13fa06f1d24b654b3efd8f8a0e9f9debf839af406d2c8572863171",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Zum Hiertrinken oder zum Mitnehmen?",
+    "acceptableVariants": [
+      "Zum Hiertrinken, bitte",
+      "Hier, bitte",
+      "Zum Mitnehmen, bitte"
+    ],
+    "retryHint": "Answer: Zum Hiertrinken, bitte.",
+    "completionRubric": "Hear the learner indicate for-here or to-go in German."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "lessonKey": "de.m03.missed_connection",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 3,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Explain why you missed a connection",
+  "objective": "Explain why you missed a connection",
+  "examplePhrase": "Ich habe meinen Anschluss verpasst, weil mein Zug Verspätung hatte.",
+  "englishMeaning": "I missed my connection because my train was delayed.",
+  "pronunciationCue": "ikh HAH-beh MY-nen AHN-shlooss fair-PAHST, vyle myn tsoog fair-SHPAY-toong HAH-teh",
+  "referenceAudio": {
+    "file": "content/media/de/de.m03.missed_connection.wav",
+    "sha256": "40f19bc518c37b151e0897f9568c487494de5c0b62a9d768d272924809867d7d",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Was ist auf Ihrer Reise passiert?",
+    "acceptableVariants": [
+      "Ich habe meinen Anschluss verpasst",
+      "Mein Zug hatte Verspätung"
+    ],
+    "retryHint": "Explain: Ich habe meinen Anschluss verpasst, weil mein Zug Verspätung hatte.",
+    "completionRubric": "Hear the learner explain they missed a connection due to a delayed train in German."
+  }
+}

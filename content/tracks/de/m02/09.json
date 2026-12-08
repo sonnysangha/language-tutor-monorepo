@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m02.pay_by_card",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 2,
+  "position": 9,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask to pay by card",
+  "objective": "Ask to pay by card",
+  "examplePhrase": "Kann ich mit Karte zahlen?",
+  "englishMeaning": "Can I pay by card?",
+  "pronunciationCue": "kahn ikh mit KAR-teh TSAH-len",
+  "referenceAudio": {
+    "file": "content/media/de/de.m02.pay_by_card.wav",
+    "sha256": "ef63606324aad792b88a49f4aa1aad7d56cc714de3c3fbd40967bf8e7f98adce",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Das macht vier Euro fünfzig.",
+    "acceptableVariants": [
+      "Kann ich mit Karte zahlen",
+      "Geht Kartenzahlung",
+      "Mit Karte, bitte"
+    ],
+    "retryHint": "Ask: Kann ich mit Karte zahlen?",
+    "completionRubric": "Hear the learner ask to pay by card in German."
+  }
+}

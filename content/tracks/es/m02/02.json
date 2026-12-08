@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.ask_price",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 2,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask for the price",
+  "objective": "Ask for the price",
+  "examplePhrase": "¿Cuánto cuesta?",
+  "englishMeaning": "How much does that cost?",
+  "pronunciationCue": "KWAHN-toh KWEHS-tah",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.ask_price.wav",
+    "sha256": "a1e0237652e92ab31345765232b5614342148c08a20a13deb4a42e9c79bd6311",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Aquí tiene nuestro cruasán recién hecho!",
+    "acceptableVariants": [
+      "Cuánto cuesta",
+      "Cuánto es",
+      "Qué precio tiene"
+    ],
+    "retryHint": "Ask: ¿Cuánto cuesta?",
+    "completionRubric": "Hear the learner ask for the price in Spanish."
+  }
+}

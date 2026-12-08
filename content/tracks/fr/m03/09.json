@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m03.confirm_new_plan",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 9,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Repeat the new plan back to confirm",
+  "objective": "Repeat the new plan back to confirm",
+  "examplePhrase": "Si j’ai bien compris, je dois changer à Lyon.",
+  "englishMeaning": "If I understood correctly, I need to transfer in Lyon / Cologne / Madrid.",
+  "pronunciationCue": "see zhay byahn kohm-PREE, zhuh dwah shahn-ZHAY ah lee-OHN",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.confirm_new_plan.wav",
+    "sha256": "29d38871a07923e2ebae6107a5104989b288e6e0ea50b77a895d7659f585bee8",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Votre nouveau train part à quinze heures avec une correspondance à Lyon.",
+    "acceptableVariants": [
+      "Si j'ai bien compris",
+      "Je dois changer à Lyon",
+      "Donc je change à Lyon"
+    ],
+    "retryHint": "Confirm with: Si j’ai bien compris, je dois changer à Lyon.",
+    "completionRubric": "Hear the learner repeat back and confirm the new transfer plan in French."
+  }
+}

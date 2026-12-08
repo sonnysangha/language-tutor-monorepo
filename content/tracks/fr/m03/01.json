@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m03.describe_problem",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 1,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Describe a problem and ask for help",
+  "objective": "Describe a problem and ask for help",
+  "examplePhrase": "J’ai perdu mon sac. Vous pouvez m’aider ?",
+  "englishMeaning": "I lost my bag. Can you help me?",
+  "pronunciationCue": "zhay pair-DOO mohn sahk. voo poo-VAY may-DAY",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.describe_problem.wav",
+    "sha256": "51012a7118eacf2068fc563d805222d4222d2222ecfc0c2a34410b6cbb060b4e",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour, bureau d’information. Comment puis-je vous aider ?",
+    "acceptableVariants": [
+      "J'ai perdu mon sac",
+      "Vous pouvez m'aider",
+      "Pouvez-vous m'aider"
+    ],
+    "retryHint": "Explain the problem and ask: Vous pouvez m’aider ?",
+    "completionRubric": "Hear the learner describe a travel problem and ask for help in French."
+  }
+}

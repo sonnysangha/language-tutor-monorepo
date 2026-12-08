@@ -1,0 +1,30 @@
+{
+  "lessonKey": "es.m01.hello",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 1,
+  "accessTier": "free",
+  "publishState": "published",
+  "title": "Say hello",
+  "objective": "Greet the tutor",
+  "examplePhrase": "¡Hola!",
+  "englishMeaning": "Hello!",
+  "pronunciationCue": "OH-lah (silent h)",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.hello.wav",
+    "sha256": "f2e10c824ca5e31afb79e8aa18caebee090563b465ea20fd01e4538b47810998",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Hola!",
+    "acceptableVariants": [
+      "Hola",
+      "Buenos días",
+      "Buenas tardes"
+    ],
+    "retryHint": "Try saying Hola — remember the 'h' is silent.",
+    "completionRubric": "Hear a recognizable Spanish greeting such as Hola or Buenos días. Do not accept English hello, silence, or filler.",
+    "feedbackGuidance": "Nice! Keep the h completely silent: OH-lah."
+  }
+}

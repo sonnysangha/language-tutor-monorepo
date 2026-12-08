@@ -1,0 +1,30 @@
+{
+  "lessonKey": "fr.m01.reply_how_you_are",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 1,
+  "position": 5,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Reply how you are",
+  "objective": "Reply when asked how you are",
+  "examplePhrase": "Ça va bien, merci.",
+  "englishMeaning": "I’m doing well, thank you.",
+  "pronunciationCue": "sah vah byahn, mehr-SEE",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m01.reply_how_you_are.wav",
+    "sha256": "89e5e808e4a68ecc7ccef4a0ccff17b253a771c6295f9b1c32fd2f062c0aae0e",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour ! Ça va ?",
+    "acceptableVariants": [
+      "Ça va bien",
+      "Très bien, merci",
+      "Ça va, merci",
+      "Bien, merci"
+    ],
+    "retryHint": "Reply with: Ça va bien, merci.",
+    "completionRubric": "Hear a polite French response stating how they are doing."
+  }
+}

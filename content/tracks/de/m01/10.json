@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m01.meet_someone",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 1,
+  "position": 10,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Meet someone",
+  "objective": "Greet, introduce yourself, and ask a question",
+  "examplePhrase": "Hallo! Ich heiße Alex. Und du?",
+  "englishMeaning": "Hello! My name is Alex. And you?",
+  "pronunciationCue": "HAH-loh, ikh HIGH-seh Alex, oont doo",
+  "referenceAudio": {
+    "file": "content/media/de/de.m01.meet_someone.wav",
+    "sha256": "28e8c4d00b659e26c3dbd74b1c48d4fc3b57168d15c45dd5789386d7b50bc2c3",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hallo! Wir kennen uns noch nicht.",
+    "acceptableVariants": [
+      "Hallo, ich heiße",
+      "Und du",
+      "Wie heißt du"
+    ],
+    "retryHint": "Combine Hallo, 'Ich heiße ...', and 'Und du?' or 'Wie heißt du?'.",
+    "completionRubric": "Capstone: Hear the learner greet, introduce themselves, and ask a follow-up question in German."
+  }
+}

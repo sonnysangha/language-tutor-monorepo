@@ -1,0 +1,28 @@
+{
+  "lessonKey": "fr.m03.next_departure",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 5,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask about the next departure",
+  "objective": "Ask about the next departure",
+  "examplePhrase": "À quelle heure part le prochain train ?",
+  "englishMeaning": "What time does the next train leave?",
+  "pronunciationCue": "ah kehl uhr pahr luh proh-SHAHN trahn",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.next_departure.wav",
+    "sha256": "f5c4dec6f4151db10e48bbee105d574c2bb4bbda4ea5a341854bf725d2d3d127",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Je regarde les prochains départs pour vous.",
+    "acceptableVariants": [
+      "À quelle heure part le prochain train",
+      "Quand part le prochain train"
+    ],
+    "retryHint": "Ask: À quelle heure part le prochain train ?",
+    "completionRubric": "Hear the learner ask about the next train departure in French."
+  }
+}

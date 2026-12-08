@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m02.check_ingredient",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 2,
+  "position": 6,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Check an ingredient",
+  "objective": "Check an ingredient",
+  "examplePhrase": "Il y a du lait dedans ?",
+  "englishMeaning": "Is there milk in it?",
+  "pronunciationCue": "eel yah doo leh duh-DAHN",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m02.check_ingredient.wav",
+    "sha256": "2444b81f7cea522f44d2a0d1641b0d192c2f155b6905ed6eb3cd3fdc04a7d774",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Je peux vous préparer notre boisson maison.",
+    "acceptableVariants": [
+      "Il y a du lait dedans",
+      "Est-ce qu'il y a du lait",
+      "Ça contient du lait"
+    ],
+    "retryHint": "Ask: Il y a du lait dedans ?",
+    "completionRubric": "Hear the learner check for an ingredient in French."
+  }
+}

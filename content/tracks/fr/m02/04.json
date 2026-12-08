@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m02.ask_recommendation",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 2,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask for a recommendation",
+  "objective": "Ask for a recommendation",
+  "examplePhrase": "Qu’est-ce que vous recommandez ?",
+  "englishMeaning": "What do you recommend?",
+  "pronunciationCue": "kehs-kuh voo ruh-koh-mahn-DAY",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m02.ask_recommendation.wav",
+    "sha256": "88c7057310848c9cc79e07555f6a9a52090ed77138f4bc25e280caae86002b85",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Nous avons plusieurs spécialités aujourd’hui.",
+    "acceptableVariants": [
+      "Qu'est-ce que vous recommandez",
+      "Vous recommandez quoi",
+      "Que me conseillez-vous"
+    ],
+    "retryHint": "Ask: Qu’est-ce que vous recommandez ?",
+    "completionRubric": "Hear the learner ask for a recommendation in French."
+  }
+}

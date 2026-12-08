@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m02.ask_menu",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 2,
+  "position": 3,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask to see the menu",
+  "objective": "Ask to see the menu",
+  "examplePhrase": "Vous avez un menu ?",
+  "englishMeaning": "Do you have a menu?",
+  "pronunciationCue": "voo zah-VAY uhn muh-NOO",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m02.ask_menu.wav",
+    "sha256": "a69ed4104561a4a5e5a7d39a7ce63741606f7da9f80b76c996df02d9135411ef",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bienvenue au café ! Je peux vous aider ?",
+    "acceptableVariants": [
+      "Vous avez un menu",
+      "Vous avez la carte",
+      "Je peux voir le menu"
+    ],
+    "retryHint": "Ask: Vous avez un menu ? or Vous avez la carte ?",
+    "completionRubric": "Hear the learner ask for the menu in French."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m02.check_ingredient",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 2,
+  "position": 6,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Check an ingredient",
+  "objective": "Check an ingredient",
+  "examplePhrase": "Ist da Milch drin?",
+  "englishMeaning": "Is there milk in it?",
+  "pronunciationCue": "ist dah milkh drin",
+  "referenceAudio": {
+    "file": "content/media/de/de.m02.check_ingredient.wav",
+    "sha256": "03b98f1ae530528deab1619f8ec09d451beb4bd7ec7155f4d6e171479892992c",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Ich mache Ihnen gern unser Hausgetränk.",
+    "acceptableVariants": [
+      "Ist da Milch drin",
+      "Enthält das Milch",
+      "Ist Milch darin"
+    ],
+    "retryHint": "Ask: Ist da Milch drin?",
+    "completionRubric": "Hear the learner check for an ingredient in German."
+  }
+}

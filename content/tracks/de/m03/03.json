@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m03.clarify_misunderstanding",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 3,
+  "position": 3,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Clarify a misunderstanding",
+  "objective": "Clarify a misunderstanding",
+  "examplePhrase": "Ich meinte morgen früh.",
+  "englishMeaning": "I meant tomorrow morning.",
+  "pronunciationCue": "ikh MYN-teh MOR-gen froo",
+  "referenceAudio": {
+    "file": "content/media/de/de.m03.clarify_misunderstanding.wav",
+    "sha256": "bff12c8fbbd36bf5148679f28db6add482060b26ad2848d85d73d436e5cee187",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "In Ordnung, dann buche ich für heute Abend?",
+    "acceptableVariants": [
+      "Ich meinte morgen früh",
+      "Nein, morgen früh",
+      "Ich meinte morgen Vormittag"
+    ],
+    "retryHint": "Clarify with: Ich meinte morgen früh.",
+    "completionRubric": "Hear the learner clarify the misunderstanding in German."
+  }
+}

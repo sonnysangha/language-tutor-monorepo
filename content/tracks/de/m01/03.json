@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m01.ask_name",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 1,
+  "position": 3,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask their name",
+  "objective": "Ask the tutor’s name",
+  "examplePhrase": "Wie heißt du?",
+  "englishMeaning": "What is your name?",
+  "pronunciationCue": "vee HIGHST doo",
+  "referenceAudio": {
+    "file": "content/media/de/de.m01.ask_name.wav",
+    "sha256": "b7adf91e102cedfebf728c8716911d2e9d5cf622c73ec16bc81d9ee45610ad4c",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hallo! Frag mich gern nach meinem Namen.",
+    "acceptableVariants": [
+      "Wie heißt du",
+      "Wie heißen Sie",
+      "Wie ist dein Name"
+    ],
+    "retryHint": "Try asking: Wie heißt du?",
+    "completionRubric": "Hear the learner ask the tutor's name in German."
+  }
+}

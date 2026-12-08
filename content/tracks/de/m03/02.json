@@ -1,0 +1,28 @@
+{
+  "lessonKey": "de.m03.repeat_slowly",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 3,
+  "position": 2,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask someone to repeat more slowly",
+  "objective": "Ask someone to repeat more slowly",
+  "examplePhrase": "Können Sie das langsamer wiederholen?",
+  "englishMeaning": "Could you repeat that more slowly?",
+  "pronunciationCue": "KUH-nen zee dahs LAHNG-zah-mer vee-der-HOH-len",
+  "referenceAudio": {
+    "file": "content/media/de/de.m03.repeat_slowly.wav",
+    "sha256": "46c94e415c23e9951e4ad2f1332521e464764a3b3cbeb05ed062b11f2cb40292",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Der Zug fährt heute von Gleis vierzehn nach dem Gleiswechsel um siebzehn Uhr zwanzig ab.",
+    "acceptableVariants": [
+      "Können Sie das langsamer wiederholen",
+      "Könnten Sie langsamer sprechen"
+    ],
+    "retryHint": "Ask: Können Sie das langsamer wiederholen?",
+    "completionRubric": "Hear the learner politely ask the tutor to repeat more slowly in German."
+  }
+}

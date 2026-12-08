@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m02.order_drink",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 2,
+  "position": 1,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Order a drink politely",
+  "objective": "Order a drink politely",
+  "examplePhrase": "Einen Kaffee, bitte.",
+  "englishMeaning": "A coffee, please.",
+  "pronunciationCue": "EYE-nen KAH-feh, BIH-teh",
+  "referenceAudio": {
+    "file": "content/media/de/de.m02.order_drink.wav",
+    "sha256": "5f286de1f4eb2818d3ebdaf6ca8e24ec2276273435b8732338a4cf355cbd1ad7",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hallo! Was darf es sein?",
+    "acceptableVariants": [
+      "Einen Kaffee, bitte",
+      "Ich hätte gern einen Kaffee",
+      "Einen Tee, bitte"
+    ],
+    "retryHint": "Order politely using 'bitte'.",
+    "completionRubric": "Hear the learner politely order a drink in German."
+  }
+}

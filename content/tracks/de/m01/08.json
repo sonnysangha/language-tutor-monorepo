@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m01.say_language",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 1,
+  "position": 8,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say which language you speak",
+  "objective": "Say which language you speak",
+  "examplePhrase": "Ich spreche Englisch.",
+  "englishMeaning": "I speak English.",
+  "pronunciationCue": "ikh SHPREH-kheh EHNG-lish",
+  "referenceAudio": {
+    "file": "content/media/de/de.m01.say_language.wav",
+    "sha256": "83c842fea61e06bd8fff6c7a3f5f4f37332c39b6157bbefcf5c9e82e16341eb8",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Welche Sprachen sprichst du?",
+    "acceptableVariants": [
+      "Ich spreche Englisch",
+      "Ich spreche Deutsch",
+      "Ich spreche ein bisschen Deutsch"
+    ],
+    "retryHint": "Say 'Ich spreche' followed by Englisch or Deutsch.",
+    "completionRubric": "Hear the learner state a language they speak in German."
+  }
+}

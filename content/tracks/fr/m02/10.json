@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m02.cafe_roleplay",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 2,
+  "position": 10,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Complete a café role-play",
+  "objective": "Order, answer a follow-up, and ask for the bill",
+  "examplePhrase": "L’addition, s’il vous plaît.",
+  "englishMeaning": "The bill, please.",
+  "pronunciationCue": "lah-dee-SYOHN, seel voo PLEH",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m02.cafe_roleplay.wav",
+    "sha256": "ede0d89586bd7ae5abbce9eb8dea93b25843ff7375c2d93f4c2c4b76e8ddd93c",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour ! Bienvenue au café. Que souhaitez-vous commander ?",
+    "acceptableVariants": [
+      "L'addition, s'il vous plaît",
+      "Un café, s'il vous plaît",
+      "Sur place"
+    ],
+    "retryHint": "Order a drink, answer the server's question, then ask: L’addition, s’il vous plaît.",
+    "completionRubric": "Capstone: Hear the learner order a drink, answer a follow-up (e.g. size or for-here), and ask for the bill in French."
+  }
+}

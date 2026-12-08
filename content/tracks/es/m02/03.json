@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.ask_menu",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 3,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask to see the menu",
+  "objective": "Ask to see the menu",
+  "examplePhrase": "¿Tiene un menú?",
+  "englishMeaning": "Do you have a menu?",
+  "pronunciationCue": "TYEH-neh oon meh-NOO",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.ask_menu.wav",
+    "sha256": "c2ab4ab2557244cbe276bb03d89fec9f66ec2a9c2ead5009783cf36afd93f98e",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Bienvenido al café! ¿En qué puedo ayudarle?",
+    "acceptableVariants": [
+      "Tiene un menú",
+      "Tiene la carta",
+      "Puedo ver el menú"
+    ],
+    "retryHint": "Ask: ¿Tiene un menú? or ¿Tiene la carta?",
+    "completionRubric": "Hear the learner ask for the menu in Spanish."
+  }
+}

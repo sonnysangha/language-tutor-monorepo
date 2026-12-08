@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m02.pay_by_card",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 2,
+  "position": 9,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask to pay by card",
+  "objective": "Ask to pay by card",
+  "examplePhrase": "Je peux payer par carte ?",
+  "englishMeaning": "Can I pay by card?",
+  "pronunciationCue": "zhuh puh pay-YAY pahr kahrt",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m02.pay_by_card.wav",
+    "sha256": "aba07c39e110edecf2420e5b47fee81ee59082c1723804b636c640dd9c5cad93",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Cela fait quatre euros cinquante.",
+    "acceptableVariants": [
+      "Je peux payer par carte",
+      "Vous acceptez la carte",
+      "Par carte, s'il vous plaît"
+    ],
+    "retryHint": "Ask: Je peux payer par carte ?",
+    "completionRubric": "Hear the learner ask to pay by card in French."
+  }
+}

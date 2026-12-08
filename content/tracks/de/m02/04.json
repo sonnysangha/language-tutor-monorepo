@@ -1,0 +1,28 @@
+{
+  "lessonKey": "de.m02.ask_recommendation",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 2,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask for a recommendation",
+  "objective": "Ask for a recommendation",
+  "examplePhrase": "Was empfehlen Sie?",
+  "englishMeaning": "What do you recommend?",
+  "pronunciationCue": "vahs ehm-PFAY-len zee",
+  "referenceAudio": {
+    "file": "content/media/de/de.m02.ask_recommendation.wav",
+    "sha256": "049200b66f3716ebc08a1f748e9265ef655c8c2f7034de0152985b8da7597bed",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Wir haben heute viele Spezialitäten.",
+    "acceptableVariants": [
+      "Was empfehlen Sie",
+      "Was können Sie empfehlen"
+    ],
+    "retryHint": "Ask: Was empfehlen Sie?",
+    "completionRubric": "Hear the learner ask for a recommendation in German."
+  }
+}

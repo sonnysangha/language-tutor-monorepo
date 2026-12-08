@@ -1,0 +1,30 @@
+{
+  "lessonKey": "es.m01.say_goodbye",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 9,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say goodbye",
+  "objective": "Say goodbye",
+  "examplePhrase": "¡Hasta luego!",
+  "englishMeaning": "Goodbye!",
+  "pronunciationCue": "AH-stah LWEH-goh",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.say_goodbye.wav",
+    "sha256": "6d687b04ef81b14aac9945aaf37445ae3b8b351e954a9952498d1048d3f36221",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Gracias por hablar conmigo! ¡Nos vemos!",
+    "acceptableVariants": [
+      "Hasta luego",
+      "Adiós",
+      "Nos vemos",
+      "Chao"
+    ],
+    "retryHint": "Try saying: ¡Hasta luego!",
+    "completionRubric": "Hear a recognizable Spanish farewell."
+  }
+}

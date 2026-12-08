@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.choose_drink",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Choose between two drinks",
+  "objective": "Choose between two drinks",
+  "examplePhrase": "Prefiero el té.",
+  "englishMeaning": "I prefer tea.",
+  "pronunciationCue": "preh-FYEH-roh ehl teh",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.choose_drink.wav",
+    "sha256": "88dedf2740259f52424215e227d9180c75055ce1e3483512e9ee0f1317dd8a93",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¿Prefiere café o té?",
+    "acceptableVariants": [
+      "Prefiero el té",
+      "Prefiero el café",
+      "Me quedo con el té"
+    ],
+    "retryHint": "Say: Prefiero el té.",
+    "completionRubric": "Hear the learner state a preference between drinks in Spanish."
+  }
+}

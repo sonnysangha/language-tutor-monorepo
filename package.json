@@ -1,0 +1,35 @@
+{
+  "name": "language-tutor-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.1.2",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=@language-tutor/web",
+    "dev:mobile": "turbo run dev --filter=@language-tutor/mobile",
+    "dev:voice": "turbo run dev --filter=@language-tutor/voice",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "pnpm run validate:catalog && turbo run test",
+    "validate:catalog": "pnpm exec tsx scripts/validate-catalog.ts",
+    "seed:catalog": "pnpm exec tsx scripts/seed-catalog.ts",
+    "convex:dev": "pnpm exec convex dev",
+    "convex:codegen": "pnpm exec convex codegen",
+    "convex:push": "pnpm exec convex dev --once"
+  },
+  "dependencies": {
+    "@clerk/backend": "3.36.2",
+    "convex": "1.31.2",
+    "zod": "4.1.12"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "5.0.0",
+    "@types/node": "22.18.13",
+    "convex-test": "0.0.40",
+    "tsx": "4.20.6",
+    "turbo": "^2.5.4",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

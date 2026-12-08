@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m03.travel_roleplay",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 10,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Complete a travel role-play",
+  "objective": "Explain a missed train, handle a follow-up, confirm an alternative",
+  "examplePhrase": "J’ai raté mon train. Je peux prendre le suivant ?",
+  "englishMeaning": "I missed my train. Can I take the next one?",
+  "pronunciationCue": "zhay rah-TAY mohn trahn. zhuh puh prahn-druh luh swee-VAHN",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.travel_roleplay.wav",
+    "sha256": "2baceacff49df53ad3f26bbbefe8bd713a081140774438d43bd60f94034e3796",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour, guichet SNCF. En quoi puis-je vous aider ?",
+    "acceptableVariants": [
+      "J'ai raté mon train",
+      "Je peux prendre le suivant",
+      "Si j'ai bien compris"
+    ],
+    "retryHint": "Explain you missed your train, ask about the next one, and confirm the agent's new itinerary.",
+    "completionRubric": "Capstone: Hear the learner explain a missed train, handle a follow-up question, and confirm the alternative plan in French."
+  }
+}

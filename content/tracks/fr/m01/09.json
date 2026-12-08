@@ -1,0 +1,30 @@
+{
+  "lessonKey": "fr.m01.say_goodbye",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 1,
+  "position": 9,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say goodbye",
+  "objective": "Say goodbye",
+  "examplePhrase": "Au revoir !",
+  "englishMeaning": "Goodbye!",
+  "pronunciationCue": "oh ruh-VWAHR",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m01.say_goodbye.wav",
+    "sha256": "104dd24c4a61a750cf42eff75e7aaba8ea0f9f3d7fd8ba3b678efd4af7610522",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Merci pour cette conversation ! À bientôt !",
+    "acceptableVariants": [
+      "Au revoir",
+      "À bientôt",
+      "Salut",
+      "Bonne journée"
+    ],
+    "retryHint": "Try saying: Au revoir !",
+    "completionRubric": "Hear a recognizable French farewell."
+  }
+}

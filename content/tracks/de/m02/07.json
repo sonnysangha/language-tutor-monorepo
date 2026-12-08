@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m02.choose_drink",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 2,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Choose between two drinks",
+  "objective": "Choose between two drinks",
+  "examplePhrase": "Ich nehme lieber Tee.",
+  "englishMeaning": "I prefer tea.",
+  "pronunciationCue": "ikh NAY-meh LEE-ber tay",
+  "referenceAudio": {
+    "file": "content/media/de/de.m02.choose_drink.wav",
+    "sha256": "dd83d2abbe822a6bf393ae8b40057e3e6ce8f162200b2c32e40625ba6354fda6",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Möchten Sie lieber Kaffee oder Tee?",
+    "acceptableVariants": [
+      "Ich nehme lieber Tee",
+      "Ich nehme lieber Kaffee",
+      "Lieber Tee, bitte"
+    ],
+    "retryHint": "Say: Ich nehme lieber Tee.",
+    "completionRubric": "Hear the learner state a preference between drinks in German."
+  }
+}

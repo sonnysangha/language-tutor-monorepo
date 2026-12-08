@@ -1,0 +1,452 @@
+{
+  "fr.m01.hello": {
+    "file": "content/media/fr/fr.m01.hello.wav",
+    "sha256": "36764b2a3300910f69eeb6f2366806f41842af3ce04101b0c4e667b1e51230ac",
+    "bytes": 49890
+  },
+  "fr.m01.say_name": {
+    "file": "content/media/fr/fr.m01.say_name.wav",
+    "sha256": "936a83967ac7e9ff286c7028cdbb2eecb254d841693606b93a5b2c851234475b",
+    "bytes": 65736
+  },
+  "fr.m01.ask_name": {
+    "file": "content/media/fr/fr.m01.ask_name.wav",
+    "sha256": "f24be79cf75cf18d81100b28a8fd916c44565dfbaf2cd663dfe26bcaf13ea47a",
+    "bytes": 60882
+  },
+  "fr.m01.ask_how_they_are": {
+    "file": "content/media/fr/fr.m01.ask_how_they_are.wav",
+    "sha256": "3156ce2f4b16d5bb7aeb3b2f8f87b609ce7fd442568c38188f587e50d46f1838",
+    "bytes": 41266
+  },
+  "fr.m01.reply_how_you_are": {
+    "file": "content/media/fr/fr.m01.reply_how_you_are.wav",
+    "sha256": "89e5e808e4a68ecc7ccef4a0ccff17b253a771c6295f9b1c32fd2f062c0aae0e",
+    "bytes": 84608
+  },
+  "fr.m01.say_origin": {
+    "file": "content/media/fr/fr.m01.say_origin.wav",
+    "sha256": "4872334ca7206c32cead503919bed14a62f43050ada2be51962a0060423a7669",
+    "bytes": 58598
+  },
+  "fr.m01.ask_origin": {
+    "file": "content/media/fr/fr.m01.ask_origin.wav",
+    "sha256": "3d515600d3e6b6e58afe0dfa9487c8423f8bc3a4ec7e0281329e6f1d5f275fa3",
+    "bytes": 48146
+  },
+  "fr.m01.say_language": {
+    "file": "content/media/fr/fr.m01.say_language.wav",
+    "sha256": "8354ab54ef8117cbd7390d8134942c2b489df75585825576a573b4b6cce15ff1",
+    "bytes": 58088
+  },
+  "fr.m01.say_goodbye": {
+    "file": "content/media/fr/fr.m01.say_goodbye.wav",
+    "sha256": "104dd24c4a61a750cf42eff75e7aaba8ea0f9f3d7fd8ba3b678efd4af7610522",
+    "bytes": 52468
+  },
+  "fr.m01.meet_someone": {
+    "file": "content/media/fr/fr.m01.meet_someone.wav",
+    "sha256": "9f130c6c8cb423d96e37d6ccb03a77d0e01f4c8099e60fbf7b38c943ac6b3003",
+    "bytes": 148812
+  },
+  "fr.m02.order_drink": {
+    "file": "content/media/fr/fr.m02.order_drink.wav",
+    "sha256": "1971c20ddcb48e27bbc2501d2c4a05d0d4889001f0ac5fed8492baf4ec3ef26c",
+    "bytes": 82558
+  },
+  "fr.m02.ask_price": {
+    "file": "content/media/fr/fr.m02.ask_price.wav",
+    "sha256": "a34068f40dd86df46c2457aa7e639b56f8fa8a824fa840bb5191caf509acc39e",
+    "bytes": 65742
+  },
+  "fr.m02.ask_menu": {
+    "file": "content/media/fr/fr.m02.ask_menu.wav",
+    "sha256": "a69ed4104561a4a5e5a7d39a7ce63741606f7da9f80b76c996df02d9135411ef",
+    "bytes": 61656
+  },
+  "fr.m02.ask_recommendation": {
+    "file": "content/media/fr/fr.m02.ask_recommendation.wav",
+    "sha256": "88c7057310848c9cc79e07555f6a9a52090ed77138f4bc25e280caae86002b85",
+    "bytes": 70066
+  },
+  "fr.m02.ask_different_size": {
+    "file": "content/media/fr/fr.m02.ask_different_size.wav",
+    "sha256": "f80059a2f4cd567703af4e73daff2e0ecf9ae2356acc3cddf863a3a77fe10dc1",
+    "bytes": 87662
+  },
+  "fr.m02.check_ingredient": {
+    "file": "content/media/fr/fr.m02.check_ingredient.wav",
+    "sha256": "2444b81f7cea522f44d2a0d1641b0d192c2f155b6905ed6eb3cd3fdc04a7d774",
+    "bytes": 66750
+  },
+  "fr.m02.choose_drink": {
+    "file": "content/media/fr/fr.m02.choose_drink.wav",
+    "sha256": "568025f29fc5d6d07e1f6fb4a432c126720ff059eb921e32f101ebd53aa75a8f",
+    "bytes": 66756
+  },
+  "fr.m02.where_to_have_order": {
+    "file": "content/media/fr/fr.m02.where_to_have_order.wav",
+    "sha256": "3a0eb93c3f7967e2314636495d1b9310ffdf59e3d5a7a6181f7ef7bc846c9934",
+    "bytes": 88178
+  },
+  "fr.m02.pay_by_card": {
+    "file": "content/media/fr/fr.m02.pay_by_card.wav",
+    "sha256": "aba07c39e110edecf2420e5b47fee81ee59082c1723804b636c640dd9c5cad93",
+    "bytes": 76444
+  },
+  "fr.m02.cafe_roleplay": {
+    "file": "content/media/fr/fr.m02.cafe_roleplay.wav",
+    "sha256": "ede0d89586bd7ae5abbce9eb8dea93b25843ff7375c2d93f4c2c4b76e8ddd93c",
+    "bytes": 84592
+  },
+  "fr.m03.describe_problem": {
+    "file": "content/media/fr/fr.m03.describe_problem.wav",
+    "sha256": "51012a7118eacf2068fc563d805222d4222d2222ecfc0c2a34410b6cbb060b4e",
+    "bytes": 122336
+  },
+  "fr.m03.repeat_slowly": {
+    "file": "content/media/fr/fr.m03.repeat_slowly.wav",
+    "sha256": "aca1850acd10a0724904ec4c2b8784ca9104a4d67c696274cd4247b11f87db42",
+    "bytes": 89192
+  },
+  "fr.m03.clarify_misunderstanding": {
+    "file": "content/media/fr/fr.m03.clarify_misunderstanding.wav",
+    "sha256": "1bf90a5b93a28fef89409dee5f2550e8bf3cdb85ebe9c8b421cd1db270fc4c69",
+    "bytes": 83072
+  },
+  "fr.m03.missed_connection": {
+    "file": "content/media/fr/fr.m03.missed_connection.wav",
+    "sha256": "df36abb67e2cf8a041abc59f2b5dcd7729a8f29a53013eb0a76f6af1cdd9fc8c",
+    "bytes": 158028
+  },
+  "fr.m03.next_departure": {
+    "file": "content/media/fr/fr.m03.next_departure.wav",
+    "sha256": "f5c4dec6f4151db10e48bbee105d574c2bb4bbda4ea5a341854bf725d2d3d127",
+    "bytes": 92756
+  },
+  "fr.m03.compare_alternatives": {
+    "file": "content/media/fr/fr.m03.compare_alternatives.wav",
+    "sha256": "cac84efd9dde0a6ec9aef78ac91e3003c7fe173faaa86b761c0311c944bbf34f",
+    "bytes": 147310
+  },
+  "fr.m03.check_ticket_validity": {
+    "file": "content/media/fr/fr.m03.check_ticket_validity.wav",
+    "sha256": "41922f6cbcdadb9d048a7008156b60ae998414cced14f8577fedfa0cf2c114bd",
+    "bytes": 122330
+  },
+  "fr.m03.request_change": {
+    "file": "content/media/fr/fr.m03.request_change.wav",
+    "sha256": "27e912fc66b9a861d67a126dd9743c560b566cecd8bb8cd318e1a535e462479a",
+    "bytes": 107032
+  },
+  "fr.m03.confirm_new_plan": {
+    "file": "content/media/fr/fr.m03.confirm_new_plan.wav",
+    "sha256": "29d38871a07923e2ebae6107a5104989b288e6e0ea50b77a895d7659f585bee8",
+    "bytes": 130500
+  },
+  "fr.m03.travel_roleplay": {
+    "file": "content/media/fr/fr.m03.travel_roleplay.wav",
+    "sha256": "2baceacff49df53ad3f26bbbefe8bd713a081140774438d43bd60f94034e3796",
+    "bytes": 144262
+  },
+  "de.m01.hello": {
+    "file": "content/media/de/de.m01.hello.wav",
+    "sha256": "7eed319623216dd380ff1d273e32e194b77b47502a99207016a6c4944deeed1a",
+    "bytes": 30250
+  },
+  "de.m01.say_name": {
+    "file": "content/media/de/de.m01.say_name.wav",
+    "sha256": "be5756440eb88957a23a44812703755b1c087abdf6cc7f2064197a5b33e9b79e",
+    "bytes": 62378
+  },
+  "de.m01.ask_name": {
+    "file": "content/media/de/de.m01.ask_name.wav",
+    "sha256": "b7adf91e102cedfebf728c8716911d2e9d5cf622c73ec16bc81d9ee45610ad4c",
+    "bytes": 44042
+  },
+  "de.m01.ask_how_they_are": {
+    "file": "content/media/de/de.m01.ask_how_they_are.wav",
+    "sha256": "69fe08fb06f7fec7033627e37ee38f18d84dc67d21db3c8e479a6fa11647145c",
+    "bytes": 48138
+  },
+  "de.m01.reply_how_you_are": {
+    "file": "content/media/de/de.m01.reply_how_you_are.wav",
+    "sha256": "46aa03bcc9c89743cdb239d48fd5457d67e4e7733da5f3f1d8e4791506f7d0d6",
+    "bytes": 80392
+  },
+  "de.m01.say_origin": {
+    "file": "content/media/de/de.m01.say_origin.wav",
+    "sha256": "9d9f05e2f39d87af16e4bb30104ddd2232502619088c0749b4af035d4d16a2be",
+    "bytes": 70674
+  },
+  "de.m01.ask_origin": {
+    "file": "content/media/de/de.m01.ask_origin.wav",
+    "sha256": "7ca145ebb272a547d63cf770c3e0781e72483656ec6423b6e832304537458223",
+    "bytes": 52748
+  },
+  "de.m01.say_language": {
+    "file": "content/media/de/de.m01.say_language.wav",
+    "sha256": "83c842fea61e06bd8fff6c7a3f5f4f37332c39b6157bbefcf5c9e82e16341eb8",
+    "bytes": 62994
+  },
+  "de.m01.say_goodbye": {
+    "file": "content/media/de/de.m01.say_goodbye.wav",
+    "sha256": "233478413f7b40bb8f582e3edeed57158930220908a8303519e11a4380f7ae90",
+    "bytes": 28862
+  },
+  "de.m01.meet_someone": {
+    "file": "content/media/de/de.m01.meet_someone.wav",
+    "sha256": "28e8c4d00b659e26c3dbd74b1c48d4fc3b57168d15c45dd5789386d7b50bc2c3",
+    "bytes": 115242
+  },
+  "de.m02.order_drink": {
+    "file": "content/media/de/de.m02.order_drink.wav",
+    "sha256": "5f286de1f4eb2818d3ebdaf6ca8e24ec2276273435b8732338a4cf355cbd1ad7",
+    "bytes": 71206
+  },
+  "de.m02.ask_price": {
+    "file": "content/media/de/de.m02.ask_price.wav",
+    "sha256": "a848553402647040f493bbd042bec1219f86ef6be3dd9d318df0f581c921e180",
+    "bytes": 66570
+  },
+  "de.m02.ask_menu": {
+    "file": "content/media/de/de.m02.ask_menu.wav",
+    "sha256": "2136b94de20c922cdc8769a07ee0962bef70068899470c34d9a4e6b9cb428816",
+    "bytes": 86486
+  },
+  "de.m02.ask_recommendation": {
+    "file": "content/media/de/de.m02.ask_recommendation.wav",
+    "sha256": "049200b66f3716ebc08a1f748e9265ef655c8c2f7034de0152985b8da7597bed",
+    "bytes": 61450
+  },
+  "de.m02.ask_different_size": {
+    "file": "content/media/de/de.m02.ask_different_size.wav",
+    "sha256": "bc90cbb8fc3bdf5a856f85020a0037575c87fc34da1b7e644e3fac509357c200",
+    "bytes": 91606
+  },
+  "de.m02.check_ingredient": {
+    "file": "content/media/de/de.m02.check_ingredient.wav",
+    "sha256": "03b98f1ae530528deab1619f8ec09d451beb4bd7ec7155f4d6e171479892992c",
+    "bytes": 57258
+  },
+  "de.m02.choose_drink": {
+    "file": "content/media/de/de.m02.choose_drink.wav",
+    "sha256": "dd83d2abbe822a6bf393ae8b40057e3e6ce8f162200b2c32e40625ba6354fda6",
+    "bytes": 62994
+  },
+  "de.m02.where_to_have_order": {
+    "file": "content/media/de/de.m02.where_to_have_order.wav",
+    "sha256": "1eec17a0ac13fa06f1d24b654b3efd8f8a0e9f9debf839af406d2c8572863171",
+    "bytes": 82064
+  },
+  "de.m02.pay_by_card": {
+    "file": "content/media/de/de.m02.pay_by_card.wav",
+    "sha256": "ef63606324aad792b88a49f4aa1aad7d56cc714de3c3fbd40967bf8e7f98adce",
+    "bytes": 82172
+  },
+  "de.m02.cafe_roleplay": {
+    "file": "content/media/de/de.m02.cafe_roleplay.wav",
+    "sha256": "1474ddd24f9c3c94ba8b36414e22487d56084c5a63425d87ca91dbb8b5300777",
+    "bytes": 67966
+  },
+  "de.m03.describe_problem": {
+    "file": "content/media/de/de.m03.describe_problem.wav",
+    "sha256": "27bac05507b8df82bb860fbfaf39dc5f1e59a36ab9e1e97f6393afa0a4d72dfd",
+    "bytes": 155666
+  },
+  "de.m03.repeat_slowly": {
+    "file": "content/media/de/de.m03.repeat_slowly.wav",
+    "sha256": "46c94e415c23e9951e4ad2f1332521e464764a3b3cbeb05ed062b11f2cb40292",
+    "bytes": 100384
+  },
+  "de.m03.clarify_misunderstanding": {
+    "file": "content/media/de/de.m03.clarify_misunderstanding.wav",
+    "sha256": "bff12c8fbbd36bf5148679f28db6add482060b26ad2848d85d73d436e5cee187",
+    "bytes": 71186
+  },
+  "de.m03.missed_connection": {
+    "file": "content/media/de/de.m03.missed_connection.wav",
+    "sha256": "40f19bc518c37b151e0897f9568c487494de5c0b62a9d768d272924809867d7d",
+    "bytes": 192018
+  },
+  "de.m03.next_departure": {
+    "file": "content/media/de/de.m03.next_departure.wav",
+    "sha256": "65476c3e758869ecc97e7e44b2546f3280571c4f7238f28170a1799b43b996c6",
+    "bytes": 83976
+  },
+  "de.m03.compare_alternatives": {
+    "file": "content/media/de/de.m03.compare_alternatives.wav",
+    "sha256": "46dafd7ab86afda69680acc4bf53a3275f97f3e813a67415a8438f304a0e702d",
+    "bytes": 140670
+  },
+  "de.m03.check_ticket_validity": {
+    "file": "content/media/de/de.m03.check_ticket_validity.wav",
+    "sha256": "d7d200e08f8c4cf95c52342447d4452b1c2d972099172aa830e87a92ed0f8dea",
+    "bytes": 136198
+  },
+  "de.m03.request_change": {
+    "file": "content/media/de/de.m03.request_change.wav",
+    "sha256": "d4c37aa3a78bdca3c7cbcfcec58a3d788d0857a36016e875937888af783f3e11",
+    "bytes": 102944
+  },
+  "de.m03.confirm_new_plan": {
+    "file": "content/media/de/de.m03.confirm_new_plan.wav",
+    "sha256": "f8ee387748700ef6349b8b6fbf6ea98327d10a7443d659bbf1cedb6eff24eb6f",
+    "bytes": 193056
+  },
+  "de.m03.travel_roleplay": {
+    "file": "content/media/de/de.m03.travel_roleplay.wav",
+    "sha256": "3bb31bd289cb90bbb5b153e0f240ba986ee5e1f5fe24e6f0053fbbaaf5665e8e",
+    "bytes": 165906
+  },
+  "es.m01.hello": {
+    "file": "content/media/es/es.m01.hello.wav",
+    "sha256": "f2e10c824ca5e31afb79e8aa18caebee090563b465ea20fd01e4538b47810998",
+    "bytes": 33600
+  },
+  "es.m01.say_name": {
+    "file": "content/media/es/es.m01.say_name.wav",
+    "sha256": "ac8e7536517649b3bbb838c9c684837e7bb499f44d60b6fa2e5d6698bd79e6af",
+    "bytes": 57560
+  },
+  "es.m01.ask_name": {
+    "file": "content/media/es/es.m01.ask_name.wav",
+    "sha256": "402742f24c6e3d38aa82201eceb8c86c8417535fc648e2ba8b223c44046f1bbf",
+    "bytes": 58842
+  },
+  "es.m01.ask_how_they_are": {
+    "file": "content/media/es/es.m01.ask_how_they_are.wav",
+    "sha256": "82a9d46ec75cb5b4c414c313e5f9aa4f7e08bb84b1579b60090fa86ffe8450bf",
+    "bytes": 53234
+  },
+  "es.m01.reply_how_you_are": {
+    "file": "content/media/es/es.m01.reply_how_you_are.wav",
+    "sha256": "cf2ba5c456b69e9bbcae11bfed69b6976993e6efb3a186bfb3bbd3b190825cd2",
+    "bytes": 79498
+  },
+  "es.m01.say_origin": {
+    "file": "content/media/es/es.m01.say_origin.wav",
+    "sha256": "70799ebca974863222cdeb070877214aea8b20edbd8b008b679233a5625b5ca1",
+    "bytes": 60124
+  },
+  "es.m01.ask_origin": {
+    "file": "content/media/es/es.m01.ask_origin.wav",
+    "sha256": "eac6b765668b04272b34ee8197dcb091491da0171cc8bad6d742cc4aca285708",
+    "bytes": 58062
+  },
+  "es.m01.say_language": {
+    "file": "content/media/es/es.m01.say_language.wav",
+    "sha256": "caff28420110f9d2552b8051acf0f6e21d29e780d8f51e90dda9b0a3b99783a7",
+    "bytes": 54512
+  },
+  "es.m01.say_goodbye": {
+    "file": "content/media/es/es.m01.say_goodbye.wav",
+    "sha256": "6d687b04ef81b14aac9945aaf37445ae3b8b351e954a9952498d1048d3f36221",
+    "bytes": 47374
+  },
+  "es.m01.meet_someone": {
+    "file": "content/media/es/es.m01.meet_someone.wav",
+    "sha256": "cc1e9e4bd8ec8da88d4a7b6db1d4efca6e1a8b9fea7006f9ff012cf0f58b87c0",
+    "bytes": 120794
+  },
+  "es.m02.order_drink": {
+    "file": "content/media/es/es.m02.order_drink.wav",
+    "sha256": "ee994f2c833dd502c83068d7da42dfaabacae94322a361335e0802f2098beffd",
+    "bytes": 73374
+  },
+  "es.m02.ask_price": {
+    "file": "content/media/es/es.m02.ask_price.wav",
+    "sha256": "a1e0237652e92ab31345765232b5614342148c08a20a13deb4a42e9c79bd6311",
+    "bytes": 56290
+  },
+  "es.m02.ask_menu": {
+    "file": "content/media/es/es.m02.ask_menu.wav",
+    "sha256": "c2ab4ab2557244cbe276bb03d89fec9f66ec2a9c2ead5009783cf36afd93f98e",
+    "bytes": 57818
+  },
+  "es.m02.ask_recommendation": {
+    "file": "content/media/es/es.m02.ask_recommendation.wav",
+    "sha256": "c4f6ca4fc16d16caa156b7ccc89c853d9c4f8971ec7bbacad8373d248dccd81b",
+    "bytes": 58332
+  },
+  "es.m02.ask_different_size": {
+    "file": "content/media/es/es.m02.ask_different_size.wav",
+    "sha256": "8b282e6f9ab8905bcd50db9e31d50fffee1fb20cd21172095d69f0fd5edab28d",
+    "bytes": 87392
+  },
+  "es.m02.check_ingredient": {
+    "file": "content/media/es/es.m02.check_ingredient.wav",
+    "sha256": "e547aeb635fb3cec76c2c37432fd750e20fec531951d768cf1fe70f64ef38917",
+    "bytes": 49910
+  },
+  "es.m02.choose_drink": {
+    "file": "content/media/es/es.m02.choose_drink.wav",
+    "sha256": "88dedf2740259f52424215e227d9180c75055ce1e3483512e9ee0f1317dd8a93",
+    "bytes": 57820
+  },
+  "es.m02.where_to_have_order": {
+    "file": "content/media/es/es.m02.where_to_have_order.wav",
+    "sha256": "feef15df31a74e3adcb0732b22b9c628197ccae6cc2e584c308bb85eeb819269",
+    "bytes": 87394
+  },
+  "es.m02.pay_by_card": {
+    "file": "content/media/es/es.m02.pay_by_card.wav",
+    "sha256": "0ec9239f114980719f2002b1cee8db00bea754e3d57f08bf18573a073224140e",
+    "bytes": 80256
+  },
+  "es.m02.cafe_roleplay": {
+    "file": "content/media/es/es.m02.cafe_roleplay.wav",
+    "sha256": "9d7e638f1abde6762bdbc9ad30fc7723f505583f36abd20470c508e7de172bad",
+    "bytes": 74394
+  },
+  "es.m03.describe_problem": {
+    "file": "content/media/es/es.m03.describe_problem.wav",
+    "sha256": "4f7c360fee005be00ada0699cd461294b49d0b7196b47b8fc1795099a7765c52",
+    "bytes": 121310
+  },
+  "es.m03.repeat_slowly": {
+    "file": "content/media/es/es.m03.repeat_slowly.wav",
+    "sha256": "c2aa1f575a8731c804cc6b490d68c6df7fafe7dd6715667713c6d859edf52deb",
+    "bytes": 91474
+  },
+  "es.m03.clarify_misunderstanding": {
+    "file": "content/media/es/es.m03.clarify_misunderstanding.wav",
+    "sha256": "efce89538e449323779123111b7d29ad701096c095fb2c4884dd224293830cf5",
+    "bytes": 104734
+  },
+  "es.m03.missed_connection": {
+    "file": "content/media/es/es.m03.missed_connection.wav",
+    "sha256": "1f722012e5a1a888687deab0a3aa87942d4ddf9b722ad24f68e15537c8aec8fa",
+    "bytes": 121048
+  },
+  "es.m03.next_departure": {
+    "file": "content/media/es/es.m03.next_departure.wav",
+    "sha256": "855435f61a3c008bdffca189e032e79962ad6c371d428628c0a596796e6c89b1",
+    "bytes": 96834
+  },
+  "es.m03.compare_alternatives": {
+    "file": "content/media/es/es.m03.compare_alternatives.wav",
+    "sha256": "a98921421fe6efa07f46cdf03d49d321190f110e9bc8d9d904c5b168c5f4d69d",
+    "bytes": 142216
+  },
+  "es.m03.check_ticket_validity": {
+    "file": "content/media/es/es.m03.check_ticket_validity.wav",
+    "sha256": "2d228f4524edbd4c0cba6687f42815fdf1dbc770c4602aca4c2edf6675b27ce6",
+    "bytes": 108552
+  },
+  "es.m03.request_change": {
+    "file": "content/media/es/es.m03.request_change.wav",
+    "sha256": "00d739a4507e94c37c31d94a45034416efd2c941e51bd88e17717207f33d37b2",
+    "bytes": 87904
+  },
+  "es.m03.confirm_new_plan": {
+    "file": "content/media/es/es.m03.confirm_new_plan.wav",
+    "sha256": "79bc592a850dc0935987ef02e167ad406473787facbcf9fa7694da06f61499e1",
+    "bytes": 159556
+  },
+  "es.m03.travel_roleplay": {
+    "file": "content/media/es/es.m03.travel_roleplay.wav",
+    "sha256": "0b766ece71e902c03bebf05b6a3c14a33e14f37027203227b053172429c75566",
+    "bytes": 137118
+  }
+}

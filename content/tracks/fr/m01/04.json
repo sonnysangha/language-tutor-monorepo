@@ -1,0 +1,30 @@
+{
+  "lessonKey": "fr.m01.ask_how_they_are",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 1,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask how they are",
+  "objective": "Ask how the tutor is",
+  "examplePhrase": "Ça va ?",
+  "englishMeaning": "How are you?",
+  "pronunciationCue": "sah VAH",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m01.ask_how_they_are.wav",
+    "sha256": "3156ce2f4b16d5bb7aeb3b2f8f87b609ce7fd442568c38188f587e50d46f1838",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Salut ! Demande-moi comment je vais.",
+    "acceptableVariants": [
+      "Ça va",
+      "Comment ça va",
+      "Comment vas-tu",
+      "Comment allez-vous"
+    ],
+    "retryHint": "Try a rising tone: Ça va ?",
+    "completionRubric": "Hear the learner ask how the tutor is doing in French."
+  }
+}

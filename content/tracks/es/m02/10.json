@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.cafe_roleplay",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 10,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Complete a café role-play",
+  "objective": "Order, answer a follow-up, and ask for the bill",
+  "examplePhrase": "La cuenta, por favor.",
+  "englishMeaning": "The bill, please.",
+  "pronunciationCue": "lah KWEHN-tah, pohr fah-VOHR",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.cafe_roleplay.wav",
+    "sha256": "9d7e638f1abde6762bdbc9ad30fc7723f505583f36abd20470c508e7de172bad",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Hola! Bienvenido al café. ¿Qué desea pedir?",
+    "acceptableVariants": [
+      "La cuenta, por favor",
+      "Un café, por favor",
+      "Para tomar aquí"
+    ],
+    "retryHint": "Order a drink, answer the follow-up, then say: La cuenta, por favor.",
+    "completionRubric": "Capstone: Hear the learner order a drink, answer a follow-up, and ask for the bill in Spanish."
+  }
+}

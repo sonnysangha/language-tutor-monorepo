@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m02.order_drink",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 2,
+  "position": 1,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Order a drink politely",
+  "objective": "Order a drink politely",
+  "examplePhrase": "Un café, s’il vous plaît.",
+  "englishMeaning": "A coffee, please.",
+  "pronunciationCue": "uhn kah-FAY, seel voo PLEH",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m02.order_drink.wav",
+    "sha256": "1971c20ddcb48e27bbc2501d2c4a05d0d4889001f0ac5fed8492baf4ec3ef26c",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour ! Qu’est-ce que je vous sers ?",
+    "acceptableVariants": [
+      "Un café, s'il vous plaît",
+      "Je voudrais un café",
+      "Un thé, s'il vous plaît"
+    ],
+    "retryHint": "Order politely using 's’il vous plaît'.",
+    "completionRubric": "Hear the learner politely order a drink in French."
+  }
+}

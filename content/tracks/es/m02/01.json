@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.order_drink",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 1,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Order a drink politely",
+  "objective": "Order a drink politely",
+  "examplePhrase": "Un café, por favor.",
+  "englishMeaning": "A coffee, please.",
+  "pronunciationCue": "oon kah-FEH, pohr fah-VOHR",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.order_drink.wav",
+    "sha256": "ee994f2c833dd502c83068d7da42dfaabacae94322a361335e0802f2098beffd",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Hola! ¿Qué le pongo?",
+    "acceptableVariants": [
+      "Un café, por favor",
+      "Quisiera un café",
+      "Un té, por favor"
+    ],
+    "retryHint": "Order politely using 'por favor'.",
+    "completionRubric": "Hear the learner politely order a drink in Spanish."
+  }
+}

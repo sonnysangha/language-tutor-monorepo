@@ -1,0 +1,30 @@
+{
+  "lessonKey": "de.m01.hello",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 1,
+  "position": 1,
+  "accessTier": "free",
+  "publishState": "published",
+  "title": "Say hello",
+  "objective": "Greet the tutor",
+  "examplePhrase": "Hallo!",
+  "englishMeaning": "Hello!",
+  "pronunciationCue": "HAH-loh",
+  "referenceAudio": {
+    "file": "content/media/de/de.m01.hello.wav",
+    "sha256": "7eed319623216dd380ff1d273e32e194b77b47502a99207016a6c4944deeed1a",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hallo!",
+    "acceptableVariants": [
+      "Hallo",
+      "Guten Tag",
+      "Hi"
+    ],
+    "retryHint": "Try saying Hallo with a clear 'ah' sound.",
+    "completionRubric": "Hear a recognizable German greeting such as Hallo or Guten Tag. Do not accept English hello, silence, or filler.",
+    "feedbackGuidance": "Great start. Keep the 'a' open: HAH-loh."
+  }
+}

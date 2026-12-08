@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m01.reply_how_you_are",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 5,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Reply how you are",
+  "objective": "Reply when asked how you are",
+  "examplePhrase": "Estoy bien, gracias.",
+  "englishMeaning": "I’m doing well, thank you.",
+  "pronunciationCue": "ehs-TOY byehn, GRAH-syahs",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.reply_how_you_are.wav",
+    "sha256": "cf2ba5c456b69e9bbcae11bfed69b6976993e6efb3a186bfb3bbd3b190825cd2",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Hola! ¿Cómo estás?",
+    "acceptableVariants": [
+      "Estoy bien, gracias",
+      "Muy bien, gracias",
+      "Bien, gracias"
+    ],
+    "retryHint": "Reply with: Estoy bien, gracias.",
+    "completionRubric": "Hear a polite Spanish response stating how they are doing."
+  }
+}

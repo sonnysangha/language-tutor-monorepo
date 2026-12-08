@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m03.repeat_slowly",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 2,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask someone to repeat more slowly",
+  "objective": "Ask someone to repeat more slowly",
+  "examplePhrase": "Vous pouvez répéter plus lentement ?",
+  "englishMeaning": "Could you repeat that more slowly?",
+  "pronunciationCue": "voo poo-VAY ray-pay-TAY ploo lahnt-MAHN",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.repeat_slowly.wav",
+    "sha256": "aca1850acd10a0724904ec4c2b8784ca9104a4d67c696274cd4247b11f87db42",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Le train partira voie quatorze après le changement de quai à dix-sept heures vingt.",
+    "acceptableVariants": [
+      "Vous pouvez répéter plus lentement",
+      "Pouvez-vous parler plus lentement",
+      "Répétez plus lentement"
+    ],
+    "retryHint": "Ask: Vous pouvez répéter plus lentement ?",
+    "completionRubric": "Hear the learner politely ask the tutor to repeat more slowly in French."
+  }
+}

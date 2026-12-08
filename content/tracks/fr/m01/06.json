@@ -1,0 +1,30 @@
+{
+  "lessonKey": "fr.m01.say_origin",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 1,
+  "position": 6,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say where you’re from",
+  "objective": "Say where you’re from",
+  "examplePhrase": "Je viens de Londres.",
+  "englishMeaning": "I’m from London.",
+  "pronunciationCue": "zhuh vyahn duh LOHN-druh",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m01.say_origin.wav",
+    "sha256": "4872334ca7206c32cead503919bed14a62f43050ada2be51962a0060423a7669",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour ! Tu viens d’où ?",
+    "acceptableVariants": [
+      "Je viens de",
+      "Je viens du",
+      "Je viens des",
+      "Je suis de"
+    ],
+    "retryHint": "Say 'Je viens de' plus your city or country.",
+    "completionRubric": "Hear the learner say where they are from in French."
+  }
+}

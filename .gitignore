@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Environment variables & secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+apps/*/.env
+apps/*/.env.local
+apps/*/.env.*.local
+packages/*/.env
+packages/*/.env.local
+services/*/.env
+services/*/.env.local
+
+# Build outputs & caches
+.turbo/
+.next/
+out/
+dist/
+build/
+.expo/
+web-build/
+*.tsbuildinfo
+
+# Native build artifacts
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# OS & tooling
+.DS_Store
+.clerk/
+.vercel/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*

@@ -1,0 +1,28 @@
+{
+  "lessonKey": "fr.m03.check_ticket_validity",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask whether your ticket is valid",
+  "objective": "Ask whether your ticket is valid",
+  "examplePhrase": "Est-ce que mon billet est valable pour le prochain train ?",
+  "englishMeaning": "Is my ticket valid for the next train?",
+  "pronunciationCue": "ehs-kuh mohn bee-YEH eh vah-LAHB pour luh proh-SHAHN trahn",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.check_ticket_validity.wav",
+    "sha256": "41922f6cbcdadb9d048a7008156b60ae998414cced14f8577fedfa0cf2c114bd",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Le prochain train part dans trente minutes.",
+    "acceptableVariants": [
+      "Est-ce que mon billet est valable",
+      "Mon billet fonctionne pour le prochain train"
+    ],
+    "retryHint": "Ask: Est-ce que mon billet est valable pour le prochain train ?",
+    "completionRubric": "Hear the learner ask if their ticket is valid for the next train in French."
+  }
+}

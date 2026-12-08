@@ -1,0 +1,28 @@
+{
+  "lessonKey": "es.m03.check_ticket_validity",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask whether your ticket is valid",
+  "objective": "Ask whether your ticket is valid",
+  "examplePhrase": "¿Mi billete sirve para el próximo tren?",
+  "englishMeaning": "Is my ticket valid for the next train?",
+  "pronunciationCue": "mee bee-YEH-teh SEER-veh PAH-rah ehl PROHK-see-moh trehn",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.check_ticket_validity.wav",
+    "sha256": "2d228f4524edbd4c0cba6687f42815fdf1dbc770c4602aca4c2edf6675b27ce6",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "El próximo tren sale dentro de treinta minutos.",
+    "acceptableVariants": [
+      "Mi billete sirve para el próximo tren",
+      "Es válido mi billete"
+    ],
+    "retryHint": "Ask: ¿Mi billete sirve para el próximo tren?",
+    "completionRubric": "Hear the learner ask if their ticket is valid for the next train in Spanish."
+  }
+}

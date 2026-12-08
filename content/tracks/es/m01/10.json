@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m01.meet_someone",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 10,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Meet someone",
+  "objective": "Greet, introduce yourself, and ask a question",
+  "examplePhrase": "¡Hola! Me llamo Alex. ¿Y tú?",
+  "englishMeaning": "Hello! My name is Alex. And you?",
+  "pronunciationCue": "OH-lah, meh YAH-moh Alex, ee too",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.meet_someone.wav",
+    "sha256": "cc1e9e4bd8ec8da88d4a7b6db1d4efca6e1a8b9fea7006f9ff012cf0f58b87c0",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Hola! Todavía no nos conocemos.",
+    "acceptableVariants": [
+      "Hola, me llamo",
+      "Y tú",
+      "Cómo te llamas"
+    ],
+    "retryHint": "Combine ¡Hola!, 'Me llamo ...', and '¿Y tú?' or '¿Cómo te llamas?'.",
+    "completionRubric": "Capstone: Hear the learner greet, introduce themselves, and ask a follow-up question in Spanish."
+  }
+}

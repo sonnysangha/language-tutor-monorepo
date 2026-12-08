@@ -1,0 +1,28 @@
+{
+  "lessonKey": "es.m03.compare_alternatives",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 6,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Compare two alternatives",
+  "objective": "Compare two alternatives",
+  "examplePhrase": "El autobús es más barato, pero el tren es más rápido.",
+  "englishMeaning": "The bus is cheaper, but the train is faster.",
+  "pronunciationCue": "ehl ow-toh-BOOS ehs mahs bah-RAH-toh, PEH-roh ehl trehn ehs mahs RAH-pee-doh",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.compare_alternatives.wav",
+    "sha256": "a98921421fe6efa07f46cdf03d49d321190f110e9bc8d9d904c5b168c5f4d69d",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Tiene la opción del autobús o del tren. ¿Qué opina?",
+    "acceptableVariants": [
+      "El autobús es más barato",
+      "El tren es más rápido"
+    ],
+    "retryHint": "Compare both: El autobús es más barato, pero el tren es más rápido.",
+    "completionRubric": "Hear the learner compare two travel options in Spanish."
+  }
+}

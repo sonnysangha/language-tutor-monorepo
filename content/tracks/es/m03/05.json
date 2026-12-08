@@ -1,0 +1,28 @@
+{
+  "lessonKey": "es.m03.next_departure",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 5,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask about the next departure",
+  "objective": "Ask about the next departure",
+  "examplePhrase": "¿A qué hora sale el próximo tren?",
+  "englishMeaning": "What time does the next train leave?",
+  "pronunciationCue": "ah keh OH-rah SAH-leh ehl PROHK-see-moh trehn",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.next_departure.wav",
+    "sha256": "855435f61a3c008bdffca189e032e79962ad6c371d428628c0a596796e6c89b1",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Voy a comprobar las próximas salidas para usted.",
+    "acceptableVariants": [
+      "A qué hora sale el próximo tren",
+      "Cuándo sale el próximo tren"
+    ],
+    "retryHint": "Ask: ¿A qué hora sale el próximo tren?",
+    "completionRubric": "Hear the learner ask about the next train departure in Spanish."
+  }
+}

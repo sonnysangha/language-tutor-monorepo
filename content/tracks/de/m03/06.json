@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m03.compare_alternatives",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 3,
+  "position": 6,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Compare two alternatives",
+  "objective": "Compare two alternatives",
+  "examplePhrase": "Der Bus ist günstiger, aber der Zug ist schneller.",
+  "englishMeaning": "The bus is cheaper, but the train is faster.",
+  "pronunciationCue": "dair boos ist GOON-stee-ger, AH-ber dair tsoog ist SHNEH-ler",
+  "referenceAudio": {
+    "file": "content/media/de/de.m03.compare_alternatives.wav",
+    "sha256": "46dafd7ab86afda69680acc4bf53a3275f97f3e813a67415a8438f304a0e702d",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Sie können den Bus oder den Zug nehmen. Was denken Sie?",
+    "acceptableVariants": [
+      "Der Bus ist günstiger",
+      "Der Zug ist schneller",
+      "Billiger, aber schneller"
+    ],
+    "retryHint": "Compare both: Der Bus ist günstiger, aber der Zug ist schneller.",
+    "completionRubric": "Hear the learner compare two travel options in German."
+  }
+}

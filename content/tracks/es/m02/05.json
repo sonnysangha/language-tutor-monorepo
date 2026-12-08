@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.ask_different_size",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 5,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask for a different size",
+  "objective": "Ask for a different size",
+  "examplePhrase": "¿Tiene una talla más pequeña?",
+  "englishMeaning": "Do you have a smaller size?",
+  "pronunciationCue": "TYEH-neh OO-nah TAH-yah mahs peh-KEH-nyah",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.ask_different_size.wav",
+    "sha256": "8b282e6f9ab8905bcd50db9e31d50fffee1fb20cd21172095d69f0fd5edab28d",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Aquí tiene el tamaño grande.",
+    "acceptableVariants": [
+      "Tiene una talla más pequeña",
+      "Tiene un tamaño más pequeño",
+      "Más pequeño, por favor"
+    ],
+    "retryHint": "Ask: ¿Tiene una talla más pequeña? or ¿Tiene un tamaño más pequeño?",
+    "completionRubric": "Hear the learner request a smaller or different size in Spanish."
+  }
+}

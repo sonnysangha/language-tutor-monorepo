@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m01.say_name",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 1,
+  "position": 2,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say your name",
+  "objective": "State your name",
+  "examplePhrase": "Je m’appelle Alex.",
+  "englishMeaning": "My name is Alex.",
+  "pronunciationCue": "zhuh mah-PEL Alex",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m01.say_name.wav",
+    "sha256": "936a83967ac7e9ff286c7028cdbb2eecb254d841693606b93a5b2c851234475b",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Bonjour ! Je m’appelle Camille. Et toi ?",
+    "acceptableVariants": [
+      "Je m'appelle",
+      "Moi c'est",
+      "Je suis"
+    ],
+    "retryHint": "Say 'Je m’appelle' followed by your name.",
+    "completionRubric": "Hear the learner introduce themselves in French using Je m'appelle <name> or Moi c'est <name>."
+  }
+}

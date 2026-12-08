@@ -1,0 +1,28 @@
+{
+  "lessonKey": "fr.m03.missed_connection",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Explain why you missed a connection",
+  "objective": "Explain why you missed a connection",
+  "examplePhrase": "J’ai raté ma correspondance parce que mon train était en retard.",
+  "englishMeaning": "I missed my connection because my train was delayed.",
+  "pronunciationCue": "zhay rah-TAY mah koh-rehs-pohn-DAHNS pahrs-kuh mohn trahn ay-teh ahn ruh-TAHR",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.missed_connection.wav",
+    "sha256": "df36abb67e2cf8a041abc59f2b5dcd7729a8f29a53013eb0a76f6af1cdd9fc8c",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Que s’est-il passé avec votre trajet ?",
+    "acceptableVariants": [
+      "J'ai raté ma correspondance",
+      "Mon train était en retard"
+    ],
+    "retryHint": "Explain: J’ai raté ma correspondance parce que mon train était en retard.",
+    "completionRubric": "Hear the learner explain they missed a connection due to a delayed train in French."
+  }
+}

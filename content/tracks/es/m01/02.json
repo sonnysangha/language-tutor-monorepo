@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m01.say_name",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 2,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say your name",
+  "objective": "State your name",
+  "examplePhrase": "Me llamo Alex.",
+  "englishMeaning": "My name is Alex.",
+  "pronunciationCue": "meh YAH-moh Alex",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.say_name.wav",
+    "sha256": "ac8e7536517649b3bbb838c9c684837e7bb499f44d60b6fa2e5d6698bd79e6af",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Hola! Me llamo Sofía. ¿Y tú?",
+    "acceptableVariants": [
+      "Me llamo",
+      "Soy",
+      "Mi nombre es"
+    ],
+    "retryHint": "Say 'Me llamo' followed by your name.",
+    "completionRubric": "Hear the learner introduce themselves in Spanish using Me llamo <name>, Soy <name>, or Mi nombre es <name>."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m03.missed_connection",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Explain why you missed a connection",
+  "objective": "Explain why you missed a connection",
+  "examplePhrase": "Perdí mi conexión porque mi tren se retrasó.",
+  "englishMeaning": "I missed my connection because my train was delayed.",
+  "pronunciationCue": "pehr-DEE mee koh-nehk-SYOHN POHR-keh mee trehn seh reh-trah-SOH",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.missed_connection.wav",
+    "sha256": "1f722012e5a1a888687deab0a3aa87942d4ddf9b722ad24f68e15537c8aec8fa",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¿Qué ocurrió con su viaje?",
+    "acceptableVariants": [
+      "Perdí mi conexión",
+      "Mi tren se retrasó",
+      "He perdido mi conexión"
+    ],
+    "retryHint": "Explain: Perdí mi conexión porque mi tren se retrasó.",
+    "completionRubric": "Hear the learner explain they missed a connection due to a delayed train in Spanish."
+  }
+}

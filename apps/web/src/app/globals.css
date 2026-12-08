@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --brand-accent: #7442cc;
+  --brand-accent-hover: #6335b4;
+  --brand-error: #802466;
+  --bg-page: #fdfaff;
+  --bg-secondary: #f3edf9;
+  --bg-grouped: #f6effc;
+  --text-primary: #1e122b;
+  --text-secondary: #635473;
+  --text-tertiary: #8a7a9c;
+  --tutor-surface: #f0eafb;
+  --lesson-success: #207346;
+  --lesson-completed-row: #edf7ef;
+  --lesson-completed-ink: #216744;
+  --lesson-current-row: #ede2fa;
+  --lesson-current-ink: #ffffff;
+  --phrase-surface: #fcf8ff;
+  --phrase-border: #9b82bd;
+  --chat-learner: #512b86;
+  --nav-surface: #faf5ff;
+  --nav-border: #e4d8f1;
+  --nav-selected: #e8d9fa;
+  --sidebar-surface: #f7efff;
+  --sidebar-ink: #512b86;
+  --tint-hover: rgba(116, 66, 204, 0.07);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-accent: #8b58d6;
+  --brand-accent-hover: #9d6de0;
+  --brand-error: #f0a5dd;
+  --bg-page: #15101c;
+  --bg-secondary: #251b31;
+  --bg-grouped: #15101c;
+  --text-primary: #f7efff;
+  --text-secondary: #b4a3c7;
+  --text-tertiary: #827097;
+  --tutor-surface: #282036;
+  --lesson-success: #217849;
+  --lesson-completed-row: #192d25;
+  --lesson-completed-ink: #91dbab;
+  --lesson-current-row: #38264e;
+  --lesson-current-ink: #ffffff;
+  --phrase-surface: #21192d;
+  --phrase-border: #6e5690;
+  --chat-learner: #56328a;
+  --nav-surface: #1f172a;
+  --nav-border: #3c2d4c;
+  --nav-selected: #3d2854;
+  --sidebar-surface: #20162c;
+  --sidebar-ink: #e9d7ff;
+  --tint-hover: rgba(168, 121, 235, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --brand-accent: #8b58d6;
+    --brand-accent-hover: #9d6de0;
+    --brand-error: #f0a5dd;
+    --bg-page: #15101c;
+    --bg-secondary: #251b31;
+    --bg-grouped: #15101c;
+    --text-primary: #f7efff;
+    --text-secondary: #b4a3c7;
+    --text-tertiary: #827097;
+    --tutor-surface: #282036;
+    --lesson-success: #217849;
+    --lesson-completed-row: #192d25;
+    --lesson-completed-ink: #91dbab;
+    --lesson-current-row: #38264e;
+    --lesson-current-ink: #ffffff;
+    --phrase-surface: #21192d;
+    --phrase-border: #6e5690;
+    --chat-learner: #56328a;
+    --nav-surface: #1f172a;
+    --nav-border: #3c2d4c;
+    --nav-selected: #3d2854;
+    --sidebar-surface: #20162c;
+    --sidebar-ink: #e9d7ff;
+    --tint-hover: rgba(168, 121, 235, 0.12);
+  }
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

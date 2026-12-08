@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m01.ask_how_they_are",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 1,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask how they are",
+  "objective": "Ask how the tutor is",
+  "examplePhrase": "¿Cómo estás?",
+  "englishMeaning": "How are you?",
+  "pronunciationCue": "KOH-moh ehs-TAHS",
+  "referenceAudio": {
+    "file": "content/media/es/es.m01.ask_how_they_are.wav",
+    "sha256": "82a9d46ec75cb5b4c414c313e5f9aa4f7e08bb84b1579b60090fa86ffe8450bf",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "¡Hola! Pregúntame cómo estoy.",
+    "acceptableVariants": [
+      "Cómo estás",
+      "Qué tal",
+      "Cómo está"
+    ],
+    "retryHint": "Try asking: ¿Cómo estás?",
+    "completionRubric": "Hear the learner ask how the tutor is doing in Spanish."
+  }
+}

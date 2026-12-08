@@ -1,0 +1,29 @@
+{
+  "lessonKey": "de.m01.ask_origin",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 1,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask where someone is from",
+  "objective": "Ask where someone is from",
+  "examplePhrase": "Woher kommst du?",
+  "englishMeaning": "Where are you from?",
+  "pronunciationCue": "voh-HAIR kohmst doo",
+  "referenceAudio": {
+    "file": "content/media/de/de.m01.ask_origin.wav",
+    "sha256": "7ca145ebb272a547d63cf770c3e0781e72483656ec6423b6e832304537458223",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Ich reise gern! Frag mich, woher ich komme.",
+    "acceptableVariants": [
+      "Woher kommst du",
+      "Woher kommen Sie",
+      "Wo kommst du her"
+    ],
+    "retryHint": "Try asking: Woher kommst du?",
+    "completionRubric": "Hear the learner ask where the tutor is from in German."
+  }
+}

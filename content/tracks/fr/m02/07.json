@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m02.choose_drink",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 2,
+  "position": 7,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Choose between two drinks",
+  "objective": "Choose between two drinks",
+  "examplePhrase": "Je préfère le thé.",
+  "englishMeaning": "I prefer tea.",
+  "pronunciationCue": "zhuh pray-FAIR luh tay",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m02.choose_drink.wav",
+    "sha256": "568025f29fc5d6d07e1f6fb4a432c126720ff059eb921e32f101ebd53aa75a8f",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Vous préférez le café ou le thé ?",
+    "acceptableVariants": [
+      "Je préfère le thé",
+      "Je préfère le café",
+      "Je prends le thé"
+    ],
+    "retryHint": "Say: Je préfère le thé.",
+    "completionRubric": "Hear the learner state a preference between drinks in French."
+  }
+}

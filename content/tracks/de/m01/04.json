@@ -1,0 +1,30 @@
+{
+  "lessonKey": "de.m01.ask_how_they_are",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 1,
+  "position": 4,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Ask how they are",
+  "objective": "Ask how the tutor is",
+  "examplePhrase": "Wie geht’s dir?",
+  "englishMeaning": "How are you?",
+  "pronunciationCue": "vee GAYTS deer",
+  "referenceAudio": {
+    "file": "content/media/de/de.m01.ask_how_they_are.wav",
+    "sha256": "69fe08fb06f7fec7033627e37ee38f18d84dc67d21db3c8e479a6fa11647145c",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hallo! Frag mich, wie es mir geht.",
+    "acceptableVariants": [
+      "Wie geht's dir",
+      "Wie geht es dir",
+      "Wie geht's",
+      "Wie geht es Ihnen"
+    ],
+    "retryHint": "Try asking: Wie geht’s dir?",
+    "completionRubric": "Hear the learner ask how the tutor is doing in German."
+  }
+}

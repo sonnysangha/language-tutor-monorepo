@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m02.check_ingredient",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 2,
+  "position": 6,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Check an ingredient",
+  "objective": "Check an ingredient",
+  "examplePhrase": "¿Lleva leche?",
+  "englishMeaning": "Is there milk in it?",
+  "pronunciationCue": "YEH-vah LEH-cheh",
+  "referenceAudio": {
+    "file": "content/media/es/es.m02.check_ingredient.wav",
+    "sha256": "e547aeb635fb3cec76c2c37432fd750e20fec531951d768cf1fe70f64ef38917",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Le preparo nuestra bebida especial de la casa.",
+    "acceptableVariants": [
+      "Lleva leche",
+      "Tiene leche",
+      "Contiene leche"
+    ],
+    "retryHint": "Ask: ¿Lleva leche?",
+    "completionRubric": "Hear the learner check for an ingredient in Spanish."
+  }
+}

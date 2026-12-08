@@ -1,0 +1,29 @@
+{
+  "lessonKey": "fr.m03.compare_alternatives",
+  "revisionNumber": 1,
+  "trackSlug": "fr",
+  "moduleNumber": 3,
+  "position": 6,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Compare two alternatives",
+  "objective": "Compare two alternatives",
+  "examplePhrase": "Le bus coûte moins cher, mais le train est plus rapide.",
+  "englishMeaning": "The bus is cheaper, but the train is faster.",
+  "pronunciationCue": "luh boos koot mwahn shair, meh luh trahn eh ploo rah-PEED",
+  "referenceAudio": {
+    "file": "content/media/fr/fr.m03.compare_alternatives.wav",
+    "sha256": "cac84efd9dde0a6ec9aef78ac91e3003c7fe173faaa86b761c0311c944bbf34f",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Vous avez le choix entre le bus et le train. Qu’en pensez-vous ?",
+    "acceptableVariants": [
+      "Le bus coûte moins cher",
+      "Le train est plus rapide",
+      "Moins cher, mais plus rapide"
+    ],
+    "retryHint": "Compare both: Le bus coûte moins cher, mais le train est plus rapide.",
+    "completionRubric": "Hear the learner compare two travel options in French."
+  }
+}

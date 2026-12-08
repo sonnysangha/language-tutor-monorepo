@@ -1,0 +1,29 @@
+{
+  "lessonKey": "es.m03.travel_roleplay",
+  "revisionNumber": 1,
+  "trackSlug": "es",
+  "moduleNumber": 3,
+  "position": 10,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Complete a travel role-play",
+  "objective": "Explain a missed train, handle a follow-up, confirm an alternative",
+  "examplePhrase": "He perdido mi tren. ¿Puedo tomar el siguiente?",
+  "englishMeaning": "I missed my train. Can I take the next one?",
+  "pronunciationCue": "eh pehr-DEE-doh mee trehn. PWEH-doh toh-MAHR ehl see-GYEHN-teh",
+  "referenceAudio": {
+    "file": "content/media/es/es.m03.travel_roleplay.wav",
+    "sha256": "0b766ece71e902c03bebf05b6a3c14a33e14f37027203227b053172429c75566",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Buenos días, atención al viajero. ¿En qué puedo ayudarle?",
+    "acceptableVariants": [
+      "He perdido mi tren",
+      "Puedo tomar el siguiente",
+      "Si he entendido bien"
+    ],
+    "retryHint": "Explain you missed your train, ask about taking the next one, and confirm the new itinerary.",
+    "completionRubric": "Capstone: Hear the learner explain a missed train, handle a follow-up question, and confirm the alternative plan in Spanish."
+  }
+}

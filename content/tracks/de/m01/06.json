@@ -1,0 +1,28 @@
+{
+  "lessonKey": "de.m01.say_origin",
+  "revisionNumber": 1,
+  "trackSlug": "de",
+  "moduleNumber": 1,
+  "position": 6,
+  "accessTier": "pro",
+  "publishState": "published",
+  "title": "Say where you’re from",
+  "objective": "Say where you’re from",
+  "examplePhrase": "Ich komme aus London.",
+  "englishMeaning": "I’m from London.",
+  "pronunciationCue": "ikh KOH-meh ows LOHN-dohn",
+  "referenceAudio": {
+    "file": "content/media/de/de.m01.say_origin.wav",
+    "sha256": "9d9f05e2f39d87af16e4bb30104ddd2232502619088c0749b4af035d4d16a2be",
+    "mimeType": "audio/wav"
+  },
+  "tutorConfig": {
+    "opener": "Hallo! Woher kommst du?",
+    "acceptableVariants": [
+      "Ich komme aus",
+      "Ich bin aus"
+    ],
+    "retryHint": "Say 'Ich komme aus' plus your city or country.",
+    "completionRubric": "Hear the learner say where they are from in German."
+  }
+}

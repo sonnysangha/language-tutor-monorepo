@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Language Tutor",
+    "slug": "language-tutor",
+    "version": "1.0.0",
+    "scheme": "languagetutor",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.languagetutor.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Language Tutor uses your microphone for live spoken practice with the AI tutor."
+      }
+    },
+    "android": {
+      "package": "com.languagetutor.app",
+      "permissions": ["RECORD_AUDIO"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "@clerk/expo",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Language Tutor uses your microphone for live spoken practice with the AI tutor."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
