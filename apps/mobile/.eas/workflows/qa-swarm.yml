@@ -1,0 +1,177 @@
+name: QA Swarm (iOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: The number of a pull request to post the report on
+        type: string
+        default: ''
+
+permissions:
+  account:
+    role: developer
+
+jobs:
+  fingerprint:
+    type: fingerprint
+    environment: preview
+
+  get_build_ios:
+    type: get-build
+    needs: [fingerprint]
+    params:
+      platform: ios
+      profile: preview
+      simulator: true
+      fingerprint_hash: ${{ needs.fingerprint.outputs.ios_fingerprint_hash }}
+      wait_for_in_progress: true
+
+  build_ios:
+    type: build
+    needs: [get_build_ios]
+    if: ${{ !needs.get_build_ios.outputs.build_id }}
+    params:
+      platform: ios
+      profile: preview
+
+  repack_ios:
+    type: repack
+    needs: [get_build_ios]
+    if: ${{ needs.get_build_ios.outputs.build_id }}
+    params:
+      build_id: ${{ needs.get_build_ios.outputs.build_id }}
+      profile: preview
+
+  lane_ios_launch:
+    needs: [get_build_ios]
+    after: [build_ios, repack_ios]
+    environment: preview
+    env:
+      BUILD_ID: ${{ after.build_ios.outputs.build_id || after.repack_ios.outputs.build_id }}
+      PLATFORM: ios
+      FLOW: launch
+    outputs:
+      verdict: ${{ steps.lane.outputs.verdict }}
+      site_url: ${{ steps.lane.outputs.site_url }}
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - id: lane
+        run: bash .eas/agents/qa-lane.sh
+      - uses: eas/upload_artifact
+        if: ${{ always() }}
+        with:
+          type: other
+          name: qa-ios-launch-evidence
+          path: apps/mobile/agent-output/evidence/**/*
+
+  lane_ios_auth_navigation:
+    needs: [get_build_ios]
+    after: [build_ios, repack_ios]
+    environment: preview
+    env:
+      BUILD_ID: ${{ after.build_ios.outputs.build_id || after.repack_ios.outputs.build_id }}
+      PLATFORM: ios
+      FLOW: auth-and-navigation
+    outputs:
+      verdict: ${{ steps.lane.outputs.verdict }}
+      site_url: ${{ steps.lane.outputs.site_url }}
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - id: lane
+        run: bash .eas/agents/qa-lane.sh
+      - uses: eas/upload_artifact
+        if: ${{ always() }}
+        with:
+          type: other
+          name: qa-ios-auth-navigation-evidence
+          path: apps/mobile/agent-output/evidence/**/*
+
+  lane_ios_course_lesson:
+    needs: [get_build_ios]
+    after: [build_ios, repack_ios]
+    environment: preview
+    env:
+      BUILD_ID: ${{ after.build_ios.outputs.build_id || after.repack_ios.outputs.build_id }}
+      PLATFORM: ios
+      FLOW: course-and-lesson
+    outputs:
+      verdict: ${{ steps.lane.outputs.verdict }}
+      site_url: ${{ steps.lane.outputs.site_url }}
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - id: lane
+        run: bash .eas/agents/qa-lane.sh
+      - uses: eas/upload_artifact
+        if: ${{ always() }}
+        with:
+          type: other
+          name: qa-ios-course-lesson-evidence
+          path: apps/mobile/agent-output/evidence/**/*
+
+  lane_ios_account_billing:
+    needs: [get_build_ios]
+    after: [build_ios, repack_ios]
+    environment: preview
+    env:
+      BUILD_ID: ${{ after.build_ios.outputs.build_id || after.repack_ios.outputs.build_id }}
+      PLATFORM: ios
+      FLOW: account-and-billing
+    outputs:
+      verdict: ${{ steps.lane.outputs.verdict }}
+      site_url: ${{ steps.lane.outputs.site_url }}
+    steps:
+      - uses: eas/checkout
+      - uses: eas/install_node_modules
+      - id: lane
+        run: bash .eas/agents/qa-lane.sh
+      - uses: eas/upload_artifact
+        if: ${{ always() }}
+        with:
+          type: other
+          name: qa-ios-account-billing-evidence
+          path: apps/mobile/agent-output/evidence/**/*
+
+  report:
+    type: doc
+    after: [lane_ios_launch, lane_ios_auth_navigation, lane_ios_course_lesson, lane_ios_account_billing]
+    params:
+      md: |
+        # QA Swarm report (iOS)
+
+        - **iOS, launch:** ${{ after.lane_ios_launch.outputs.verdict || 'FAIL: The lane did not finish.' }} [Evidence site](${{ after.lane_ios_launch.outputs.site_url }})
+        - **iOS, auth-and-navigation:** ${{ after.lane_ios_auth_navigation.outputs.verdict || 'FAIL: The lane did not finish.' }} [Evidence site](${{ after.lane_ios_auth_navigation.outputs.site_url }})
+        - **iOS, course-and-lesson:** ${{ after.lane_ios_course_lesson.outputs.verdict || 'FAIL: The lane did not finish.' }} [Evidence site](${{ after.lane_ios_course_lesson.outputs.site_url }})
+        - **iOS, account-and-billing:** ${{ after.lane_ios_account_billing.outputs.verdict || 'FAIL: The lane did not finish.' }} [Evidence site](${{ after.lane_ios_account_billing.outputs.site_url }})
+
+  pr_comment:
+    after: [lane_ios_launch, lane_ios_auth_navigation, lane_ios_course_lesson, lane_ios_account_billing]
+    if: ${{ inputs.pr_number }}
+    environment: preview
+    env:
+      PR_NUMBER: ${{ inputs.pr_number }}
+      REPORT: |
+        ## QA Swarm (iOS)
+
+        - **iOS, launch:** ${{ after.lane_ios_launch.outputs.verdict || 'FAIL: The lane did not finish.' }} [Evidence site](${{ after.lane_ios_launch.outputs.site_url }})
+        - **iOS, auth-and-navigation:** ${{ after.lane_ios_auth_navigation.outputs.verdict || 'FAIL: The lane did not finish.' }} [Evidence site](${{ after.lane_ios_auth_navigation.outputs.site_url }})
+        - **iOS, course-and-lesson:** ${{ after.lane_ios_course_lesson.outputs.verdict || 'FAIL: The lane did not finish.' }} [Evidence site](${{ after.lane_ios_course_lesson.outputs.site_url }})
+        - **iOS, account-and-billing:** ${{ after.lane_ios_account_billing.outputs.verdict || 'FAIL: The lane did not finish.' }} [Evidence site](${{ after.lane_ios_account_billing.outputs.site_url }})
+    steps:
+      - run: |
+          node -e '
+            const { GITHUB_REPOSITORY, GITHUB_TOKEN, PR_NUMBER, REPORT } = process.env;
+            fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments`, {
+              method: "POST",
+              headers: { accept: "application/vnd.github+json", authorization: `Bearer ${GITHUB_TOKEN}` },
+              body: JSON.stringify({ body: REPORT }),
+            }).then(response => {
+              if (!response.ok) {
+                console.error(`GitHub returned ${response.status}. Check GITHUB_TOKEN and GITHUB_REPOSITORY in the preview environment.`);
+                process.exit(1);
+              }
+            });
+          '

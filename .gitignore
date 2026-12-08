@@ -41,3 +41,7 @@ apps/mobile/android/
 npm-debug.log*
 pnpm-debug.log*
 yarn-error.log*
+
+# Expo Simulators & Agentic Workflows
+.env.eas-simulator
+agent-output/
