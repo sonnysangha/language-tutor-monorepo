@@ -16,7 +16,9 @@
     },
     "android": {
       "package": "com.languagetutor.app",
-      "permissions": ["RECORD_AUDIO"]
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
     },
     "plugins": [
       "expo-router",
@@ -27,7 +29,8 @@
         {
           "microphonePermission": "Language Tutor uses your microphone for live spoken practice with the AI tutor."
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": false

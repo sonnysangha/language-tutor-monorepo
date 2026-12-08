@@ -7,7 +7,7 @@ A Turborepo monorepo powering **Language Tutor** across **Next.js (Web)** and **
 ```
 ├── apps/
 │   ├── web/               # Next.js 16 App Router + Tailwind CSS + @clerk/nextjs + convex/react-clerk
-│   └── mobile/            # Standard Expo (SDK 54, Expo Router, no Exact) + @clerk/expo + convex/react-clerk
+│   └── mobile/            # Standard Expo (SDK 58, Expo Router, no Exact) + @clerk/expo v4 + convex/react-clerk
 ├── packages/
 │   ├── backend/           # Shared Convex backend (schema, queries, mutations, actions, HTTP endpoints, tests)
 │   └── contracts/         # Shared Zod schemas, error codes, tutor profiles, transcript parser, brand theme tokens

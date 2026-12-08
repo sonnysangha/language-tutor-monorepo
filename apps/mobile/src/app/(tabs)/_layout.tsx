@@ -43,7 +43,7 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: "Learn",
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
             <Ionicons name="book-outline" size={size} color={color} />
           ),
         }}
@@ -52,7 +52,7 @@ export default function TabsLayout() {
         name="modules"
         options={{
           title: "Modules",
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
             <Ionicons name="list-outline" size={size} color={color} />
           ),
         }}
@@ -61,7 +61,7 @@ export default function TabsLayout() {
         name="account"
         options={{
           title: "Account",
-          tabBarIcon: ({ color, size }) => (
+          tabBarIcon: ({ color, size }: { color: string; size: number }) => (
             <Ionicons name="person-outline" size={size} color={color} />
           ),
         }}

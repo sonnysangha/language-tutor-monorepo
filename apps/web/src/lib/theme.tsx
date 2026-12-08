@@ -10,7 +10,7 @@ import {
 } from "react";
 import type { AppearancePreference } from "@language-tutor/contracts";
 
-const STORAGE_KEY = "lt-appearance";
+const STORAGE_KEY = "color-scheme";
 
 interface ThemeContextValue {
   appearance: AppearancePreference;
@@ -24,36 +24,50 @@ const ThemeContext = createContext<ThemeContextValue>({
 
 function applyAppearance(pref: AppearancePreference) {
   if (typeof document === "undefined") return;
-  const root = document.documentElement;
-  if (pref === "system") {
-    root.removeAttribute("data-theme");
-  } else {
-    root.setAttribute("data-theme", pref);
+  const meta = document.querySelector<HTMLMetaElement>(
+    'meta[name="color-scheme"]'
+  );
+  if (meta) {
+    meta.content = pref === "system" ? "light dark" : pref;
   }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [appearance, setAppearanceState] = useState<AppearancePreference>("system");
+  const [appearance, setAppearanceState] =
+    useState<AppearancePreference>("system");
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "light" || saved === "dark" || saved === "system") {
-        setAppearanceState(saved);
-        applyAppearance(saved);
+    const syncFromStorage = () => {
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        const next: AppearancePreference =
+          saved === "light" || saved === "dark" ? saved : "system";
+        setAppearanceState(next);
+        applyAppearance(next);
+      } catch {
+        // Ignore storage errors
       }
-    } catch {
-      // Ignore storage access errors
-    }
+    };
+
+    syncFromStorage();
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key === STORAGE_KEY) syncFromStorage();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const setAppearance = useCallback((next: AppearancePreference) => {
     setAppearanceState(next);
     applyAppearance(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, next);
+      if (next === "system") {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(STORAGE_KEY, next);
+      }
     } catch {
-      // Ignore storage access errors
+      // Ignore storage errors
     }
   }, []);
 

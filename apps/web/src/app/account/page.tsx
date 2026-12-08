@@ -1,13 +1,13 @@
 "use client";
 
-import { SignInButton, useAuth, useClerk, useUser } from "@clerk/nextjs";
+import { SignInButton, useAuth, useClerk, useSession, useUser } from "@clerk/nextjs";
 import { api } from "@language-tutor/backend/api";
 import type { AppearancePreference } from "@language-tutor/contracts";
 import { useAction, useConvexAuth, useQuery } from "convex/react";
 import { Loader2, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProChip, ProfileAvatar } from "@/components/UiPrimitives";
 import { useTheme } from "@/lib/theme";
 
@@ -21,6 +21,7 @@ export default function AccountPage() {
   const router = useRouter();
   const { isLoaded, isSignedIn } = useAuth();
   const { signOut } = useClerk();
+  const { session } = useSession();
   const { user } = useUser();
   const { isAuthenticated } = useConvexAuth();
   const { appearance, setAppearance } = useTheme();
@@ -43,7 +44,7 @@ export default function AccountPage() {
   const [syncing, setSyncing] = useState(false);
   const [syncFeedback, setSyncFeedback] = useState("");
 
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const deleteDialogRef = useRef<HTMLDialogElement | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
 
@@ -115,6 +116,7 @@ export default function AccountPage() {
     setSyncing(true);
     setSyncFeedback("");
     try {
+      await session?.reload().catch(() => {});
       const res = await syncMyEntitlement({ force: true });
       setSyncFeedback(
         res.hasProLessons
@@ -146,7 +148,7 @@ export default function AccountPage() {
           ? err.message
           : "Account deletion requires recent sign-in."
       );
-      setShowDeleteModal(false);
+      deleteDialogRef.current?.close();
     } finally {
       setDeleting(false);
     }
@@ -367,7 +369,7 @@ export default function AccountPage() {
           >
             <button
               type="button"
-              onClick={() => setShowDeleteModal(true)}
+              onClick={() => deleteDialogRef.current?.showModal()}
               className="cursor-pointer text-sm font-semibold"
               style={{ color: "var(--brand-error)" }}
             >
@@ -388,51 +390,45 @@ export default function AccountPage() {
         </section>
       </div>
 
-      {showDeleteModal && (
-        <div
-          role="alertdialog"
-          aria-modal="true"
-          aria-label="Delete account?"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-        >
-          <div
-            className="w-full max-w-sm rounded-2xl border p-6 shadow-xl"
-            style={{
-              backgroundColor: "var(--bg-page)",
-              borderColor: "var(--nav-border)",
-            }}
+      <dialog
+        ref={deleteDialogRef}
+        aria-labelledby="delete-account-title"
+        className="w-full max-w-sm rounded-2xl border p-6 shadow-xl"
+        style={{
+          backgroundColor: "var(--bg-page)",
+          borderColor: "var(--nav-border)",
+          color: "var(--text-primary)",
+        }}
+      >
+        <h1 id="delete-account-title" className="text-lg font-bold">
+          Delete account?
+        </h1>
+        <p className="mt-2 text-sm" style={{ color: "var(--text-secondary)" }}>
+          This removes your account and all your progress. It can’t be undone.
+          You may need to sign in again first.
+        </p>
+        <div className="mt-5 flex justify-end gap-2">
+          <button
+            type="button"
+            autoFocus
+            onClick={() => deleteDialogRef.current?.close()}
+            disabled={deleting}
+            className="cursor-pointer rounded-xl border px-4 py-2 text-sm font-medium"
+            style={{ borderColor: "var(--nav-border)" }}
           >
-            <h2 className="text-lg font-bold">Delete account?</h2>
-            <p
-              className="mt-2 text-sm"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              This removes your account and all your progress. It can’t be
-              undone. You may need to sign in again first.
-            </p>
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowDeleteModal(false)}
-                disabled={deleting}
-                className="cursor-pointer rounded-xl border px-4 py-2 text-sm font-medium"
-                style={{ borderColor: "var(--nav-border)" }}
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleDeleteAccount()}
-                disabled={deleting}
-                className="cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-                style={{ backgroundColor: "var(--brand-error)" }}
-              >
-                {deleting ? "Deleting…" : "Delete account"}
-              </button>
-            </div>
-          </div>
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleDeleteAccount()}
+            disabled={deleting}
+            className="cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            style={{ backgroundColor: "var(--brand-error)" }}
+          >
+            {deleting ? "Deleting…" : "Delete account"}
+          </button>
         </div>
-      )}
+      </dialog>
     </div>
   );
 }

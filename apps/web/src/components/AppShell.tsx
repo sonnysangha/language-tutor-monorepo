@@ -45,7 +45,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     >
       {showChrome && (
         <aside
-          className="hidden md:flex md:w-60 md:shrink-0 md:flex-col md:border-r md:px-2 md:py-4"
+          className="hidden md:sticky md:top-0 md:flex md:h-dvh md:w-60 md:shrink-0 md:flex-col md:border-r md:px-2 md:py-4"
           style={{
             backgroundColor: "var(--sidebar-surface)",
             borderColor: "var(--nav-border)",

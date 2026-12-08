@@ -4,8 +4,9 @@ import { api } from "@language-tutor/backend/api";
 import { ConvexReactClient, useAction, useConvexAuth, useMutation } from "convex/react";
 import { ConvexProviderWithClerk } from "convex/react-clerk";
 import { Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import { StatusBar as ExpoStatusBar } from "expo-status-bar";
 import { useEffect, useRef } from "react";
+import { StatusBar as RNStatusBar } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ThemeProvider, useTheme } from "@/hooks/useTheme";
 
@@ -47,9 +48,17 @@ function LearnerBootstrap() {
 
 function AppNavigator() {
   const { resolved, colors } = useTheme();
+
+  useEffect(() => {
+    RNStatusBar.setBarStyle(
+      resolved === "dark" ? "light-content" : "dark-content",
+      true
+    );
+  }, [resolved]);
+
   return (
     <>
-      <StatusBar style={resolved === "dark" ? "light" : "dark"} />
+      <ExpoStatusBar style={resolved === "dark" ? "light" : "dark"} />
       <Stack
         screenOptions={{
           headerShown: false,

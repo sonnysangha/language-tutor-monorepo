@@ -1,4 +1,4 @@
-import { useClerk, useUser } from "@clerk/expo";
+import { useClerk, useSession, useUser } from "@clerk/expo";
 import { api } from "@language-tutor/backend/api";
 import type { AppearancePreference } from "@language-tutor/contracts";
 import { useAction, useConvexAuth, useQuery } from "convex/react";
@@ -27,6 +27,7 @@ export default function AccountTabScreen() {
   const router = useRouter();
   const { colors, appearance, setAppearance } = useTheme();
   const { signOut } = useClerk();
+  const { session } = useSession();
   const { user } = useUser();
   const { isAuthenticated } = useConvexAuth();
 
@@ -85,6 +86,7 @@ export default function AccountTabScreen() {
     setSyncing(true);
     setSyncFeedback("");
     try {
+      await session?.reload().catch(() => {});
       const res = await syncMyEntitlement({ force: true });
       setSyncFeedback(
         res.hasProLessons

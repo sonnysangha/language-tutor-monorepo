@@ -7,7 +7,7 @@ import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useAudioPlayer } from "expo-audio";
 import * as Haptics from "expo-haptics";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -66,7 +66,7 @@ export default function LessonScreen() {
   const [navError, setNavError] = useState("");
   const [completing, setCompleting] = useState(false);
 
-  const scrollRef = useRef<ScrollView | null>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView> | null>(null);
 
   const activeAttempt = useQuery(
     api.attempts.getAttempt,

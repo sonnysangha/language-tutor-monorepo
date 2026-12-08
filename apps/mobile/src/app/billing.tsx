@@ -1,3 +1,5 @@
+import { useSession } from "@clerk/expo";
+import { openInBrowser } from "@clerk/expo/native-to-web";
 import { Ionicons } from "@expo/vector-icons";
 import { api } from "@language-tutor/backend/api";
 import { useAction, useConvexAuth, useQuery } from "convex/react";
@@ -26,6 +28,7 @@ const PRO_FEATURES = [
 export default function BillingScreen() {
   const router = useRouter();
   const { colors } = useTheme();
+  const { session } = useSession();
   const { isAuthenticated } = useConvexAuth();
   const entitlement = useQuery(
     api.entitlements.getMyEntitlement,
@@ -42,15 +45,17 @@ export default function BillingScreen() {
   async function handleOpenWebBilling() {
     setError("");
     setOpening(true);
+    const destination = `${WEB_APP_URL}/billing?origin=mobile`;
     try {
-      const returnUrl = Linking.createURL("/billing-return", {
-        scheme: "languagetutor",
-      });
-      await WebBrowser.openAuthSessionAsync(
-        `${WEB_APP_URL}/billing?origin=mobile`,
-        returnUrl
-      );
-      // Automatically re-verify subscription status when returning from browser
+      try {
+        await openInBrowser({ destination });
+      } catch {
+        const returnUrl = Linking.createURL("/billing-return", {
+          scheme: "languagetutor",
+        });
+        await WebBrowser.openAuthSessionAsync(destination, returnUrl);
+      }
+      await session?.reload().catch(() => {});
       await syncMyEntitlement({ force: true }).catch(() => {});
     } catch {
       setError("Could not open web billing. Please try again.");
@@ -63,6 +68,7 @@ export default function BillingScreen() {
     setSyncing(true);
     setError("");
     try {
+      await session?.reload().catch(() => {});
       await syncMyEntitlement({ force: true });
     } catch (err) {
       setError(

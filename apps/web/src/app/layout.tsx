@@ -10,9 +10,15 @@ export const metadata: Metadata = {
     "Speak French, German, and Spanish with a live AI tutor powered by GPT-Live, Convex, and Clerk.",
 };
 
+const colorSchemeInitScript = `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').content=s}}catch(e){}`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: colorSchemeInitScript }} />
+      </head>
       <body>
         <Providers>
           <AppShell>{children}</AppShell>

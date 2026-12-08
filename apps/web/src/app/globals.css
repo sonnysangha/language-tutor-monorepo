@@ -2,87 +2,37 @@
 
 :root {
   color-scheme: light dark;
-  --brand-accent: #7442cc;
-  --brand-accent-hover: #6335b4;
-  --brand-error: #802466;
-  --bg-page: #fdfaff;
-  --bg-secondary: #f3edf9;
-  --bg-grouped: #f6effc;
-  --text-primary: #1e122b;
-  --text-secondary: #635473;
-  --text-tertiary: #8a7a9c;
-  --tutor-surface: #f0eafb;
-  --lesson-success: #207346;
-  --lesson-completed-row: #edf7ef;
-  --lesson-completed-ink: #216744;
-  --lesson-current-row: #ede2fa;
+  --brand-accent: light-dark(#7442cc, #8b58d6);
+  --brand-accent-hover: light-dark(#6335b4, #9d6de0);
+  --brand-error: light-dark(#802466, #f0a5dd);
+  --bg-page: light-dark(#fdfaff, #15101c);
+  --bg-secondary: light-dark(#f3edf9, #251b31);
+  --bg-grouped: light-dark(#f6effc, #15101c);
+  --text-primary: light-dark(#1e122b, #f7efff);
+  --text-secondary: light-dark(#635473, #b4a3c7);
+  --text-tertiary: light-dark(#8a7a9c, #827097);
+  --tutor-surface: light-dark(#f0eafb, #282036);
+  --lesson-success: light-dark(#207346, #217849);
+  --lesson-completed-row: light-dark(#edf7ef, #192d25);
+  --lesson-completed-ink: light-dark(#216744, #91dbab);
+  --lesson-current-row: light-dark(#ede2fa, #38264e);
   --lesson-current-ink: #ffffff;
-  --phrase-surface: #fcf8ff;
-  --phrase-border: #9b82bd;
-  --chat-learner: #512b86;
-  --nav-surface: #faf5ff;
-  --nav-border: #e4d8f1;
-  --nav-selected: #e8d9fa;
-  --sidebar-surface: #f7efff;
-  --sidebar-ink: #512b86;
-  --tint-hover: rgba(116, 66, 204, 0.07);
-}
+  --phrase-surface: light-dark(#fcf8ff, #21192d);
+  --phrase-border: light-dark(#9b82bd, #6e5690);
+  --chat-learner: light-dark(#512b86, #56328a);
+  --nav-surface: light-dark(#faf5ff, #1f172a);
+  --nav-border: light-dark(#e4d8f1, #3c2d4c);
+  --nav-selected: light-dark(#e8d9fa, #3d2854);
+  --sidebar-surface: light-dark(#f7efff, #20162c);
+  --sidebar-ink: light-dark(#512b86, #e9d7ff);
+  --tint-hover: light-dark(rgba(116, 66, 204, 0.07), rgba(168, 121, 235, 0.12));
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --brand-accent: #8b58d6;
-  --brand-accent-hover: #9d6de0;
-  --brand-error: #f0a5dd;
-  --bg-page: #15101c;
-  --bg-secondary: #251b31;
-  --bg-grouped: #15101c;
-  --text-primary: #f7efff;
-  --text-secondary: #b4a3c7;
-  --text-tertiary: #827097;
-  --tutor-surface: #282036;
-  --lesson-success: #217849;
-  --lesson-completed-row: #192d25;
-  --lesson-completed-ink: #91dbab;
-  --lesson-current-row: #38264e;
-  --lesson-current-ink: #ffffff;
-  --phrase-surface: #21192d;
-  --phrase-border: #6e5690;
-  --chat-learner: #56328a;
-  --nav-surface: #1f172a;
-  --nav-border: #3c2d4c;
-  --nav-selected: #3d2854;
-  --sidebar-surface: #20162c;
-  --sidebar-ink: #e9d7ff;
-  --tint-hover: rgba(168, 121, 235, 0.12);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
-    --brand-accent: #8b58d6;
-    --brand-accent-hover: #9d6de0;
-    --brand-error: #f0a5dd;
-    --bg-page: #15101c;
-    --bg-secondary: #251b31;
-    --bg-grouped: #15101c;
-    --text-primary: #f7efff;
-    --text-secondary: #b4a3c7;
-    --text-tertiary: #827097;
-    --tutor-surface: #282036;
-    --lesson-success: #217849;
-    --lesson-completed-row: #192d25;
-    --lesson-completed-ink: #91dbab;
-    --lesson-current-row: #38264e;
-    --lesson-current-ink: #ffffff;
-    --phrase-surface: #21192d;
-    --phrase-border: #6e5690;
-    --chat-learner: #56328a;
-    --nav-surface: #1f172a;
-    --nav-border: #3c2d4c;
-    --nav-selected: #3d2854;
-    --sidebar-surface: #20162c;
-    --sidebar-ink: #e9d7ff;
-    --tint-hover: rgba(168, 121, 235, 0.12);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
   }
 }
 
@@ -93,4 +43,15 @@ body {
   color: var(--text-primary);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

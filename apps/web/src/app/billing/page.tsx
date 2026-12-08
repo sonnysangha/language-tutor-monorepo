@@ -5,6 +5,7 @@ import {
   SignInButton,
   useAuth,
   useClerk,
+  useSession,
 } from "@clerk/nextjs";
 import { api } from "@language-tutor/backend/api";
 import { useAction, useConvexAuth, useQuery } from "convex/react";
@@ -29,6 +30,7 @@ function BillingContent() {
 
   const { isLoaded, isSignedIn } = useAuth();
   const { signOut } = useClerk();
+  const { session } = useSession();
   const { isAuthenticated } = useConvexAuth();
 
   const entitlement = useQuery(
@@ -48,6 +50,7 @@ function BillingContent() {
   async function handleRefresh() {
     setSyncing(true);
     try {
+      await session?.reload().catch(() => {});
       await syncMyEntitlement({ force: true });
     } finally {
       setSyncing(false);
