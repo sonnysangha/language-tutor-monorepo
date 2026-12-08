@@ -1,11 +1,9 @@
 import { useSession } from "@clerk/expo";
-import { openInBrowser } from "@clerk/expo/native-to-web";
+import { isSessionTransferError, openInBrowser } from "@clerk/expo/native-to-web";
 import { Ionicons } from "@expo/vector-icons";
 import { api } from "@language-tutor/backend/api";
 import { useAction, useConvexAuth, useQuery } from "convex/react";
-import * as Linking from "expo-linking";
 import { useRouter } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
 import {
   Pressable,
@@ -47,18 +45,19 @@ export default function BillingScreen() {
     setOpening(true);
     const destination = `${WEB_APP_URL}/billing?origin=mobile`;
     try {
-      try {
-        await openInBrowser({ destination });
-      } catch {
-        const returnUrl = Linking.createURL("/billing-return", {
-          scheme: "languagetutor",
-        });
-        await WebBrowser.openAuthSessionAsync(destination, returnUrl);
-      }
+      await openInBrowser({ destination });
       await session?.reload().catch(() => {});
       await syncMyEntitlement({ force: true }).catch(() => {});
-    } catch {
-      setError("Could not open web billing. Please try again.");
+    } catch (err) {
+      if (isSessionTransferError(err) && err.code === "signed_out") {
+        router.replace("/(auth)/sign-in");
+        return;
+      }
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not open web billing. Please try again."
+      );
     } finally {
       setOpening(false);
     }
