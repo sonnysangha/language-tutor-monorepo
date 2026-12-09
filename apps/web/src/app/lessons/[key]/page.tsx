@@ -4,22 +4,28 @@ import { SignInButton, useAuth } from "@clerk/nextjs";
 import { api } from "@language-tutor/backend/api";
 import type { Id } from "@language-tutor/backend/dataModel";
 import {
+  getLessonGuide,
   tutorForCourse,
+  type PhraseRegister,
   type TranscriptTurn,
 } from "@language-tutor/contracts";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import {
   ArrowLeft,
+  AudioWaveform,
   Check,
+  ChevronRight,
+  Lightbulb,
   Loader2,
   Lock,
+  MessageSquare,
   Mic,
   MicOff,
   Phone,
   PhoneOff,
   Send,
   Volume2,
-  AudioWaveform,
+  X,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -34,6 +40,16 @@ import {
 } from "@/lib/voice-client";
 
 type VoiceStatus = "idle" | "connecting" | "live" | "ended" | "failed";
+type LessonTab = "practice" | "guide";
+
+const REGISTER_LABELS: Record<PhraseRegister, string> = {
+  core: "Core",
+  casual: "Casual",
+  polite: "Polite",
+  "follow-up": "Follow-up",
+};
+
+const STAGE_LABELS = ["Warm-up", "Expand", "Roleplay", "Ready to complete"];
 
 export default function LessonPage() {
   const params = useParams<{ key: string }>();
@@ -50,8 +66,13 @@ export default function LessonPage() {
 
   const createAttempt = useMutation(api.attempts.createAttempt);
   const cancelActiveAttempt = useMutation(api.attempts.cancelActiveAttempt);
-  const completeLessonManually = useMutation(api.progress.completeLessonManually);
+  const completeLessonManually = useMutation(
+    api.progress.completeLessonManually
+  );
   const saveTrackPosition = useMutation(api.progress.saveTrackPosition);
+
+  const [activeTab, setActiveTab] = useState<LessonTab>("practice");
+  const [showHints, setShowHints] = useState(false);
 
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>("idle");
   const [activeAttemptId, setActiveAttemptId] =
@@ -100,6 +121,8 @@ export default function LessonPage() {
 
   // Reset per-lesson UI state when switching lessons outside an active call
   useEffect(() => {
+    setActiveTab("practice");
+    setShowHints(false);
     setTextMessages([]);
     setTextDraft("");
     setTextError("");
@@ -159,7 +182,6 @@ export default function LessonPage() {
     stopReferenceAudio();
 
     try {
-      // Try live tutor TTS first, gracefully fall back to authored Convex reference clip
       const tts = await requestTutorAudioUrl(lesson.lessonKey, getApiToken);
       const url = tts.ok ? tts.url : lesson.referenceAudioUrl;
       if (!url) {
@@ -176,14 +198,21 @@ export default function LessonPage() {
     }
   };
 
-  const handleSendText = async () => {
-    const trimmed = textDraft.trim();
-    if (!trimmed || textSending || !lesson || lesson.access !== "granted") return;
+  const sendTextMessage = async (messageText: string) => {
+    const trimmed = messageText.trim();
+    if (!trimmed || textSending || !lesson || lesson.access !== "granted") {
+      return;
+    }
 
+    setActiveTab("practice");
+    setShowHints(false);
     setTextDraft("");
     setTextError("");
     setTextSending(trimmed);
-    setTimeout(() => threadEndRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+    setTimeout(
+      () => threadEndRef.current?.scrollIntoView({ behavior: "smooth" }),
+      50
+    );
 
     const history = textMessages.map((m) => ({
       role: m.role,
@@ -208,11 +237,20 @@ export default function LessonPage() {
       { id: `u-${Date.now()}`, role: "user", content: trimmed },
       { id: `a-${Date.now() + 1}`, role: "assistant", content: res.reply },
     ]);
-    setTimeout(() => threadEndRef.current?.scrollIntoView({ behavior: "smooth" }), 50);
+    setTimeout(
+      () => threadEndRef.current?.scrollIntoView({ behavior: "smooth" }),
+      50
+    );
+  };
+
+  const handleSendText = async () => {
+    await sendTextMessage(textDraft);
   };
 
   const handleStartVoice = async () => {
     if (!lesson || lesson.access !== "granted") return;
+    setActiveTab("practice");
+    setShowHints(false);
     stopReferenceAudio();
     setVoiceError("");
     setVoiceMicDenied(false);
@@ -385,10 +423,19 @@ export default function LessonPage() {
 
   const granted = lesson && lesson.access === "granted" ? lesson : null;
   const tutor = granted ? tutorForCourse(granted.trackSlug) : null;
+  const guide = granted ? getLessonGuide(granted.lessonKey) : null;
+
   const showVoiceConversation =
     voiceStatus === "live" || voiceStatus === "ended";
   const showOpeningExamples =
     !showVoiceConversation && textMessages.length === 0 && !textSending;
+
+  const learnerTurns =
+    textMessages.filter((m) => m.role === "user").length +
+    voiceTurns.filter((t) => t.learner).length;
+  const stageIndex = granted?.isCompleted
+    ? 3
+    : Math.min(learnerTurns, STAGE_LABELS.length - 1);
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col md:h-dvh">
@@ -420,6 +467,7 @@ export default function LessonPage() {
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
               {granted.trackDisplayName} · Module {granted.moduleNumber} ·
               Lesson {granted.position}
+              {guide ? ` · ~${guide.estimatedMinutes} min` : ""}
             </p>
           )}
         </div>
@@ -430,7 +478,10 @@ export default function LessonPage() {
               <button
                 type="button"
                 onClick={() =>
-                  void handleSwitchLesson(granted.previousLessonKey!, "previous")
+                  void handleSwitchLesson(
+                    granted.previousLessonKey!,
+                    "previous"
+                  )
                 }
                 className="hidden cursor-pointer items-center gap-1 rounded-xl px-3 py-2 text-sm font-semibold hover:bg-[var(--tint-hover)] sm:inline-flex"
                 style={{ color: "var(--sidebar-ink)" }}
@@ -462,7 +513,12 @@ export default function LessonPage() {
                 onClick={() => void handleMarkComplete()}
                 disabled={completing}
                 className="inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-xl px-3 text-sm font-semibold hover:bg-[var(--tint-hover)] disabled:opacity-50"
-                style={{ color: "var(--sidebar-ink)" }}
+                style={{
+                  color:
+                    stageIndex >= 3
+                      ? "var(--lesson-success)"
+                      : "var(--sidebar-ink)",
+                }}
               >
                 <Check className="h-4 w-4" />
                 <span className="hidden sm:inline">
@@ -473,6 +529,60 @@ export default function LessonPage() {
           </div>
         )}
       </header>
+
+      {granted && guide && (
+        <div
+          className="shrink-0 border-b px-4 py-2 md:px-8"
+          style={{
+            backgroundColor: "var(--bg-page)",
+            borderColor: "var(--nav-border)",
+          }}
+        >
+          <div
+            role="tablist"
+            aria-label="Lesson view"
+            className="mx-auto grid max-w-2xl grid-cols-2 gap-1 rounded-xl p-1"
+            style={{ backgroundColor: "var(--bg-secondary)" }}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "practice"}
+              onClick={() => setActiveTab("practice")}
+              className="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors"
+              style={{
+                backgroundColor:
+                  activeTab === "practice"
+                    ? "var(--nav-selected)"
+                    : "transparent",
+                color:
+                  activeTab === "practice"
+                    ? "var(--sidebar-ink)"
+                    : "var(--text-secondary)",
+              }}
+            >
+              Practice
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "guide"}
+              onClick={() => setActiveTab("guide")}
+              className="cursor-pointer rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors"
+              style={{
+                backgroundColor:
+                  activeTab === "guide" ? "var(--nav-selected)" : "transparent",
+                color:
+                  activeTab === "guide"
+                    ? "var(--sidebar-ink)"
+                    : "var(--text-secondary)",
+              }}
+            >
+              Lesson Guide ({guide.keyPhrases.length} phrases)
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 py-6 md:px-8">
@@ -521,19 +631,270 @@ export default function LessonPage() {
                 </Link>
               ) : null}
             </div>
+          ) : activeTab === "guide" && guide ? (
+            <div className="flex flex-col gap-7 pb-6">
+              <section className="space-y-3">
+                <p
+                  className="text-xs font-bold tracking-wider uppercase"
+                  style={{ color: "var(--sidebar-ink)" }}
+                >
+                  {guide.levelLabel} · ~{guide.estimatedMinutes} min
+                </p>
+                <h2 className="text-xl font-bold tracking-tight">
+                  {guide.setting}
+                </h2>
+                <p
+                  className="text-sm leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {guide.roleplayBrief}
+                </p>
+
+                <ol className="space-y-2.5 pt-2">
+                  {guide.practiceSteps.map((step, idx) => (
+                    <li key={step} className="flex items-start gap-3 text-sm">
+                      <span
+                        className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold"
+                        style={{
+                          backgroundColor: "var(--nav-selected)",
+                          color: "var(--sidebar-ink)",
+                        }}
+                      >
+                        {idx + 1}
+                      </span>
+                      <span className="leading-relaxed">{step}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+
+              <hr style={{ borderColor: "var(--nav-border)" }} />
+
+              <section className="space-y-2">
+                <h3 className="text-base font-bold">Key phrases</h3>
+                <div
+                  className="divide-y"
+                  style={{ borderColor: "var(--nav-border)" }}
+                >
+                  {guide.keyPhrases.map((item, idx) => (
+                    <div
+                      key={item.phrase}
+                      className="py-4 first:pt-2"
+                      style={{ borderColor: "var(--nav-border)" }}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              lang={lesson.trackSlug}
+                              className="text-base font-bold"
+                            >
+                              {item.phrase}
+                            </span>
+                            <span
+                              className="rounded-md px-2 py-0.5 text-[11px] font-semibold"
+                              style={{
+                                backgroundColor:
+                                  item.register === "core"
+                                    ? "var(--nav-selected)"
+                                    : "var(--bg-secondary)",
+                                color:
+                                  item.register === "core"
+                                    ? "var(--sidebar-ink)"
+                                    : "var(--text-secondary)",
+                              }}
+                            >
+                              {REGISTER_LABELS[item.register]}
+                            </span>
+                          </div>
+                          <p className="text-sm">{item.meaning}</p>
+                        </div>
+
+                        {idx === 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => void handlePlayAudio()}
+                            disabled={
+                              audioLoading ||
+                              voiceStatus === "live" ||
+                              voiceStatus === "connecting"
+                            }
+                            aria-label="Play pronunciation"
+                            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full hover:opacity-90 disabled:opacity-50"
+                            style={{
+                              backgroundColor: "var(--nav-selected)",
+                              color: "var(--sidebar-ink)",
+                            }}
+                          >
+                            {audioLoading ? (
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                            ) : (
+                              <Volume2 className="h-4 w-4" />
+                            )}
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setTextDraft(item.phrase);
+                              setActiveTab("practice");
+                            }}
+                            aria-label={`Try ${item.phrase} in chat`}
+                            title="Try in chat"
+                            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-[var(--tint-hover)]"
+                            style={{
+                              backgroundColor: "var(--bg-secondary)",
+                              color: "var(--sidebar-ink)",
+                            }}
+                          >
+                            <MessageSquare className="h-4 w-4" />
+                          </button>
+                        )}
+                      </div>
+                      <p
+                        className="mt-1.5 text-xs"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        Sounds like {item.pronunciation}
+                      </p>
+                      <p
+                        className="mt-1 text-xs leading-relaxed"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        {item.note}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <hr style={{ borderColor: "var(--nav-border)" }} />
+
+              <section className="space-y-3">
+                <h3 className="text-base font-bold">Language & culture note</h3>
+                <div
+                  className="space-y-2 rounded-xl border-l-4 p-4"
+                  style={{
+                    borderLeftColor: "var(--brand-accent)",
+                    backgroundColor: "var(--bg-secondary)",
+                  }}
+                >
+                  <p className="text-sm font-bold">{guide.languageNote.title}</p>
+                  <p className="text-sm leading-relaxed">
+                    {guide.languageNote.explanation}
+                  </p>
+                  <p
+                    className="text-xs font-medium leading-relaxed"
+                    style={{ color: "var(--sidebar-ink)" }}
+                  >
+                    Tip: {guide.languageNote.tip}
+                  </p>
+                </div>
+              </section>
+
+              <hr style={{ borderColor: "var(--nav-border)" }} />
+
+              <section className="space-y-3">
+                <h3 className="text-base font-bold">Sample conversation</h3>
+                <div className="flex flex-col gap-3">
+                  {guide.sampleDialogue.map((turn, idx) =>
+                    turn.speaker === "tutor" ? (
+                      <div key={idx} className="flex items-end gap-2.5">
+                        <TutorAvatar slug={lesson.trackSlug} size={24} />
+                        <div
+                          className="max-w-[84%] rounded-2xl rounded-tl-md px-4 py-2.5"
+                          style={{ backgroundColor: "var(--bg-secondary)" }}
+                        >
+                          <p
+                            lang={lesson.trackSlug}
+                            className="text-sm font-semibold"
+                          >
+                            {turn.text}
+                          </p>
+                          <p
+                            className="mt-0.5 text-xs"
+                            style={{ color: "var(--text-secondary)" }}
+                          >
+                            {turn.translation}
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div key={idx} className="flex justify-end">
+                        <div
+                          className="max-w-[84%] rounded-2xl rounded-tr-md px-4 py-2.5"
+                          style={{ backgroundColor: "var(--nav-selected)" }}
+                        >
+                          <p
+                            lang={lesson.trackSlug}
+                            className="text-sm font-semibold"
+                          >
+                            {turn.text}
+                          </p>
+                          <p
+                            className="mt-0.5 text-xs"
+                            style={{ color: "var(--text-secondary)" }}
+                          >
+                            {turn.translation}
+                          </p>
+                        </div>
+                      </div>
+                    )
+                  )}
+                </div>
+              </section>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab("practice")}
+                className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-xl px-5 text-sm font-semibold text-white"
+                style={{ backgroundColor: "var(--brand-accent)" }}
+              >
+                Practice with {tutor?.name}
+              </button>
+            </div>
           ) : (
             <>
-              <div className="flex flex-col items-center gap-2 py-2 text-center">
-                <TutorAvatar slug={lesson.trackSlug} size={56} />
+              <div className="flex flex-col items-center gap-2 py-1 text-center">
+                <TutorAvatar slug={lesson.trackSlug} size={54} />
                 <h2 className="text-base font-semibold">{tutor?.name}</h2>
-                {lesson.objective && (
-                  <p
-                    className="text-sm"
-                    style={{ color: "var(--text-secondary)" }}
+                <p
+                  className="max-w-md text-sm"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {guide ? guide.setting : lesson.objective}
+                </p>
+
+                <div className="mt-2 flex w-full max-w-xs flex-col items-center gap-1.5">
+                  <div className="flex w-full gap-1.5">
+                    {STAGE_LABELS.map((label, idx) => (
+                      <span
+                        key={label}
+                        className="h-1 flex-1 rounded-full transition-colors"
+                        style={{
+                          backgroundColor:
+                            idx <= stageIndex
+                              ? stageIndex === 3
+                                ? "var(--lesson-success)"
+                                : "var(--brand-accent)"
+                              : "var(--nav-border)",
+                        }}
+                      />
+                    ))}
+                  </div>
+                  <span
+                    className="text-xs font-semibold"
+                    style={{
+                      color:
+                        stageIndex === 3
+                          ? "var(--lesson-success)"
+                          : "var(--text-secondary)",
+                    }}
                   >
-                    {lesson.objective}
-                  </p>
-                )}
+                    {STAGE_LABELS[stageIndex]} · {stageIndex + 1}/
+                    {STAGE_LABELS.length}
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-col gap-4">
@@ -542,10 +903,12 @@ export default function LessonPage() {
                   <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
                     {showOpeningExamples && (
                       <div
-                        className="max-w-[85%] rounded-2xl rounded-tl-md px-4 py-2.5 text-sm"
+                        className="max-w-[85%] rounded-2xl rounded-tl-md px-4 py-2.5 text-sm leading-relaxed"
                         style={{ backgroundColor: "var(--bg-secondary)" }}
                       >
-                        Hi, I’m {tutor?.name}. Let’s learn one phrase together.
+                        {guide
+                          ? `Hi, I’m ${tutor?.name}. ${guide.roleplayBrief}`
+                          : `Hi, I’m ${tutor?.name}. Let’s practice this conversation together.`}
                       </div>
                     )}
 
@@ -600,6 +963,20 @@ export default function LessonPage() {
                           Sounds like {lesson.pronunciationCue}
                         </p>
                       )}
+
+                      {guide && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab("guide")}
+                          className="mt-3 inline-flex cursor-pointer items-center gap-1 text-xs font-semibold hover:underline"
+                          style={{ color: "var(--sidebar-ink)" }}
+                        >
+                          See {guide.keyPhrases.length - 1} more phrases,
+                          grammar note & dialogue
+                          <ChevronRight className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+
                       {audioError && (
                         <p
                           role="alert"
@@ -613,27 +990,33 @@ export default function LessonPage() {
 
                     {showOpeningExamples && (
                       <div
-                        className="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm"
+                        className="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed"
                         style={{ backgroundColor: "var(--bg-secondary)" }}
                       >
-                        Your turn. Say it out loud on a call, or type it below.
+                        Start a live call to speak out loud, or pick a starter
+                        below to chat.
                       </div>
                     )}
                   </div>
                 </div>
 
-                {showOpeningExamples && (
-                  <div className="flex justify-end">
-                    <div
-                      lang={lesson.trackSlug}
-                      className="max-w-[80%] rounded-2xl rounded-tr-md border border-dashed px-4 py-2.5 text-sm"
-                      style={{
-                        borderColor: "var(--brand-accent)",
-                        color: "var(--sidebar-ink)",
-                      }}
-                    >
-                      {lesson.examplePhrase}
-                    </div>
+                {showOpeningExamples && guide && (
+                  <div className="flex flex-wrap justify-end gap-2 pl-9">
+                    {guide.quickStarters.map((starter) => (
+                      <button
+                        key={starter.label}
+                        type="button"
+                        onClick={() => void sendTextMessage(starter.message)}
+                        className="cursor-pointer rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors hover:bg-[var(--tint-hover)]"
+                        style={{
+                          borderColor: "var(--phrase-border)",
+                          color: "var(--sidebar-ink)",
+                          backgroundColor: "var(--bg-page)",
+                        }}
+                      >
+                        {starter.label}
+                      </button>
+                    ))}
                   </div>
                 )}
 
@@ -691,7 +1074,7 @@ export default function LessonPage() {
                     <div key={msg.id} className="flex items-end gap-2.5">
                       <TutorAvatar slug={lesson.trackSlug} size={28} />
                       <div
-                        className="max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-tl-md px-4 py-2.5 text-sm"
+                        className="max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-tl-md px-4 py-2.5 text-sm leading-relaxed"
                         style={{ backgroundColor: "var(--bg-secondary)" }}
                       >
                         {msg.content}
@@ -731,7 +1114,7 @@ export default function LessonPage() {
         </div>
       </div>
 
-      {granted && (
+      {granted && activeTab === "practice" && (
         <footer
           className="shrink-0 border-t px-4 py-3 md:px-8"
           style={{
@@ -740,6 +1123,70 @@ export default function LessonPage() {
           }}
         >
           <div className="mx-auto flex w-full max-w-2xl flex-col gap-2">
+            {showHints && guide && (
+              <div
+                className="flex flex-col gap-2 rounded-2xl border p-3"
+                style={{
+                  backgroundColor: "var(--bg-secondary)",
+                  borderColor: "var(--nav-border)",
+                }}
+              >
+                <div className="flex items-center justify-between">
+                  <span
+                    className="text-[11px] font-bold tracking-wider uppercase"
+                    style={{ color: "var(--sidebar-ink)" }}
+                  >
+                    Phrase bank & hint
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowHints(false)}
+                    aria-label="Close hints"
+                    className="cursor-pointer rounded-lg p-1 hover:bg-[var(--tint-hover)]"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+                <p
+                  className="text-xs leading-relaxed"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {granted.retryHint}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {guide.keyPhrases.map((item) => (
+                    <button
+                      key={item.phrase}
+                      type="button"
+                      onClick={() => {
+                        setTextDraft(item.phrase);
+                        setShowHints(false);
+                      }}
+                      className="cursor-pointer rounded-xl border px-3 py-1.5 text-left transition-colors hover:bg-[var(--tint-hover)]"
+                      style={{
+                        borderColor: "var(--phrase-border)",
+                        backgroundColor: "var(--bg-page)",
+                      }}
+                    >
+                      <div
+                        lang={granted.trackSlug}
+                        className="text-xs font-semibold"
+                      >
+                        {item.phrase}
+                      </div>
+                      <div
+                        className="text-[11px]"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        {item.meaning}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {voiceMicDenied && (
               <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
                 Allow microphone access in your browser to talk with{" "}
@@ -837,6 +1284,27 @@ export default function LessonPage() {
                 }}
                 className="flex items-center gap-2"
               >
+                {guide && (
+                  <button
+                    type="button"
+                    onClick={() => setShowHints((prev) => !prev)}
+                    aria-pressed={showHints}
+                    aria-label="Toggle phrase hints"
+                    title="Phrase bank & hint"
+                    className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-[var(--tint-hover)]"
+                    style={{
+                      backgroundColor: showHints
+                        ? "var(--nav-selected)"
+                        : "var(--bg-secondary)",
+                      color: showHints
+                        ? "var(--sidebar-ink)"
+                        : "var(--text-secondary)",
+                    }}
+                  >
+                    <Lightbulb className="h-5 w-5" />
+                  </button>
+                )}
+
                 <div
                   className="flex min-h-11 flex-1 items-center gap-2 rounded-full border pl-4 pr-1.5"
                   style={{

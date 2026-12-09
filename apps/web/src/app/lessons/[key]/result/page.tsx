@@ -1,6 +1,7 @@
 "use client";
 
 import { api } from "@language-tutor/backend/api";
+import { getLessonGuide } from "@language-tutor/contracts";
 import { useConvexAuth, useQuery } from "convex/react";
 import { Check, Loader2 } from "lucide-react";
 import Link from "next/link";
@@ -34,6 +35,7 @@ function ResultContent() {
   }
 
   const granted = lesson.access === "granted" ? lesson : null;
+  const guide = granted ? getLessonGuide(granted.lessonKey) : null;
   const source = sourceParam || granted?.completionSource || "learner";
 
   return (
@@ -45,7 +47,7 @@ function ResultContent() {
         <h1 className="text-lg font-semibold">Lesson complete</h1>
       </header>
 
-      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 px-4 py-12 text-center">
+      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6 px-4 py-10 text-center">
         <div
           className="flex h-14 w-14 items-center justify-center rounded-full text-white"
           style={{ backgroundColor: "var(--lesson-success)" }}
@@ -70,6 +72,50 @@ function ResultContent() {
               style={{ backgroundColor: "var(--bg-secondary)" }}
             >
               {feedbackParam}
+            </div>
+          </div>
+        )}
+
+        {guide && (
+          <div className="w-full space-y-3 text-left">
+            <h3 className="text-sm font-bold">What you practiced</h3>
+            <div
+              className="divide-y"
+              style={{ borderColor: "var(--nav-border)" }}
+            >
+              {guide.keyPhrases.map((item) => (
+                <div
+                  key={item.phrase}
+                  className="py-2.5"
+                  style={{ borderColor: "var(--nav-border)" }}
+                >
+                  <p lang={granted?.trackSlug} className="text-sm font-semibold">
+                    {item.phrase}
+                  </p>
+                  <p
+                    className="text-xs"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {item.meaning}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div
+              className="space-y-1 rounded-xl border-l-4 p-3.5"
+              style={{
+                borderLeftColor: "var(--brand-accent)",
+                backgroundColor: "var(--bg-secondary)",
+              }}
+            >
+              <p className="text-xs font-bold">{guide.languageNote.title}</p>
+              <p
+                className="text-xs leading-relaxed"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {guide.languageNote.tip}
+              </p>
             </div>
           </div>
         )}

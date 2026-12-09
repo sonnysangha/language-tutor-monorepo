@@ -8,7 +8,8 @@ import {
   extractLessonToolCall,
   handleDelegatedToolCall,
 } from "./delegation.js";
-import { buildTutorInstructions } from "./prompt-builder.js";
+import { ALL_LESSON_BLUEPRINTS, getLessonGuide } from "@language-tutor/contracts";
+import { buildTextTutorInstructions, buildTutorInstructions } from "./prompt-builder.js";
 import { createVoiceServer } from "./server.js";
 import { createTutorChatResponder } from "./tutor-chat.js";
 import { createOpenAILiveSessionClient, VoiceSessionManager } from "./session-manager.js";
@@ -113,7 +114,11 @@ describe("Voice Session Worker", () => {
     });
 
     expect(prompt).toContain("fr.m01.hello");
-    expect(prompt).toContain("“Bonjour !”\nThat means “Hello!”\nNow you say, “Bonjour !”");
+    expect(prompt).toContain("Start with “Bonjour !” (“Hello!”)");
+    expect(prompt).toContain("A sunny café terrace in Lyon, mid-morning");
+    expect(prompt).toContain("Phrase bank to teach and accept naturally:");
+    expect(prompt).toContain("Language & culture note");
+    expect(prompt).toContain("Natural roleplay twist");
     expect(prompt).toContain("normal conversational pace");
     expect(prompt).toContain("Line breaks are for display only");
     expect(prompt).toContain("An echo of the example is rehearsal, never a pass");
@@ -123,6 +128,41 @@ describe("Voice Session Worker", () => {
     expect(prompt).toContain("Say that the lesson is complete only after the tool confirms saved=true");
     expect(prompt).toContain("complete_lesson");
     expect(prompt).toContain("NEVER call complete_lesson for silence");
+  });
+
+  it("provides expansive study guides for all 90 lessons across French, German, and Spanish", () => {
+    expect(ALL_LESSON_BLUEPRINTS).toHaveLength(30);
+    for (const bp of ALL_LESSON_BLUEPRINTS) {
+      for (const lang of ["fr", "de", "es"] as const) {
+        const key = `${lang}.${bp.skillKey}`;
+        const guide = getLessonGuide(key);
+        expect(guide, `Missing guide for ${key}`).not.toBeNull();
+        expect(guide!.keyPhrases.length).toBeGreaterThanOrEqual(4);
+        expect(guide!.practiceSteps).toHaveLength(4);
+        expect(guide!.sampleDialogue).toHaveLength(4);
+        expect(guide!.quickStarters).toHaveLength(3);
+        expect(guide!.languageNote.title.length).toBeGreaterThan(3);
+      }
+    }
+
+    const textPrompt = buildTextTutorInstructions({
+      lessonKey: "fr.m01.hello",
+      trackSlug: "fr",
+      locale: "fr-FR",
+      title: "Say hello",
+      objective: "Greet the tutor",
+      examplePhrase: "Bonjour !",
+      englishMeaning: "Hello!",
+      pronunciationCue: "bohn-ZHOOR",
+      tutorOpener: "Bonjour !",
+      acceptableVariants: ["Bonjour", "Salut"],
+      retryHint: "Try saying bonjour.",
+      completionRubric: "Hear a recognizable French greeting.",
+      feedbackGuidance: null,
+    });
+    expect(textPrompt).toContain("Phrase bank to teach and accept naturally:");
+    expect(textPrompt).toContain("Always open with Bonjour in France");
+    expect(textPrompt).toContain("Warm-up -> Expand & Personalize");
   });
 
   it("rejects unauthenticated requests with 401 AUTH_EXPIRED", async () => {
@@ -405,11 +445,11 @@ describe("Voice Session Worker", () => {
     expect(convex.endAttempt).not.toHaveBeenCalled();
     expect(send).toHaveBeenCalledWith(expect.objectContaining({
       type: "session.instructions.append",
-      content: expect.stringContaining("Now you say, “Je m’appelle Alex.”"),
+      content: expect.stringContaining("Whenever you're ready, try “Je m’appelle Alex.”"),
     }));
     expect(send).toHaveBeenCalledWith(expect.objectContaining({
       type: "session.instructions.append",
-      content: expect.stringContaining("Respond to their actual name"),
+      content: expect.stringContaining("An evening language-exchange meetup in Paris"),
     }));
     expect(send).toHaveBeenCalledWith(expect.objectContaining({
       item: expect.objectContaining({ output: expect.stringContaining('"lessonKey":"fr.m01.say_name"') }),
@@ -469,7 +509,9 @@ describe("Voice Session Worker", () => {
       store: false,
       instructions: expect.stringContaining("You are Sally"),
     });
-    expect(JSON.parse(String(provider.mock.calls[0]?.[1]?.body)).instructions).toContain("Meet the learner for the first time.");
+    const chatInstructions = JSON.parse(String(provider.mock.calls[0]?.[1]?.body)).instructions;
+    expect(chatInstructions).toContain("meet your tutor for the first time");
+    expect(chatInstructions).toContain("Always open with Bonjour in France");
 
     getTutorChatLesson.mockRejectedValueOnce(new ConvexInternalError(403, "FORBIDDEN_PRO_REQUIRED", "Upgrade to Pro."));
     const denied = await sendChat({ messages });

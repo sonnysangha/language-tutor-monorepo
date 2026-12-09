@@ -17,7 +17,7 @@
     "mimeType": "audio/wav"
   },
   "tutorConfig": {
-    "opener": "¡Hola! Me llamo Sofía. ¿Y tú?",
+    "opener": "¡Hola! Me llamo Lucía. ¿Y tú?",
     "acceptableVariants": [
       "Me llamo",
       "Soy",

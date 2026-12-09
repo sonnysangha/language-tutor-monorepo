@@ -1,5 +1,6 @@
 import { ConvexError, v } from "convex/values";
 import { buildTutorOpening } from "../../contracts/src/tutor-opening";
+import { getLessonGuide } from "../../contracts/src/lesson-guide";
 import { internalMutation, internalQuery, query } from "./_generated/server";
 import {
   accessTierValidator,
@@ -427,7 +428,12 @@ export const getLesson = query({
       pronunciationCue: rev.pronunciationCue ?? null,
       referenceAudioUrl,
       tutorOpener: rev.tutorOpener,
-      tutorOpening: buildTutorOpening(rev.objective, rev.examplePhrase, rev.englishMeaning),
+      tutorOpening: buildTutorOpening(
+        rev.objective,
+        rev.examplePhrase,
+        rev.englishMeaning,
+        getLessonGuide(lesson.lessonKey)?.setting
+      ),
       retryHint: rev.retryHint,
       isCompleted: Boolean(completion),
       completionSource: completion?.source ?? null,

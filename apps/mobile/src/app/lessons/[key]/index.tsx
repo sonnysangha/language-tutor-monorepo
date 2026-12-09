@@ -2,12 +2,22 @@ import { useAuth } from "@clerk/expo";
 import { Ionicons } from "@expo/vector-icons";
 import { api } from "@language-tutor/backend/api";
 import type { Id } from "@language-tutor/backend/dataModel";
-import { tutorForCourse } from "@language-tutor/contracts";
+import {
+  getLessonGuide,
+  tutorForCourse,
+  type PhraseRegister,
+} from "@language-tutor/contracts";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useAudioPlayer } from "expo-audio";
 import * as Haptics from "expo-haptics";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { type ComponentRef, useCallback, useEffect, useRef, useState } from "react";
+import {
+  type ComponentRef,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -30,6 +40,17 @@ import {
   type TextTutorMessage,
 } from "@/lib/api";
 
+type LessonTab = "practice" | "guide";
+
+const REGISTER_LABELS: Record<PhraseRegister, string> = {
+  core: "Core",
+  casual: "Casual",
+  polite: "Polite",
+  "follow-up": "Follow-up",
+};
+
+const STAGE_LABELS = ["Warm-up", "Expand", "Roleplay", "Ready to complete"];
+
 export default function LessonScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ key?: string }>();
@@ -48,11 +69,16 @@ export default function LessonScreen() {
 
   const createAttempt = useMutation(api.attempts.createAttempt);
   const cancelActiveAttempt = useMutation(api.attempts.cancelActiveAttempt);
-  const completeLessonManually = useMutation(api.progress.completeLessonManually);
+  const completeLessonManually = useMutation(
+    api.progress.completeLessonManually
+  );
   const saveTrackPosition = useMutation(api.progress.saveTrackPosition);
 
   const audioPlayer = useAudioPlayer(null);
   const voice = useVoiceCall();
+
+  const [activeTab, setActiveTab] = useState<LessonTab>("practice");
+  const [showHints, setShowHints] = useState(false);
 
   const [activeAttemptId, setActiveAttemptId] =
     useState<Id<"lessonAttempts"> | null>(null);
@@ -81,6 +107,8 @@ export default function LessonScreen() {
   );
 
   useEffect(() => {
+    setActiveTab("practice");
+    setShowHints(false);
     setTextMessages([]);
     setTextDraft("");
     setTextError("");
@@ -142,10 +170,14 @@ export default function LessonScreen() {
     }
   }
 
-  async function handleSendText() {
-    const trimmed = textDraft.trim();
-    if (!trimmed || textSending || !lesson || lesson.access !== "granted") return;
+  async function sendTextMessage(messageText: string) {
+    const trimmed = messageText.trim();
+    if (!trimmed || textSending || !lesson || lesson.access !== "granted") {
+      return;
+    }
 
+    setActiveTab("practice");
+    setShowHints(false);
     setTextDraft("");
     setTextError("");
     setTextSending(trimmed);
@@ -173,8 +205,14 @@ export default function LessonScreen() {
     setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 80);
   }
 
+  async function handleSendText() {
+    await sendTextMessage(textDraft);
+  }
+
   async function handleStartVoice() {
     if (!lesson || lesson.access !== "granted") return;
+    setActiveTab("practice");
+    setShowHints(false);
     let createdId: Id<"lessonAttempts"> | null = null;
     try {
       const created = await createAttempt({
@@ -282,10 +320,19 @@ export default function LessonScreen() {
 
   const granted = lesson && lesson.access === "granted" ? lesson : null;
   const tutor = granted ? tutorForCourse(granted.trackSlug) : null;
+  const guide = granted ? getLessonGuide(granted.lessonKey) : null;
+
   const showVoiceConversation =
     voice.status === "live" || voice.status === "ended";
   const showOpeningExamples =
     !showVoiceConversation && textMessages.length === 0 && !textSending;
+
+  const learnerTurns =
+    textMessages.filter((m) => m.role === "user").length +
+    voice.turns.filter((t) => t.learner).length;
+  const stageIndex = granted?.isCompleted
+    ? 3
+    : Math.min(learnerTurns, STAGE_LABELS.length - 1);
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
@@ -323,21 +370,19 @@ export default function LessonScreen() {
               <Text style={{ fontSize: 12, color: colors.secondaryLabel }}>
                 {granted.trackDisplayName} · Module {granted.moduleNumber} ·
                 Lesson {granted.position}
+                {guide ? ` · ~${guide.estimatedMinutes} min` : ""}
               </Text>
             )}
           </View>
 
-          {granted && (
-            granted.isCompleted ? (
+          {granted &&
+            (granted.isCompleted ? (
               <Pressable
                 onPress={handleAdvance}
                 disabled={
                   granted.nextLessonLocked && !granted.nextLessonRequiresPro
                 }
-                style={[
-                  styles.nextBtn,
-                  { backgroundColor: colors.accent },
-                ]}
+                style={[styles.nextBtn, { backgroundColor: colors.accent }]}
               >
                 <Text style={styles.nextBtnText}>
                   {!granted.nextLessonKey
@@ -358,15 +403,83 @@ export default function LessonScreen() {
                   <ActivityIndicator size="small" color={colors.sidebarInk} />
                 ) : (
                   <Ionicons
-                    name="checkmark-circle-outline"
+                    name={
+                      stageIndex >= 3
+                        ? "checkmark-circle"
+                        : "checkmark-circle-outline"
+                    }
                     size={26}
-                    color={colors.sidebarInk}
+                    color={
+                      stageIndex >= 3 ? colors.lessonSuccess : colors.sidebarInk
+                    }
                   />
                 )}
               </Pressable>
-            )
-          )}
+            ))}
         </View>
+
+        {granted && guide && (
+          <View
+            style={[
+              styles.tabBarWrap,
+              { borderBottomColor: colors.navigationBorder },
+            ]}
+          >
+            <View
+              style={[
+                styles.segmentedControl,
+                { backgroundColor: colors.secondaryBackground },
+              ]}
+            >
+              <Pressable
+                onPress={() => setActiveTab("practice")}
+                style={[
+                  styles.segmentItem,
+                  activeTab === "practice" && {
+                    backgroundColor: colors.navigationSelected,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.segmentLabel,
+                    {
+                      color:
+                        activeTab === "practice"
+                          ? colors.sidebarInk
+                          : colors.secondaryLabel,
+                    },
+                  ]}
+                >
+                  Practice
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setActiveTab("guide")}
+                style={[
+                  styles.segmentItem,
+                  activeTab === "guide" && {
+                    backgroundColor: colors.navigationSelected,
+                  },
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.segmentLabel,
+                    {
+                      color:
+                        activeTab === "guide"
+                          ? colors.sidebarInk
+                          : colors.secondaryLabel,
+                    },
+                  ]}
+                >
+                  Lesson Guide ({guide.keyPhrases.length} phrases)
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        )}
 
         <ScrollView
           ref={scrollRef}
@@ -404,10 +517,7 @@ export default function LessonScreen() {
               {lesson.code === "FORBIDDEN_PRO_REQUIRED" ? (
                 <Pressable
                   onPress={() => router.push("/billing")}
-                  style={[
-                    styles.deniedBtn,
-                    { backgroundColor: colors.accent },
-                  ]}
+                  style={[styles.deniedBtn, { backgroundColor: colors.accent }]}
                 >
                   <Text style={styles.deniedBtnText}>Upgrade to Pro</Text>
                 </Pressable>
@@ -431,12 +541,341 @@ export default function LessonScreen() {
                 </Pressable>
               ) : null}
             </View>
+          ) : activeTab === "guide" && guide ? (
+            <View style={styles.guideWrap}>
+              <View style={styles.guideSection}>
+                <Text
+                  style={[styles.kicker, { color: colors.sidebarInk }]}
+                >
+                  {guide.levelLabel} · ~{guide.estimatedMinutes} MIN
+                </Text>
+                <Text style={[styles.guideHeading, { color: colors.label }]}>
+                  {guide.setting}
+                </Text>
+                <Text
+                  style={[styles.guideBody, { color: colors.secondaryLabel }]}
+                >
+                  {guide.roleplayBrief}
+                </Text>
+
+                <View style={styles.goalList}>
+                  {guide.practiceSteps.map((step, idx) => (
+                    <View key={step} style={styles.goalRow}>
+                      <View
+                        style={[
+                          styles.goalNum,
+                          { backgroundColor: colors.navigationSelected },
+                        ]}
+                      >
+                        <Text
+                          style={{
+                            fontSize: 12,
+                            fontWeight: "700",
+                            color: colors.sidebarInk,
+                          }}
+                        >
+                          {idx + 1}
+                        </Text>
+                      </View>
+                      <Text
+                        style={[styles.goalText, { color: colors.label }]}
+                      >
+                        {step}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+
+              <View
+                style={[
+                  styles.divider,
+                  { backgroundColor: colors.navigationBorder },
+                ]}
+              />
+
+              <View style={styles.guideSection}>
+                <Text style={[styles.sectionTitle, { color: colors.label }]}>
+                  Key phrases
+                </Text>
+                <View>
+                  {guide.keyPhrases.map((item, idx) => (
+                    <View
+                      key={item.phrase}
+                      style={[
+                        styles.phraseListItem,
+                        idx > 0 && {
+                          borderTopWidth: StyleSheet.hairlineWidth,
+                          borderTopColor: colors.navigationBorder,
+                        },
+                      ]}
+                    >
+                      <View style={styles.phraseListHeader}>
+                        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+                          <View style={styles.phraseTitleLine}>
+                            <Text
+                              style={[
+                                styles.phraseListTitle,
+                                { color: colors.label },
+                              ]}
+                            >
+                              {item.phrase}
+                            </Text>
+                            <View
+                              style={[
+                                styles.registerPill,
+                                {
+                                  backgroundColor:
+                                    item.register === "core"
+                                      ? colors.navigationSelected
+                                      : colors.secondaryBackground,
+                                },
+                              ]}
+                            >
+                              <Text
+                                style={{
+                                  fontSize: 11,
+                                  fontWeight: "600",
+                                  color:
+                                    item.register === "core"
+                                      ? colors.sidebarInk
+                                      : colors.secondaryLabel,
+                                }}
+                              >
+                                {REGISTER_LABELS[item.register]}
+                              </Text>
+                            </View>
+                          </View>
+                          <Text
+                            style={{
+                              fontSize: 14,
+                              color: colors.label,
+                              marginTop: 2,
+                            }}
+                          >
+                            {item.meaning}
+                          </Text>
+                        </View>
+
+                        {idx === 0 ? (
+                          <Pressable
+                            disabled={
+                              audioLoading ||
+                              voice.status === "live" ||
+                              voice.status === "connecting"
+                            }
+                            onPress={() => void handlePlayAudio()}
+                            accessibilityLabel="Play pronunciation"
+                            style={[
+                              styles.miniActionBtn,
+                              { backgroundColor: colors.navigationSelected },
+                            ]}
+                          >
+                            {audioLoading ? (
+                              <ActivityIndicator
+                                size="small"
+                                color={colors.sidebarInk}
+                              />
+                            ) : (
+                              <Ionicons
+                                name="volume-high"
+                                size={17}
+                                color={colors.sidebarInk}
+                              />
+                            )}
+                          </Pressable>
+                        ) : (
+                          <Pressable
+                            onPress={() => {
+                              setTextDraft(item.phrase);
+                              setActiveTab("practice");
+                            }}
+                            accessibilityLabel={`Try ${item.phrase} in chat`}
+                            style={[
+                              styles.miniActionBtn,
+                              { backgroundColor: colors.secondaryBackground },
+                            ]}
+                          >
+                            <Ionicons
+                              name="chatbubble-outline"
+                              size={15}
+                              color={colors.sidebarInk}
+                            />
+                          </Pressable>
+                        )}
+                      </View>
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          color: colors.secondaryLabel,
+                          marginTop: 4,
+                        }}
+                      >
+                        Sounds like {item.pronunciation}
+                      </Text>
+                      <Text
+                        style={{
+                          fontSize: 13,
+                          lineHeight: 19,
+                          color: colors.secondaryLabel,
+                          marginTop: 4,
+                        }}
+                      >
+                        {item.note}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+
+              <View
+                style={[
+                  styles.divider,
+                  { backgroundColor: colors.navigationBorder },
+                ]}
+              />
+
+              <View style={styles.guideSection}>
+                <Text style={[styles.sectionTitle, { color: colors.label }]}>
+                  Language & culture note
+                </Text>
+                <View
+                  style={[
+                    styles.noteCallout,
+                    {
+                      borderLeftColor: colors.accent,
+                      backgroundColor: colors.secondaryBackground,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={{
+                      fontSize: 15,
+                      fontWeight: "700",
+                      color: colors.label,
+                    }}
+                  >
+                    {guide.languageNote.title}
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 14,
+                      lineHeight: 21,
+                      color: colors.label,
+                    }}
+                  >
+                    {guide.languageNote.explanation}
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      lineHeight: 19,
+                      color: colors.sidebarInk,
+                      fontWeight: "500",
+                    }}
+                  >
+                    Tip: {guide.languageNote.tip}
+                  </Text>
+                </View>
+              </View>
+
+              <View
+                style={[
+                  styles.divider,
+                  { backgroundColor: colors.navigationBorder },
+                ]}
+              />
+
+              <View style={styles.guideSection}>
+                <Text style={[styles.sectionTitle, { color: colors.label }]}>
+                  Sample conversation
+                </Text>
+                <View style={{ gap: 10 }}>
+                  {guide.sampleDialogue.map((turn, idx) =>
+                    turn.speaker === "tutor" ? (
+                      <View key={idx} style={styles.sampleTutorRow}>
+                        <TutorAvatar slug={lesson.trackSlug} size={24} />
+                        <View
+                          style={[
+                            styles.sampleBubble,
+                            { backgroundColor: colors.secondaryBackground },
+                          ]}
+                        >
+                          <Text
+                            style={{
+                              fontSize: 14,
+                              fontWeight: "600",
+                              color: colors.label,
+                            }}
+                          >
+                            {turn.text}
+                          </Text>
+                          <Text
+                            style={{
+                              fontSize: 12,
+                              color: colors.secondaryLabel,
+                              marginTop: 3,
+                            }}
+                          >
+                            {turn.translation}
+                          </Text>
+                        </View>
+                      </View>
+                    ) : (
+                      <View key={idx} style={styles.sampleLearnerRow}>
+                        <View
+                          style={[
+                            styles.sampleBubble,
+                            {
+                              backgroundColor: colors.navigationSelected,
+                              borderTopRightRadius: 6,
+                              borderTopLeftRadius: 16,
+                            },
+                          ]}
+                        >
+                          <Text
+                            style={{
+                              fontSize: 14,
+                              fontWeight: "600",
+                              color: colors.label,
+                            }}
+                          >
+                            {turn.text}
+                          </Text>
+                          <Text
+                            style={{
+                              fontSize: 12,
+                              color: colors.secondaryLabel,
+                              marginTop: 3,
+                            }}
+                          >
+                            {turn.translation}
+                          </Text>
+                        </View>
+                      </View>
+                    )
+                  )}
+                </View>
+              </View>
+
+              <Pressable
+                onPress={() => setActiveTab("practice")}
+                style={[styles.primaryCta, { backgroundColor: colors.accent }]}
+              >
+                <Text style={styles.primaryCtaText}>
+                  Practice with {tutor?.name}
+                </Text>
+              </Pressable>
+            </View>
           ) : (
             <>
               {lesson.previousLessonKey && (
                 <Pressable
                   onPress={() =>
-                    void handleSwitchLesson(lesson.previousLessonKey!, "previous")
+                    void handleSwitchLesson(
+                      lesson.previousLessonKey!,
+                      "previous"
+                    )
                   }
                   style={styles.prevRow}
                 >
@@ -458,21 +897,54 @@ export default function LessonScreen() {
               )}
 
               <View style={styles.tutorHero}>
-                <TutorAvatar slug={lesson.trackSlug} size={56} />
+                <TutorAvatar slug={lesson.trackSlug} size={54} />
                 <Text style={[styles.tutorName, { color: colors.label }]}>
                   {tutor?.name}
                 </Text>
-                {lesson.objective ? (
-                  <Text
-                    style={{
-                      fontSize: 14,
-                      color: colors.secondaryLabel,
-                      textAlign: "center",
-                    }}
-                  >
-                    {lesson.objective}
-                  </Text>
-                ) : null}
+                <Text
+                  style={{
+                    fontSize: 14,
+                    color: colors.secondaryLabel,
+                    textAlign: "center",
+                    lineHeight: 20,
+                  }}
+                >
+                  {guide ? guide.setting : lesson.objective}
+                </Text>
+              </View>
+
+              <View style={styles.stageWrap}>
+                <View style={styles.stageBars}>
+                  {STAGE_LABELS.map((label, idx) => (
+                    <View
+                      key={label}
+                      style={[
+                        styles.stageBar,
+                        {
+                          backgroundColor:
+                            idx <= stageIndex
+                              ? stageIndex === 3
+                                ? colors.lessonSuccess
+                                : colors.accent
+                              : colors.navigationBorder,
+                        },
+                      ]}
+                    />
+                  ))}
+                </View>
+                <Text
+                  style={{
+                    fontSize: 12,
+                    color:
+                      stageIndex === 3
+                        ? colors.lessonSuccess
+                        : colors.secondaryLabel,
+                    fontWeight: "600",
+                  }}
+                >
+                  {STAGE_LABELS[stageIndex]} · {stageIndex + 1}/
+                  {STAGE_LABELS.length}
+                </Text>
               </View>
 
               <View style={styles.thread}>
@@ -486,9 +958,16 @@ export default function LessonScreen() {
                           { backgroundColor: colors.secondaryBackground },
                         ]}
                       >
-                        <Text style={{ color: colors.label, fontSize: 15 }}>
-                          Hi, I’m {tutor?.name}. Let’s learn one phrase
-                          together.
+                        <Text
+                          style={{
+                            color: colors.label,
+                            fontSize: 15,
+                            lineHeight: 21,
+                          }}
+                        >
+                          {guide
+                            ? `Hi, I’m ${tutor?.name}. ${guide.roleplayBrief}`
+                            : `Hi, I’m ${tutor?.name}. Let’s practice this conversation together.`}
                         </Text>
                       </View>
                     )}
@@ -557,6 +1036,29 @@ export default function LessonScreen() {
                         </Text>
                       ) : null}
 
+                      {guide ? (
+                        <Pressable
+                          onPress={() => setActiveTab("guide")}
+                          style={styles.guideLinkRow}
+                        >
+                          <Text
+                            style={{
+                              fontSize: 13,
+                              fontWeight: "600",
+                              color: colors.sidebarInk,
+                            }}
+                          >
+                            See {guide.keyPhrases.length - 1} more phrases,
+                            grammar note & dialogue
+                          </Text>
+                          <Ionicons
+                            name="chevron-forward"
+                            size={15}
+                            color={colors.sidebarInk}
+                          />
+                        </Pressable>
+                      ) : null}
+
                       {audioError ? (
                         <Text
                           style={{
@@ -577,27 +1079,47 @@ export default function LessonScreen() {
                           { backgroundColor: colors.secondaryBackground },
                         ]}
                       >
-                        <Text style={{ color: colors.label, fontSize: 15 }}>
-                          Your turn. Say it out loud on a call, or type it
-                          below.
+                        <Text
+                          style={{
+                            color: colors.label,
+                            fontSize: 15,
+                            lineHeight: 21,
+                          }}
+                        >
+                          Start a live call to speak out loud, or tap a starter
+                          below to chat.
                         </Text>
                       </View>
                     )}
                   </View>
                 </View>
 
-                {showOpeningExamples && (
-                  <View style={styles.learnerRow}>
-                    <View
-                      style={[
-                        styles.exampleBubble,
-                        { borderColor: colors.accent },
-                      ]}
-                    >
-                      <Text style={{ color: colors.sidebarInk, fontSize: 15 }}>
-                        {lesson.examplePhrase}
-                      </Text>
-                    </View>
+                {showOpeningExamples && guide && (
+                  <View style={styles.starterWrap}>
+                    {guide.quickStarters.map((starter) => (
+                      <Pressable
+                        key={starter.label}
+                        onPress={() => void sendTextMessage(starter.message)}
+                        style={({ pressed }) => [
+                          styles.starterChip,
+                          {
+                            borderColor: colors.phraseBorder,
+                            backgroundColor: colors.phraseSurface,
+                            opacity: pressed ? 0.7 : 1,
+                          },
+                        ]}
+                      >
+                        <Text
+                          style={{
+                            color: colors.sidebarInk,
+                            fontSize: 14,
+                            fontWeight: "600",
+                          }}
+                        >
+                          {starter.label}
+                        </Text>
+                      </Pressable>
+                    ))}
                   </View>
                 )}
 
@@ -668,7 +1190,13 @@ export default function LessonScreen() {
                           { backgroundColor: colors.secondaryBackground },
                         ]}
                       >
-                        <Text style={{ color: colors.label, fontSize: 15 }}>
+                        <Text
+                          style={{
+                            color: colors.label,
+                            fontSize: 15,
+                            lineHeight: 21,
+                          }}
+                        >
                           {msg.content}
                         </Text>
                       </View>
@@ -710,7 +1238,7 @@ export default function LessonScreen() {
           )}
         </ScrollView>
 
-        {granted && (
+        {granted && activeTab === "practice" && (
           <View
             style={[
               styles.footer,
@@ -720,6 +1248,83 @@ export default function LessonScreen() {
               },
             ]}
           >
+            {showHints && guide && (
+              <View
+                style={[
+                  styles.hintSheet,
+                  {
+                    backgroundColor: colors.secondaryBackground,
+                    borderColor: colors.navigationBorder,
+                  },
+                ]}
+              >
+                <View style={styles.hintHeader}>
+                  <Text
+                    style={{
+                      fontSize: 12,
+                      fontWeight: "700",
+                      color: colors.sidebarInk,
+                    }}
+                  >
+                    PHRASE BANK & HINT
+                  </Text>
+                  <Pressable onPress={() => setShowHints(false)}>
+                    <Ionicons
+                      name="close"
+                      size={18}
+                      color={colors.secondaryLabel}
+                    />
+                  </Pressable>
+                </View>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    color: colors.secondaryLabel,
+                    lineHeight: 18,
+                  }}
+                >
+                  {granted.retryHint}
+                </Text>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={{ gap: 8, paddingTop: 4 }}
+                >
+                  {guide.keyPhrases.map((item) => (
+                    <Pressable
+                      key={item.phrase}
+                      onPress={() => {
+                        setTextDraft(item.phrase);
+                        setShowHints(false);
+                      }}
+                      style={[
+                        styles.hintChip,
+                        {
+                          backgroundColor: colors.background,
+                          borderColor: colors.phraseBorder,
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={{
+                          fontSize: 13,
+                          fontWeight: "600",
+                          color: colors.label,
+                        }}
+                      >
+                        {item.phrase}
+                      </Text>
+                      <Text
+                        style={{ fontSize: 11, color: colors.secondaryLabel }}
+                      >
+                        {item.meaning}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </ScrollView>
+              </View>
+            )}
+
             {voice.error ? (
               <Text style={{ fontSize: 12, color: colors.error }}>
                 {voice.error}
@@ -789,6 +1394,29 @@ export default function LessonScreen() {
               </View>
             ) : (
               <View style={styles.composerRow}>
+                {guide && (
+                  <Pressable
+                    onPress={() => setShowHints((prev) => !prev)}
+                    accessibilityLabel="Toggle phrase hints"
+                    style={[
+                      styles.roundBtn,
+                      {
+                        backgroundColor: showHints
+                          ? colors.navigationSelected
+                          : colors.secondaryBackground,
+                      },
+                    ]}
+                  >
+                    <Ionicons
+                      name={showHints ? "bulb" : "bulb-outline"}
+                      size={20}
+                      color={
+                        showHints ? colors.sidebarInk : colors.secondaryLabel
+                      }
+                    />
+                  </Pressable>
+                )}
+
                 <View
                   style={[
                     styles.composerInputWrap,
@@ -876,10 +1504,32 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
   },
+  tabBarWrap: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+  segmentedControl: {
+    flexDirection: "row",
+    borderRadius: 10,
+    padding: 3,
+    gap: 4,
+  },
+  segmentItem: {
+    flex: 1,
+    paddingVertical: 7,
+    borderRadius: 8,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  segmentLabel: {
+    fontSize: 13,
+    fontWeight: "600",
+  },
   scrollContent: {
     padding: 16,
     paddingBottom: 32,
-    gap: 18,
+    gap: 16,
   },
   centerBox: {
     alignItems: "center",
@@ -912,12 +1562,28 @@ const styles = StyleSheet.create({
   },
   tutorHero: {
     alignItems: "center",
-    gap: 6,
-    paddingVertical: 6,
+    gap: 5,
+    paddingTop: 4,
   },
   tutorName: {
     fontSize: 17,
     fontWeight: "700",
+  },
+  stageWrap: {
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 12,
+  },
+  stageBars: {
+    flexDirection: "row",
+    width: "100%",
+    maxWidth: 260,
+    gap: 6,
+  },
+  stageBar: {
+    flex: 1,
+    height: 4,
+    borderRadius: 2,
   },
   thread: {
     gap: 12,
@@ -954,18 +1620,29 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  guideLinkRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    marginTop: 12,
+    paddingTop: 10,
+  },
+  starterWrap: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "flex-end",
+    gap: 8,
+    paddingLeft: 36,
+  },
+  starterChip: {
+    borderWidth: 1,
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+  },
   learnerRow: {
     flexDirection: "row",
     justifyContent: "flex-end",
-  },
-  exampleBubble: {
-    maxWidth: "80%",
-    borderRadius: 18,
-    borderTopRightRadius: 6,
-    borderWidth: 1,
-    borderStyle: "dashed",
-    paddingHorizontal: 14,
-    paddingVertical: 10,
   },
   learnerBubble: {
     maxWidth: "80%",
@@ -974,11 +1651,142 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
+  guideWrap: {
+    gap: 20,
+  },
+  guideSection: {
+    gap: 10,
+  },
+  kicker: {
+    fontSize: 11,
+    fontWeight: "700",
+    letterSpacing: 0.6,
+  },
+  guideHeading: {
+    fontSize: 20,
+    fontWeight: "700",
+    lineHeight: 26,
+  },
+  guideBody: {
+    fontSize: 15,
+    lineHeight: 22,
+  },
+  goalList: {
+    gap: 10,
+    marginTop: 6,
+  },
+  goalRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+  },
+  goalNum: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 1,
+  },
+  goalText: {
+    flex: 1,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  divider: {
+    height: StyleSheet.hairlineWidth,
+  },
+  sectionTitle: {
+    fontSize: 17,
+    fontWeight: "700",
+  },
+  phraseListItem: {
+    paddingVertical: 14,
+  },
+  phraseListHeader: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+  },
+  phraseTitleLine: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  phraseListTitle: {
+    fontSize: 17,
+    fontWeight: "700",
+  },
+  registerPill: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 6,
+  },
+  miniActionBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  noteCallout: {
+    borderLeftWidth: 3,
+    borderRadius: 12,
+    padding: 14,
+    gap: 6,
+  },
+  sampleTutorRow: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+    gap: 8,
+  },
+  sampleLearnerRow: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+  },
+  sampleBubble: {
+    maxWidth: "84%",
+    borderRadius: 16,
+    borderTopLeftRadius: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  primaryCta: {
+    minHeight: 48,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 4,
+  },
+  primaryCtaText: {
+    color: "#ffffff",
+    fontSize: 15,
+    fontWeight: "700",
+  },
   footer: {
     borderTopWidth: 1,
     paddingHorizontal: 14,
     paddingVertical: 10,
     gap: 8,
+  },
+  hintSheet: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 14,
+    padding: 12,
+    gap: 6,
+  },
+  hintHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  hintChip: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    gap: 2,
   },
   composerRow: {
     flexDirection: "row",

@@ -29,7 +29,7 @@ export function createTutorChatResponder(config: {
         input: messages,
         store: false,
         reasoning: { effort: "none" },
-        max_output_tokens: 512,
+        max_output_tokens: 700,
       }),
       signal: AbortSignal.timeout(20_000),
     });

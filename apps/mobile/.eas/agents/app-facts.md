@@ -1,6 +1,6 @@
 - A fresh install opens on the Sign-In screen with the title "Speak a new language with a live tutor", an "Email address" input, a "Continue with Email" button, and a "Continue with Google" button.
 - To sign in during automated testing on the Clerk development instance, fill "Email address" with `qa+clerk_test@example.com`, tap "Continue with Email", wait for the "Verification code" screen, fill "Verification code" with `424242`, and tap "Verify and continue".
 - After sign-in, the app shows three bottom tabs: "Learn", "Modules", and "Account".
-- The "Learn" tab shows three language courses: French (with Camille), German (with Lukas), and Spanish (with Lucía). The first lesson of each course is free; later lessons require Pro.
+- The "Learn" tab shows three language courses: French (with Sally), German (with Lukas), and Spanish (with Lucía). The first lesson of each course is free; later lessons require Pro.
 - The "Account" tab shows Profile Name, Subscription (Plan Free or Pro, "Upgrade to Pro" / "Manage subscription", "Refresh"), Appearance ("System", "Light", "Dark"), "Sign out", and "Delete account".
 - Do not tap "Delete account" and do not complete external web checkout purchases. Do not tap "Sign out" unless the flow explicitly asks for it.

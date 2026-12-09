@@ -17,7 +17,7 @@
     "mimeType": "audio/wav"
   },
   "tutorConfig": {
-    "opener": "Bonjour ! Je m’appelle Camille. Et toi ?",
+    "opener": "Bonjour ! Je m’appelle Sally. Et toi ?",
     "acceptableVariants": [
       "Je m'appelle",
       "Moi c'est",

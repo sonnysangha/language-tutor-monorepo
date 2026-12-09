@@ -96,7 +96,7 @@ const ROWS: CurriculumRow[] = [
     fr: {
       phrase: "Je m’appelle Alex.",
       cue: "zhuh mah-PEL Alex",
-      opener: "Bonjour ! Je m’appelle Camille. Et toi ?",
+      opener: "Bonjour ! Je m’appelle Sally. Et toi ?",
       variants: ["Je m'appelle", "Moi c'est", "Je suis"],
       retryHint: "Say 'Je m’appelle' followed by your name.",
       rubric:
@@ -114,7 +114,7 @@ const ROWS: CurriculumRow[] = [
     es: {
       phrase: "Me llamo Alex.",
       cue: "meh YAH-moh Alex",
-      opener: "¡Hola! Me llamo Sofía. ¿Y tú?",
+      opener: "¡Hola! Me llamo Lucía. ¿Y tú?",
       variants: ["Me llamo", "Soy", "Mi nombre es"],
       retryHint: "Say 'Me llamo' followed by your name.",
       rubric:

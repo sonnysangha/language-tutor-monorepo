@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { api } from "@language-tutor/backend/api";
+import { getLessonGuide } from "@language-tutor/contracts";
 import { useConvexAuth, useQuery } from "convex/react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
@@ -49,6 +50,7 @@ export default function LessonResultScreen() {
   }
 
   const granted = lesson.access === "granted" ? lesson : null;
+  const guide = granted ? getLessonGuide(granted.lessonKey) : null;
   const source = sourceParam || granted?.completionSource || "learner";
 
   return (
@@ -93,6 +95,70 @@ export default function LessonResultScreen() {
             </View>
           </View>
         ) : null}
+
+        {guide && (
+          <View style={styles.recapBlock}>
+            <Text style={[styles.recapTitle, { color: colors.label }]}>
+              What you practiced
+            </Text>
+            <View>
+              {guide.keyPhrases.map((item, idx) => (
+                <View
+                  key={item.phrase}
+                  style={[
+                    styles.recapPhraseRow,
+                    idx > 0 && {
+                      borderTopWidth: StyleSheet.hairlineWidth,
+                      borderTopColor: colors.navigationBorder,
+                    },
+                  ]}
+                >
+                  <Text
+                    style={{
+                      fontSize: 15,
+                      fontWeight: "600",
+                      color: colors.label,
+                    }}
+                  >
+                    {item.phrase}
+                  </Text>
+                  <Text style={{ fontSize: 13, color: colors.secondaryLabel }}>
+                    {item.meaning}
+                  </Text>
+                </View>
+              ))}
+            </View>
+
+            <View
+              style={[
+                styles.tipBox,
+                {
+                  borderLeftColor: colors.accent,
+                  backgroundColor: colors.secondaryBackground,
+                },
+              ]}
+            >
+              <Text
+                style={{
+                  fontSize: 13,
+                  fontWeight: "700",
+                  color: colors.label,
+                }}
+              >
+                {guide.languageNote.title}
+              </Text>
+              <Text
+                style={{
+                  fontSize: 13,
+                  lineHeight: 19,
+                  color: colors.secondaryLabel,
+                }}
+              >
+                {guide.languageNote.tip}
+              </Text>
+            </View>
+          </View>
+        )}
 
         {granted?.nextLessonKey && granted.nextLessonRequiresPro ? (
           <View style={styles.ctaBox}>
@@ -158,9 +224,8 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   container: {
-    alignItems: "center",
     padding: 24,
-    paddingTop: 40,
+    alignItems: "center",
     gap: 14,
   },
   checkCircle: {
@@ -169,48 +234,68 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 4,
+    marginTop: 8,
   },
   title: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "700",
     textAlign: "center",
   },
   feedbackRow: {
+    width: "100%",
     flexDirection: "row",
     alignItems: "flex-end",
-    gap: 8,
-    width: "100%",
-    marginTop: 8,
+    gap: 10,
+    marginTop: 4,
   },
   feedbackBubble: {
     flex: 1,
     borderRadius: 16,
     borderTopLeftRadius: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  recapBlock: {
+    width: "100%",
+    gap: 10,
+    marginTop: 8,
+  },
+  recapTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+  },
+  recapPhraseRow: {
+    paddingVertical: 9,
+    gap: 2,
+  },
+  tipBox: {
+    borderLeftWidth: 3,
+    borderRadius: 10,
     padding: 12,
+    gap: 4,
+    marginTop: 4,
   },
   ctaBox: {
     width: "100%",
     alignItems: "center",
     gap: 8,
-    marginTop: 8,
+    marginTop: 12,
   },
   proHeading: {
     fontSize: 17,
     fontWeight: "700",
   },
   primaryBtn: {
-    marginTop: 8,
-    minHeight: 50,
     width: "100%",
-    maxWidth: 320,
-    borderRadius: 14,
+    minHeight: 48,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
+    marginTop: 8,
   },
   primaryBtnText: {
     color: "#ffffff",
-    fontSize: 16,
-    fontWeight: "600",
+    fontSize: 15,
+    fontWeight: "700",
   },
 });
