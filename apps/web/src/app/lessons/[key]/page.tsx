@@ -433,9 +433,14 @@ export default function LessonPage() {
   const learnerTurns =
     textMessages.filter((m) => m.role === "user").length +
     voiceTurns.filter((t) => t.learner).length;
-  const stageIndex = granted?.isCompleted
-    ? 3
-    : Math.min(learnerTurns, STAGE_LABELS.length - 1);
+  const stageIndex =
+    granted?.isCompleted && learnerTurns === 0
+      ? 3
+      : Math.min(learnerTurns, STAGE_LABELS.length - 1);
+  const stageCaption =
+    granted?.isCompleted && learnerTurns === 0
+      ? "Completed · Practice anytime"
+      : `${STAGE_LABELS[stageIndex]} · ${stageIndex + 1}/${STAGE_LABELS.length}`;
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col md:h-dvh">
@@ -891,8 +896,7 @@ export default function LessonPage() {
                           : "var(--text-secondary)",
                     }}
                   >
-                    {STAGE_LABELS[stageIndex]} · {stageIndex + 1}/
-                    {STAGE_LABELS.length}
+                    {stageCaption}
                   </span>
                 </div>
               </div>
@@ -906,9 +910,12 @@ export default function LessonPage() {
                         className="max-w-[85%] rounded-2xl rounded-tl-md px-4 py-2.5 text-sm leading-relaxed"
                         style={{ backgroundColor: "var(--bg-secondary)" }}
                       >
-                        {guide
-                          ? `Hi, I’m ${tutor?.name}. ${guide.roleplayBrief}`
-                          : `Hi, I’m ${tutor?.name}. Let’s practice this conversation together.`}
+                        Hi, I’m {tutor?.name}. Let’s practice how to{" "}
+                        {lesson.objective
+                          .trim()
+                          .replace(/[.!?]+$/, "")
+                          .replace(/^./, (c) => c.toLowerCase())}{" "}
+                        and build it into a real conversation.
                       </div>
                     )}
 

@@ -330,9 +330,14 @@ export default function LessonScreen() {
   const learnerTurns =
     textMessages.filter((m) => m.role === "user").length +
     voice.turns.filter((t) => t.learner).length;
-  const stageIndex = granted?.isCompleted
-    ? 3
-    : Math.min(learnerTurns, STAGE_LABELS.length - 1);
+  const stageIndex =
+    granted?.isCompleted && learnerTurns === 0
+      ? 3
+      : Math.min(learnerTurns, STAGE_LABELS.length - 1);
+  const stageCaption =
+    granted?.isCompleted && learnerTurns === 0
+      ? "Completed · Practice anytime"
+      : `${STAGE_LABELS[stageIndex]} · ${stageIndex + 1}/${STAGE_LABELS.length}`;
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
@@ -942,8 +947,7 @@ export default function LessonScreen() {
                     fontWeight: "600",
                   }}
                 >
-                  {STAGE_LABELS[stageIndex]} · {stageIndex + 1}/
-                  {STAGE_LABELS.length}
+                  {stageCaption}
                 </Text>
               </View>
 
@@ -965,9 +969,12 @@ export default function LessonScreen() {
                             lineHeight: 21,
                           }}
                         >
-                          {guide
-                            ? `Hi, I’m ${tutor?.name}. ${guide.roleplayBrief}`
-                            : `Hi, I’m ${tutor?.name}. Let’s practice this conversation together.`}
+                          Hi, I’m {tutor?.name}. Let’s practice how to{" "}
+                          {lesson.objective
+                            .trim()
+                            .replace(/[.!?]+$/, "")
+                            .replace(/^./, (c) => c.toLowerCase())}{" "}
+                          and build it into a real conversation.
                         </Text>
                       </View>
                     )}
