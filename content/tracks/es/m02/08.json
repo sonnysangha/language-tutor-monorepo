@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m02.where_to_have_order",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 2,
   "position": 8,
@@ -10,7 +10,7 @@
   "objective": "Say where you’ll have your order",
   "examplePhrase": "Para tomar aquí, por favor.",
   "englishMeaning": "For here, please.",
-  "pronunciationCue": "PAH-rah toh-MAHR ah-KEE, pohr fah-VOHR",
+  "pronunciationCue": "PAH-rah toh-MAHR ah-KEE por fah-BOR",
   "referenceAudio": {
     "file": "content/media/es/es.m02.where_to_have_order.wav",
     "sha256": "feef15df31a74e3adcb0732b22b9c628197ccae6cc2e584c308bb85eeb819269",

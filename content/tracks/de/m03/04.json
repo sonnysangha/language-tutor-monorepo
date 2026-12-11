@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m03.missed_connection",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 3,
   "position": 4,
@@ -10,7 +10,7 @@
   "objective": "Explain why you missed a connection",
   "examplePhrase": "Ich habe meinen Anschluss verpasst, weil mein Zug Verspätung hatte.",
   "englishMeaning": "I missed my connection because my train was delayed.",
-  "pronunciationCue": "ikh HAH-beh MY-nen AHN-shlooss fair-PAHST, vyle myn tsoog fair-SHPAY-toong HAH-teh",
+  "pronunciationCue": "ikh HAH-beh MY-nen AHN-shloos fair-PAHST vile mine tsook fair-SHPAY-toong HAH-teh",
   "referenceAudio": {
     "file": "content/media/de/de.m03.missed_connection.wav",
     "sha256": "40f19bc518c37b151e0897f9568c487494de5c0b62a9d768d272924809867d7d",

@@ -1,17 +1,25 @@
 import { Ionicons } from "@expo/vector-icons";
 import { api } from "@language-tutor/backend/api";
+import { MODULE_CEFR_LEVELS } from "@language-tutor/contracts/lesson-meta";
 import { useMutation, useQuery } from "convex/react";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { TutorWorld, useTheme, useTutorColors } from "@/hooks/useTheme";
 import {
-  ActivityIndicator,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { useTheme } from "@/hooks/useTheme";
-import { FlagImage, ProChip, ProgressBar } from "./UiPrimitives";
+  Button,
+  EDGE,
+  ErrorText,
+  LessonPath,
+  ProChip,
+  ProgressBar,
+  RADIUS,
+  TYPE,
+  announce,
+  haptics,
+  type LessonNodeState,
+  type LessonPathNode,
+} from "./UiPrimitives";
 
 type TrackSlug = "fr" | "de" | "es";
 
@@ -24,13 +32,14 @@ export interface TrackItem {
   completedCount: number;
   totalPublishedCount: number;
   lastLessonKey: string | null;
-  recommendedNextLesson: {
-    lessonKey: string;
-    title: string;
-    moduleNumber: number;
-    position: number;
-    requiresPro: boolean;
-  } | null;
+  /** When the learner last opened or finished a lesson here (ms), or null. */
+  positionUpdatedAt?: number | null;
+  recommendedNextLesson: NextLessonItem | null;
+  /**
+   * Where "Continue" lands: the saved lesson if unfinished and open, else
+   * the one after it, else recommendedNextLesson.
+   */
+  resumeLesson?: NextLessonItem | null;
   modules: Array<{
     moduleId: string;
     moduleNumber: number;
@@ -43,344 +52,420 @@ export interface TrackItem {
   }>;
 }
 
-function pluralLessons(n: number) {
-  return n === 1 ? "lesson" : "lessons";
+type NextLessonItem = {
+  lessonKey: string;
+  title: string;
+  moduleNumber: number;
+  position: number;
+  requiresPro: boolean;
+};
+
+type ModuleItem = TrackItem["modules"][number];
+
+/** The lesson "Continue" should open for this course. */
+export function resumeLessonOf(track: TrackItem): NextLessonItem | null {
+  return track.resumeLesson ?? track.recommendedNextLesson;
 }
 
-function ModuleLessonsList({
+/** "A2"-style CEFR code for a module, shown next to its title. */
+function cefrLevelOf(moduleNumber: number): string | null {
+  return (
+    (MODULE_CEFR_LEVELS as Record<number, string | undefined>)[moduleNumber] ??
+    null
+  );
+}
+
+/** Course-wide 1-based index of a lesson (matches web's "Lesson N of total"). */
+export function overallLessonIndex(
+  track: Pick<TrackItem, "modules">,
+  rec: { moduleNumber: number; position: number }
+) {
+  const before = track.modules
+    .filter(
+      (m) => m.publishState === "published" && m.moduleNumber < rec.moduleNumber
+    )
+    .reduce((sum, m) => sum + m.totalPublishedCount, 0);
+  return before + rec.position;
+}
+
+function defaultModuleFor(track: TrackItem, preferred?: number) {
+  if (preferred != null) return preferred;
+  const resume = resumeLessonOf(track);
+  if (resume) return resume.moduleNumber;
+  const open = track.modules.find(
+    (m) => m.status !== "completed" && m.status !== "upcoming"
+  );
+  return open?.moduleNumber;
+}
+
+/**
+ * One module's lessons as a zig-zag LessonPath. Loads the module detail and
+ * keeps the original press logic: sequence-locked lessons warn, Pro-locked
+ * lessons open billing, others save the track position and open the
+ * overview.
+ */
+export function ModulePath({
   track,
-  moduleNumber,
+  module,
+  onRetry,
 }: {
   track: TrackItem;
-  moduleNumber: number;
+  module: ModuleItem;
+  onRetry: () => void;
 }) {
   const router = useRouter();
   const { colors } = useTheme();
   const saveTrackPosition = useMutation(api.progress.saveTrackPosition);
-  const modDetail = useQuery(api.catalog.getModule, {
+  const detail = useQuery(api.catalog.getModule, {
     trackSlug: track.slug,
-    moduleNumber,
+    moduleNumber: module.moduleNumber,
   });
 
-  if (modDetail === undefined) {
+  if (detail === undefined) {
     return (
-      <View style={styles.loadingRow}>
-        <ActivityIndicator size="small" color={colors.accent} />
-        <Text style={{ color: colors.secondaryLabel, fontSize: 13 }}>
-          Loading lessons…
+      <View style={styles.status}>
+        <ActivityIndicator size="small" color={colors.secondaryLabel} />
+      </View>
+    );
+  }
+
+  if (!detail) {
+    return (
+      <View style={styles.status}>
+        <ErrorText
+          message="Couldn't load lessons. Try again."
+          actionLabel="Try again"
+          onAction={onRetry}
+        />
+      </View>
+    );
+  }
+
+  if (detail.lessons.length === 0) {
+    return (
+      <View style={styles.status}>
+        <Text style={[TYPE.subhead, { color: colors.secondaryLabel }]}>
+          No lessons yet.
         </Text>
       </View>
     );
   }
 
-  if (!modDetail) {
-    return (
-      <Text style={{ color: colors.error, padding: 12, fontSize: 13 }}>
-        Couldn’t load lessons.
-      </Text>
-    );
-  }
+  const nextKey = resumeLessonOf(track)?.lessonKey ?? null;
 
-  const nextKey = track.recommendedNextLesson?.lessonKey ?? "";
+  const nodes: LessonPathNode[] = detail.lessons.map((lesson) => {
+    const locked = lesson.isLockedByPlan || lesson.isLockedBySequence;
+    const isCurrent =
+      nextKey === lesson.lessonKey && !lesson.isCompleted && !locked;
+    const sequenceLocked =
+      lesson.isLockedBySequence && !lesson.isLockedByPlan && !lesson.isCompleted;
+    const planLocked = lesson.isLockedByPlan && !lesson.isCompleted;
+
+    // The prerequisite can sit in the previous module (lesson 1 of module N
+    // needs the end of module N-1), so name the module in that case.
+    const prereq = lesson.prerequisiteLessonKey
+      ? detail.lessons.find((l) => l.lessonKey === lesson.prerequisiteLessonKey)
+      : undefined;
+    const lockHint =
+      prereq != null
+        ? `Finish lesson ${prereq.position} first`
+        : lesson.position <= 1 && module.moduleNumber > 1
+          ? `Finish Module ${module.moduleNumber - 1} first`
+          : `Finish lesson ${lesson.position - 1} first`;
+
+    const stateLabel = lesson.isCompleted
+      ? "completed"
+      : isCurrent
+        ? "current lesson"
+        : planLocked
+          ? "requires Pro"
+          : sequenceLocked
+            ? `locked, ${lockHint.charAt(0).toLowerCase()}${lockHint.slice(1)}`
+            : "not started";
+
+    const state: LessonNodeState = lesson.isCompleted
+      ? "done"
+      : isCurrent
+        ? "current"
+        : planLocked
+          ? "pro"
+          : sequenceLocked
+            ? "locked"
+            : "available";
+
+    const onPress = () => {
+      if (sequenceLocked) {
+        haptics.warning();
+        announce(`${lockHint} to unlock this lesson.`);
+        return;
+      }
+      if (planLocked) {
+        router.push("/billing");
+        return;
+      }
+      haptics.light();
+      void saveTrackPosition({
+        trackSlug: track.slug,
+        lessonKey: lesson.lessonKey,
+      }).catch(() => {});
+      router.push(`/lessons/${encodeURIComponent(lesson.lessonKey)}/overview`);
+    };
+
+    return {
+      key: lesson.lessonKey,
+      title: lesson.title,
+      position: lesson.position,
+      state,
+      onPress,
+      accessibilityLabel: `Lesson ${lesson.position}, ${lesson.title}, ${stateLabel}`,
+      accessibilityHint: sequenceLocked ? lockHint : undefined,
+    };
+  });
+
+  const hasPlanLocked = detail.lessons.some(
+    (l) => l.isLockedByPlan && !l.isCompleted
+  );
+  const showUpgrade = module.status === "pro_locked" || hasPlanLocked;
 
   return (
-    <View style={styles.lessonList}>
-      {modDetail.lessons.map((item) => {
-        const isCurrent =
-          nextKey === item.lessonKey &&
-          !item.isCompleted &&
-          !item.isLockedByPlan &&
-          !item.isLockedBySequence;
-        const locked = item.isLockedByPlan || item.isLockedBySequence;
-
-        const rowBg = isCurrent
-          ? colors.lessonCurrentRow
-          : item.isCompleted
-            ? colors.lessonCompletedRow
-            : "transparent";
-
-        return (
-          <Pressable
-            key={item.lessonKey}
-            onPress={() => {
-              if (!locked) {
-                void saveTrackPosition({
-                  trackSlug: track.slug,
-                  lessonKey: item.lessonKey,
-                }).catch(() => {});
-              }
-              router.push(`/lessons/${encodeURIComponent(item.lessonKey)}`);
-            }}
-            style={({ pressed }) => [
-              styles.lessonRow,
-              { backgroundColor: rowBg, opacity: pressed ? 0.85 : 1 },
-            ]}
-          >
-            <View style={styles.posBadge}>
-              {item.isCompleted ? (
-                <Ionicons
-                  name="checkmark"
-                  size={16}
-                  color={colors.lessonCompletedInk}
-                />
-              ) : (
-                <Text
-                  style={{
-                    fontSize: 13,
-                    fontWeight: isCurrent ? "700" : "500",
-                    color: isCurrent ? colors.sidebarInk : colors.secondaryLabel,
-                  }}
-                >
-                  {item.position}
-                </Text>
-              )}
-            </View>
-
-            <View style={{ flex: 1, minWidth: 0 }}>
-              <Text
-                style={{
-                  fontSize: 15,
-                  fontWeight: isCurrent ? "600" : "400",
-                  color: locked ? colors.secondaryLabel : colors.label,
-                }}
-              >
-                {item.title}
-              </Text>
-              {isCurrent && (
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: "600",
-                    color: colors.sidebarInk,
-                    marginTop: 2,
-                  }}
-                >
-                  Current lesson
-                </Text>
-              )}
-              {!isCurrent &&
-                item.isLockedBySequence &&
-                !item.isLockedByPlan &&
-                !item.isCompleted && (
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      color: colors.secondaryLabel,
-                      marginTop: 2,
-                    }}
-                  >
-                    Finish lesson {item.position - 1} first
-                  </Text>
-                )}
-            </View>
-
-            {isCurrent ? (
-              <View
-                style={[styles.currentArrow, { backgroundColor: colors.accent }]}
-              >
-                <Ionicons name="chevron-forward" size={14} color="#ffffff" />
-              </View>
-            ) : item.isLockedByPlan ? (
-              <ProChip locked />
-            ) : !item.isCompleted && !item.isLockedBySequence ? (
-              <Ionicons
-                name="chevron-forward"
-                size={16}
-                color={colors.tertiaryLabel}
-              />
-            ) : null}
-          </Pressable>
-        );
-      })}
+    <View style={{ gap: 12 }}>
+      <LessonPath nodes={nodes} />
+      {showUpgrade ? (
+        <Button
+          title="Upgrade to Pro"
+          variant="sun"
+          icon="sparkles"
+          fullWidth
+          accessibilityHint="Unlocks these lessons"
+          onPress={() => router.push("/billing")}
+        />
+      ) : null}
     </View>
   );
 }
 
-export function CourseAccordion({
-  tracks,
-  initialTrack,
-  initialModule,
-  showTrackHeader = true,
+function ModuleCard({
+  track,
+  module: m,
+  isOpen,
+  onToggle,
+  retryKey,
+  onRetry,
 }: {
-  tracks: TrackItem[];
-  initialTrack?: string;
-  initialModule?: number;
-  showTrackHeader?: boolean;
+  track: TrackItem;
+  module: ModuleItem;
+  isOpen: boolean;
+  onToggle: () => void;
+  retryKey: number;
+  onRetry: () => void;
 }) {
   const { colors } = useTheme();
-  const [expanded, setExpanded] = useState<{
-    slug: string;
-    moduleNumber: number;
-  } | null>(() => {
-    if (initialTrack && initialModule) {
-      return { slug: initialTrack, moduleNumber: initialModule };
-    }
-    if (tracks.length === 1) {
-      const only = tracks[0]!;
-      return {
-        slug: only.slug,
-        moduleNumber: only.recommendedNextLesson?.moduleNumber ?? 1,
-      };
-    }
-    return null;
-  });
+  const tutor = useTutorColors();
+  const isUpcoming = m.status === "upcoming";
+  const isCompleted = m.status === "completed";
 
-  function toggle(slug: string, moduleNumber: number) {
+  const cefr = cefrLevelOf(m.moduleNumber);
+  const progressText = isCompleted
+    ? "Completed"
+    : isUpcoming
+      ? "Coming soon"
+      : `${m.completedCount} of ${m.totalPublishedCount} done`;
+  const subtitle = cefr ? `${cefr} · ${progressText}` : progressText;
+  const spokenSubtitle = cefr ? `level ${cefr}, ${progressText}` : progressText;
+
+  return (
+    <View
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.elevated,
+          borderColor: colors.border,
+          opacity: isUpcoming ? 0.6 : 1,
+        },
+      ]}
+    >
+      <Pressable
+        onPress={isUpcoming ? undefined : onToggle}
+        disabled={isUpcoming}
+        accessibilityRole="button"
+        accessibilityLabel={`${m.title}, ${spokenSubtitle}`}
+        accessibilityState={{ expanded: isOpen, disabled: isUpcoming }}
+        style={({ pressed }) => [
+          styles.header,
+          pressed && !isUpcoming ? { backgroundColor: colors.fill } : null,
+        ]}
+      >
+        <View
+          style={[
+            styles.badge,
+            {
+              backgroundColor: isCompleted ? tutor.strong : tutor.soft,
+            },
+          ]}
+        >
+          {isCompleted ? (
+            <Ionicons name="checkmark" size={20} color={tutor.onStrong} />
+          ) : (
+            <Text style={[TYPE.title3, { color: tutor.ink }]}>
+              {m.moduleNumber}
+            </Text>
+          )}
+        </View>
+        <View style={{ flex: 1, gap: 6 }}>
+          <View style={styles.titleRow}>
+            <Text
+              accessibilityRole="header"
+              style={[TYPE.heading, { color: colors.label, flexShrink: 1 }]}
+            >
+              {m.title}
+            </Text>
+            {m.status === "pro_locked" ? <ProChip locked /> : null}
+          </View>
+          <Text style={[TYPE.count, { color: colors.secondaryLabel }]}>
+            {subtitle}
+          </Text>
+          {!isUpcoming && m.totalPublishedCount > 0 ? (
+            <ProgressBar
+              value={m.completedCount}
+              max={m.totalPublishedCount}
+              size="sm"
+            />
+          ) : null}
+        </View>
+        {isUpcoming ? null : (
+          <Ionicons
+            name={isOpen ? "chevron-up" : "chevron-down"}
+            size={18}
+            color={colors.tertiaryLabel}
+          />
+        )}
+      </Pressable>
+      {isOpen ? (
+        <View style={styles.body}>
+          <ModulePath
+            key={retryKey}
+            track={track}
+            module={m}
+            onRetry={onRetry}
+          />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+/**
+ * Course progress as one card per module (Beginner · A1, Elementary · A2,
+ * Intermediate · B1). The module holding the current lesson opens to its lesson
+ * path; others expand on tap. Renders in the course's tutor colours.
+ */
+export function CourseAccordion({
+  track,
+  defaultExpandedModule,
+}: {
+  track: TrackItem;
+  defaultExpandedModule?: number;
+}) {
+  const [expanded, setExpanded] = useState<Set<number>>(() => {
+    const initial = defaultModuleFor(track, defaultExpandedModule);
+    return new Set(initial != null ? [initial] : []);
+  });
+  const [retryNonce, setRetryNonce] = useState<Record<number, number>>({});
+
+  // Re-seed when the accordion is reused for a different course.
+  useEffect(() => {
+    const initial = defaultModuleFor(track, defaultExpandedModule);
+    setExpanded(new Set(initial != null ? [initial] : []));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [track.slug]);
+
+  // Keep the module holding the current lesson open as progress moves on,
+  // without collapsing modules the learner opened.
+  const recModule = resumeLessonOf(track)?.moduleNumber;
+  useEffect(() => {
+    if (recModule == null) return;
     setExpanded((prev) =>
-      prev && prev.slug === slug && prev.moduleNumber === moduleNumber
-        ? null
-        : { slug, moduleNumber }
+      prev.has(recModule) ? prev : new Set(prev).add(recModule)
     );
+  }, [track.slug, recModule]);
+
+  function toggle(moduleNumber: number) {
+    haptics.selection();
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(moduleNumber)) next.delete(moduleNumber);
+      else next.add(moduleNumber);
+      return next;
+    });
+  }
+
+  function retry(moduleNumber: number) {
+    setRetryNonce((prev) => ({
+      ...prev,
+      [moduleNumber]: (prev[moduleNumber] ?? 0) + 1,
+    }));
   }
 
   return (
-    <View style={{ gap: 28 }}>
-      {tracks.map((tr) => (
-        <View key={tr.slug} style={{ gap: 10 }}>
-          {showTrackHeader ? (
-            <View style={styles.trackHeader}>
-              <FlagImage slug={tr.slug} width={24} height={16} />
-              <Text
-                style={[styles.trackTitle, { color: colors.label, flex: 1 }]}
-              >
-                {tr.displayName}
-              </Text>
-              <Text style={{ fontSize: 13, color: colors.secondaryLabel }}>
-                {tr.completedCount}/{tr.totalPublishedCount}
-              </Text>
-            </View>
-          ) : (
-            <Text style={{ fontSize: 13, color: colors.secondaryLabel }}>
-              {tr.completedCount} of {tr.totalPublishedCount}{" "}
-              {pluralLessons(tr.totalPublishedCount)} completed
-            </Text>
-          )}
-
-          <ProgressBar
-            value={tr.completedCount}
-            max={tr.totalPublishedCount}
+    <TutorWorld slug={track.slug}>
+      <View style={styles.list}>
+        {track.modules.map((m) => (
+          <ModuleCard
+            key={m.moduleNumber}
+            track={track}
+            module={m}
+            isOpen={m.status !== "upcoming" && expanded.has(m.moduleNumber)}
+            onToggle={() => toggle(m.moduleNumber)}
+            retryKey={retryNonce[m.moduleNumber] ?? 0}
+            onRetry={() => retry(m.moduleNumber)}
           />
-
-          <View>
-            {tr.modules.map((m, idx) => {
-              const isOpen =
-                expanded?.slug === tr.slug &&
-                expanded?.moduleNumber === m.moduleNumber;
-              return (
-                <View
-                  key={m.moduleId}
-                  style={{
-                    borderTopWidth: idx > 0 ? 1 : 0,
-                    borderTopColor: colors.navigationBorder,
-                  }}
-                >
-                  <Pressable
-                    onPress={() => toggle(tr.slug, m.moduleNumber)}
-                    style={({ pressed }) => [
-                      styles.moduleTrigger,
-                      { opacity: pressed ? 0.75 : 1 },
-                    ]}
-                  >
-                    <View style={{ flex: 1, minWidth: 0 }}>
-                      <Text style={[styles.moduleTitle, { color: colors.label }]}>
-                        {m.title}
-                      </Text>
-                      <Text
-                        style={{
-                          fontSize: 13,
-                          color: colors.secondaryLabel,
-                          marginTop: 2,
-                        }}
-                      >
-                        {m.status === "upcoming"
-                          ? "Coming soon"
-                          : `${m.completedCount} of ${m.totalPublishedCount} ${pluralLessons(m.totalPublishedCount)}`}
-                      </Text>
-                    </View>
-
-                    {m.status === "completed" && (
-                      <Ionicons
-                        name="checkmark"
-                        size={18}
-                        color={colors.lessonCompletedInk}
-                      />
-                    )}
-                    {m.status === "pro_locked" && <ProChip locked />}
-
-                    <Ionicons
-                      name={isOpen ? "chevron-down" : "chevron-forward"}
-                      size={16}
-                      color={colors.tertiaryLabel}
-                    />
-                  </Pressable>
-
-                  {isOpen && (
-                    <ModuleLessonsList
-                      track={tr}
-                      moduleNumber={m.moduleNumber}
-                    />
-                  )}
-                </View>
-              );
-            })}
-          </View>
-        </View>
-      ))}
-    </View>
+        ))}
+      </View>
+    </TutorWorld>
   );
 }
 
 const styles = StyleSheet.create({
-  trackHeader: {
+  list: {
+    marginHorizontal: 16,
+    gap: 16,
+  },
+  card: {
+    borderRadius: RADIUS.slab,
+    borderCurve: "continuous",
+    borderWidth: 2,
+    borderBottomWidth: 2 + EDGE.md,
+    overflow: "hidden",
+  },
+  header: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 10,
+    gap: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
   },
-  trackTitle: {
-    fontSize: 19,
-    fontWeight: "700",
-  },
-  moduleTrigger: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-    paddingVertical: 14,
-    paddingHorizontal: 6,
-  },
-  moduleTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  loadingRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    padding: 12,
-  },
-  lessonList: {
-    gap: 4,
-    paddingBottom: 14,
-  },
-  lessonRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    minHeight: 50,
-    paddingVertical: 10,
-    paddingHorizontal: 10,
-    borderRadius: 12,
-  },
-  posBadge: {
-    width: 28,
-    height: 28,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  currentArrow: {
-    width: 28,
-    height: 28,
+  badge: {
+    width: 44,
+    height: 44,
     borderRadius: 14,
+    borderCurve: "continuous",
     alignItems: "center",
     justifyContent: "center",
+  },
+  titleRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  body: {
+    paddingHorizontal: 16,
+    paddingBottom: 20,
+  },
+  status: {
+    minHeight: 64,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 12,
   },
 });

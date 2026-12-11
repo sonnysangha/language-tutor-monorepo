@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m03.clarify_misunderstanding",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 3,
   "position": 3,
@@ -10,7 +10,7 @@
   "objective": "Clarify a misunderstanding",
   "examplePhrase": "Ich meinte morgen früh.",
   "englishMeaning": "I meant tomorrow morning.",
-  "pronunciationCue": "ikh MYN-teh MOR-gen froo",
+  "pronunciationCue": "ikh MINE-teh MOR-gen frü",
   "referenceAudio": {
     "file": "content/media/de/de.m03.clarify_misunderstanding.wav",
     "sha256": "bff12c8fbbd36bf5148679f28db6add482060b26ad2848d85d73d436e5cee187",

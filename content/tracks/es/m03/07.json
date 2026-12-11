@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m03.check_ticket_validity",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 3,
   "position": 7,
@@ -10,7 +10,7 @@
   "objective": "Ask whether your ticket is valid",
   "examplePhrase": "¿Mi billete sirve para el próximo tren?",
   "englishMeaning": "Is my ticket valid for the next train?",
-  "pronunciationCue": "mee bee-YEH-teh SEER-veh PAH-rah ehl PROHK-see-moh trehn",
+  "pronunciationCue": "mee bee-YEH-teh SEER-beh PAH-rah ehl PROHK-see-moh trehn",
   "referenceAudio": {
     "file": "content/media/es/es.m03.check_ticket_validity.wav",
     "sha256": "2d228f4524edbd4c0cba6687f42815fdf1dbc770c4602aca4c2edf6675b27ce6",

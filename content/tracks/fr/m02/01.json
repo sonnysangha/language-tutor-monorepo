@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m02.order_drink",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 2,
   "position": 1,
@@ -10,7 +10,7 @@
   "objective": "Order a drink politely",
   "examplePhrase": "Un café, s’il vous plaît.",
   "englishMeaning": "A coffee, please.",
-  "pronunciationCue": "uhn kah-FAY, seel voo PLEH",
+  "pronunciationCue": "uhn kah-FAY seel voo PLAY",
   "referenceAudio": {
     "file": "content/media/fr/fr.m02.order_drink.wav",
     "sha256": "1971c20ddcb48e27bbc2501d2c4a05d0d4889001f0ac5fed8492baf4ec3ef26c",

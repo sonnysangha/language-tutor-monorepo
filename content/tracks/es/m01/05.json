@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m01.reply_how_you_are",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 1,
   "position": 5,
@@ -10,7 +10,7 @@
   "objective": "Reply when asked how you are",
   "examplePhrase": "Estoy bien, gracias.",
   "englishMeaning": "I’m doing well, thank you.",
-  "pronunciationCue": "ehs-TOY byehn, GRAH-syahs",
+  "pronunciationCue": "ehs-TOY byehn GRAH-syahs",
   "referenceAudio": {
     "file": "content/media/es/es.m01.reply_how_you_are.wav",
     "sha256": "cf2ba5c456b69e9bbcae11bfed69b6976993e6efb3a186bfb3bbd3b190825cd2",

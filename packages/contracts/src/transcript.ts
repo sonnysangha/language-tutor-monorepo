@@ -11,6 +11,57 @@ export interface TranscriptTurn {
   text: string;
 }
 
+type TimedTurn = TranscriptTurn & { start: number; end: number };
+
+/** Longest tutor turn treated as a barge-in rather than a real reply. */
+const BARGE_IN_MAX_WORDS = 3;
+/** The learner's next fragment must start before the interjection ends (or this soon after). */
+const BARGE_IN_OVERLAP_MS = 300;
+
+/**
+ * When the tutor starts talking during a learner's mid-sentence pause ("Je parle le" →
+ * "Got it" → "anglais"), sorting by start time splits the learner's sentence around her
+ * interjection. Fold the learner's continuation back into their turn and join the
+ * interjection with the rest of her reply, so bubbles and call feedback see one sentence.
+ */
+function foldBargeIns(turns: TimedTurn[]): TimedTurn[] {
+  const out: TimedTurn[] = [];
+  let folded = false;
+  for (const turn of turns) {
+    const tutor = out.at(-1);
+    const learner = out.at(-2);
+    if (
+      turn.learner &&
+      tutor &&
+      !tutor.learner &&
+      learner?.learner &&
+      (tutor.text.match(/\p{L}+/gu) ?? []).length <= BARGE_IN_MAX_WORDS &&
+      turn.start < tutor.end + BARGE_IN_OVERLAP_MS
+    ) {
+      learner.text = joinText(learner.text, turn.text);
+      learner.end = Math.max(learner.end, turn.end);
+      folded = true;
+      continue;
+    }
+    const previous = out.at(-1);
+    if (folded && previous && !previous.learner && !turn.learner) {
+      // The interjection and the rest of her reply are now adjacent: one tutor turn.
+      previous.text = joinText(previous.text, turn.text);
+      previous.end = Math.max(previous.end, turn.end);
+      folded = false;
+      continue;
+    }
+    folded = false;
+    out.push({ ...turn });
+  }
+  return out;
+}
+
+function joinText(a: string, b: string): string {
+  const tail = b.trimStart();
+  return /^[.,!?;:…]/.test(tail) ? `${a.trimEnd()}${tail}` : `${a.trimEnd()} ${tail}`;
+}
+
 export function buildTranscriptTurns(value: unknown): TranscriptTurn[] {
   const fragments = (Array.isArray(value) ? value : [])
     .filter(
@@ -24,7 +75,7 @@ export function buildTranscriptTurns(value: unknown): TranscriptTurn[] {
     )
     .sort((a, b) => a.start_ms - b.start_ms);
 
-  const turns: Array<TranscriptTurn & { end: number }> = [];
+  const turns: TimedTurn[] = [];
   for (const fragment of fragments) {
     const learner = fragment.type === "session.input_transcript.delta";
     const previous = turns.at(-1);
@@ -40,12 +91,13 @@ export function buildTranscriptTurns(value: unknown): TranscriptTurn[] {
         id: `${fragment.start_ms}-${fragment.type}-${turns.length}`,
         learner,
         text: fragment.delta,
+        start: fragment.start_ms,
         end: fragment.end_ms,
       });
     }
   }
 
-  return turns
+  return foldBargeIns(turns)
     .map(({ id, learner, text }) => ({ id, learner, text: text.trim() }))
     .filter((turn) => Boolean(turn.text));
 }

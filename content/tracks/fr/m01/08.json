@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m01.say_language",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 1,
   "position": 8,
@@ -10,7 +10,7 @@
   "objective": "Say which language you speak",
   "examplePhrase": "Je parle anglais.",
   "englishMeaning": "I speak English.",
-  "pronunciationCue": "zhuh pahrl ahn-GLEH",
+  "pronunciationCue": "zhuh parl ahn-GLAY",
   "referenceAudio": {
     "file": "content/media/fr/fr.m01.say_language.wav",
     "sha256": "8354ab54ef8117cbd7390d8134942c2b489df75585825576a573b4b6cce15ff1",

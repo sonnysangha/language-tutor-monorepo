@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m03.repeat_slowly",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 3,
   "position": 2,
@@ -10,7 +10,7 @@
   "objective": "Ask someone to repeat more slowly",
   "examplePhrase": "Vous pouvez répéter plus lentement ?",
   "englishMeaning": "Could you repeat that more slowly?",
-  "pronunciationCue": "voo poo-VAY ray-pay-TAY ploo lahnt-MAHN",
+  "pronunciationCue": "voo poo-VAY ray-pay-TAY plü lahnt-MAHN",
   "referenceAudio": {
     "file": "content/media/fr/fr.m03.repeat_slowly.wav",
     "sha256": "aca1850acd10a0724904ec4c2b8784ca9104a4d67c696274cd4247b11f87db42",

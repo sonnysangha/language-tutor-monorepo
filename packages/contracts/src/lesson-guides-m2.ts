@@ -5,12 +5,12 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.order_drink",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
       "You walk up to the counter of a neighborhood café during the morning rush. Greet the barista, order a drink politely, and answer a quick follow-up question about size or milk.",
     practiceSteps: [
-      "Greet the barista before ordering",
-      "Order a drink using polite phrasing",
+      "Greet the barista and order a drink politely",
+      "Try a second way to order, like 'I would like…'",
       "Answer a natural barista follow-up (for here/to go or milk)",
       "Thank the barista to wrap up the order",
     ],
@@ -86,7 +86,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.ask_price",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
       "You're eyeing a specialty drink and pastry at the counter without visible price tags. Ask how much an item costs, react to the price, and decide whether to order it.",
     practiceSteps: [
@@ -101,9 +101,9 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "A patisserie counter in Bordeaux",
         keyPhrases: [
-          { phrase: "Ça coûte combien ?", meaning: "How much does that cost?", pronunciation: "sah koot kohm-BYAHN", register: "core", note: "Everyday spoken phrasing when pointing at an item." },
-          { phrase: "C’est combien, le croissant ?", meaning: "How much is the croissant?", pronunciation: "seh kohm-BYAHN luh krwah-SAHN", register: "casual", note: "Super natural way to name the exact item." },
-          { phrase: "Combien coûte ce gâteau ?", meaning: "How much does this cake cost?", pronunciation: "kohm-BYAHN koot suh gah-TOH", register: "polite", note: "Clean, polite full question." },
+          { phrase: "Ça coûte combien ?", meaning: "How much does that cost?", pronunciation: "sah koot kohm-BYAN", register: "core", note: "Everyday spoken phrasing when pointing at an item." },
+          { phrase: "C’est combien, le croissant ?", meaning: "How much is the croissant?", pronunciation: "seh kohm-BYAN luh krwah-SAHN", register: "casual", note: "Super natural way to name the exact item." },
+          { phrase: "Combien coûte ce gâteau ?", meaning: "How much does this cake cost?", pronunciation: "kohm-BYAN koot suh gah-TOH", register: "polite", note: "Clean, polite full question." },
           { phrase: "D’accord, j’en prends un !", meaning: "Okay, I'll take one!", pronunciation: "dah-KOR zhahn prahn uhn", register: "follow-up", note: "Natural reaction after hearing a good price." },
         ],
         languageNote: {
@@ -167,9 +167,9 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.ask_menu",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
-      "You just sat down at a charming café table and there's no menu on it. Politely ask the server for the menu, listen to their highlights, and ask about or choose an option.",
+      "You just sat down at a charming café table and there's no menu on it. Politely ask the server for the menu, listen to the server's highlights, and ask about or choose an option.",
     practiceSteps: [
       "Get the server's attention politely and ask for the menu",
       "Listen as your server mentions two specialties",
@@ -182,15 +182,15 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "A sidewalk table in Le Marais, Paris",
         keyPhrases: [
-          { phrase: "Vous avez un menu ?", meaning: "Do you have a menu?", pronunciation: "voo zah-VAY uhn muh-NOO", register: "core", note: "Clear and polite when asking at a café." },
+          { phrase: "Vous avez un menu ?", meaning: "Do you have a menu?", pronunciation: "voo zah-VAY uhn muh-NÜ", register: "core", note: "Clear and polite at a café, where it gets you the drinks list. In a restaurant, ask for la carte instead: le menu can mean the set meal." },
           { phrase: "Je peux voir la carte, s’il vous plaît ?", meaning: "May I see the menu, please?", pronunciation: "zhuh puh vwahr lah kart seel voo PLAY", register: "polite", note: "In France, la carte is the full menu, whereas le menu often means a set meal!" },
-          { phrase: "Excusez-moi !", meaning: "Excuse me!", pronunciation: "ehk-skew-zay MWAH", register: "polite", note: "Polite way to catch a server's eye." },
+          { phrase: "Excusez-moi !", meaning: "Excuse me!", pronunciation: "ehk-skü-zay MWAH", register: "polite", note: "Polite way to catch a server's eye." },
           { phrase: "Je vais regarder un moment, merci.", meaning: "I'll take a moment to look, thanks.", pronunciation: "zhuh vay ruh-gar-DAY uhn moh-MAHN mehr-SEE", register: "follow-up", note: "Buys you time to browse without feeling rushed." },
         ],
         languageNote: {
           title: "'La carte' vs. 'Le menu' in France",
           explanation:
-            "This is a classic French surprise: la carte is the full list of dishes and drinks, while le menu (or la formule) usually refers to a fixed-price multi-course meal.",
+            "At a café, Vous avez un menu ? simply gets you the list. In a restaurant, though, la carte is the full list of dishes and drinks, while le menu (or la formule) usually refers to a fixed-price multi-course meal.",
           tip: "Asking Est-ce que je peux voir la carte ? immediately sounds like you know French dining culture.",
         },
         sampleDialogue: [
@@ -224,7 +224,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
       es: {
         setting: "A shaded terrace café in Seville",
         keyPhrases: [
-          { phrase: "¿Tiene un menú?", meaning: "Do you have a menu?", pronunciation: "TYEH-neh oon meh-NOO", register: "core", note: "Understood everywhere." },
+          { phrase: "¿Tiene un menú?", meaning: "Do you have a menu?", pronunciation: "TYEH-neh oon meh-NOO", register: "core", note: "Fine at a café terrace. At lunchtime in a restaurant it can bring the set menú del día, so ask for la carta there." },
           { phrase: "¿Me puede traer la carta, por favor?", meaning: "Could you bring me the menu, please?", pronunciation: "meh PWEH-deh trah-EHR lah KAR-tah por fah-BOR", register: "polite", note: "Just like French, la carta is the full menu while menú del día is the lunch set!" },
           { phrase: "¡Disculpe! / ¡Perdone!", meaning: "Excuse me!", pronunciation: "dees-KOOL-peh / pehr-DOH-neh", register: "polite", note: "Polite way to call a waiter over." },
           { phrase: "Voy a mirar un momento, gracias.", meaning: "I'll look for a moment, thanks.", pronunciation: "boy ah mee-RAHR oon moh-MEHN-toh GRAH-syahs", register: "follow-up", note: "Politely asks for a minute to browse." },
@@ -232,7 +232,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         languageNote: {
           title: "'La carta' vs. 'El menú del día'",
           explanation:
-            "In Spain, asking for la carta gets you the full menu. Asking for el menú at lunchtime often brings the fixed-price menú del día (starter, main, drink, and dessert).",
+            "At a café, ¿Tiene un menú? simply gets you the list. In a restaurant, la carta is the full menu, and asking for el menú at lunchtime often brings the fixed-price menú del día (starter, main, drink, and dessert).",
           tip: "Both ¿Tiene la carta? and ¿Puedo ver la carta? are wonderfully polite and clear.",
         },
         sampleDialogue: [
@@ -248,9 +248,9 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.ask_recommendation",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
-      "You're at an artisan coffee roaster and aren't sure what to pick. Ask the barista what they recommend, react to their suggestion, and state a preference (like hot vs. iced or sweet vs. strong).",
+      "You're at an artisan coffee roaster and aren't sure what to pick. Ask the barista for a recommendation, react to the suggestion, and state a preference (like hot vs. iced or sweet vs. strong).",
     practiceSteps: [
       "Ask the barista for a recommendation",
       "Share a preference (e.g., iced, not too sweet, or tea vs. coffee)",
@@ -265,7 +265,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         keyPhrases: [
           { phrase: "Qu’est-ce que vous recommandez ?", meaning: "What do you recommend?", pronunciation: "kehs kuh voo ruh-koh-mahn-DAY", register: "core", note: "Polite, natural question in any café or restaurant." },
           { phrase: "Que me conseillez-vous ?", meaning: "What do you advise/suggest for me?", pronunciation: "kuh muh kohn-say-yay VOO", register: "polite", note: "Elegant alternative using conseiller." },
-          { phrase: "J’aime bien quelque chose de léger.", meaning: "I like something light.", pronunciation: "zhem byahn kel-kuh shohz duh lay-ZHAY", register: "follow-up", note: "Helps narrow down the recommendation." },
+          { phrase: "J’aime bien quelque chose de léger.", meaning: "I like something light.", pronunciation: "zhem byan kel-kuh shohz duh lay-ZHAY", register: "follow-up", note: "Helps narrow down the recommendation." },
           { phrase: "Parfait, je vais essayer ça !", meaning: "Perfect, I'll try that!", pronunciation: "par-FAY zhuh vay eh-say-YAY sah", register: "follow-up", note: "Warm way to accept a recommendation." },
         ],
         languageNote: {
@@ -286,7 +286,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         keyPhrases: [
           { phrase: "Was empfehlen Sie?", meaning: "What do you recommend?", pronunciation: "vahs emp-FAY-len zee", register: "core", note: "Polite standard question with Sie." },
           { phrase: "Was kannst du empfehlen?", meaning: "What can you recommend? (casual)", pronunciation: "vahs kahnst doo emp-FAY-len", register: "casual", note: "Great for relaxed young cafés that use du." },
-          { phrase: "Ich mag es nicht zu süß.", meaning: "I don't like it too sweet.", pronunciation: "ikh mahk ehs nikht tsoo zoos", register: "follow-up", note: "Useful preference phrase." },
+          { phrase: "Ich mag es nicht zu süß.", meaning: "I don't like it too sweet.", pronunciation: "ikh mahk ehs nikht tsoo züs", register: "follow-up", note: "Useful preference phrase." },
           { phrase: "Klingt gut, das probiere ich!", meaning: "Sounds good, I'll try that!", pronunciation: "klingt goot dahs pro-BEE-reh ikh", register: "follow-up", note: "Enthusiastic acceptance." },
         ],
         languageNote: {
@@ -329,9 +329,9 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.ask_different_size",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
-      "The barista reaches for a giant cup for your drink. Politely ask if they have a smaller (or medium) size, check what sizes they offer, and confirm your choice.",
+      "The barista reaches for a giant cup for your drink. Politely ask for a smaller (or medium) size, check which sizes are available, and confirm your choice.",
     practiceSteps: [
       "Politely ask for a smaller or different size",
       "Understand the available size options",
@@ -342,10 +342,10 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
       "Offer two sizes (small and medium) and mention the slight price difference so the learner confirms clearly.",
     locales: {
       fr: {
-        setting: "At the counter of a modern café in Lyon",
+        setting: "The counter of a modern café in Lyon",
         keyPhrases: [
-          { phrase: "Vous avez une taille plus petite ?", meaning: "Do you have a smaller size?", pronunciation: "voo zah-VAY oon tye ploo puh-TEET", register: "core", note: "Clear and polite — works for drinks and clothes too." },
-          { phrase: "En plus petit, s’il vous plaît.", meaning: "In a smaller size, please.", pronunciation: "ahn ploo puh-TEE seel voo PLAY", register: "casual", note: "Short, idiomatic café phrasing." },
+          { phrase: "Vous avez une taille plus petite ?", meaning: "Do you have a smaller size?", pronunciation: "voo zah-VAY ün tye plü puh-TEET", register: "core", note: "Clear and polite — works for drinks and clothes too." },
+          { phrase: "En plus petit, s’il vous plaît.", meaning: "In a smaller size, please.", pronunciation: "ahn plü puh-TEE seel voo PLAY", register: "casual", note: "Short, idiomatic café phrasing." },
           { phrase: "Quelles tailles avez-vous ?", meaning: "Which sizes do you have?", pronunciation: "kel tye ah-vay VOO", register: "follow-up", note: "Lets you compare small, medium, and large." },
           { phrase: "La taille moyenne, c’est parfait.", meaning: "The medium size is perfect.", pronunciation: "lah tye mwah-YEN seh par-FAY", register: "follow-up", note: "Confirms your final pick." },
         ],
@@ -410,7 +410,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.check_ingredient",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
       "You're about to order a drink or pastry, but want to check an ingredient (like milk, nuts, or sugar). Ask clearly, understand the barista's answer, and ask for an alternative if needed.",
     practiceSteps: [
@@ -425,9 +425,9 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "A neighborhood bakery-café in Paris",
         keyPhrases: [
-          { phrase: "Il y a du lait dedans ?", meaning: "Is there milk in it?", pronunciation: "eel yah doo lay duh-DAHN", register: "core", note: "Natural spoken French for checking ingredients." },
-          { phrase: "Est-ce que ça contient des noix ?", meaning: "Does this contain nuts?", pronunciation: "ehs kuh sah kohn-TYAHN day nwah", register: "polite", note: "Clear phrasing for allergies." },
-          { phrase: "Vous avez du lait d’avoine ?", meaning: "Do you have oat milk?", pronunciation: "voo zah-VAY doo lay dah-VWAHN", register: "follow-up", note: "Practical café follow-up." },
+          { phrase: "Il y a du lait dedans ?", meaning: "Is there milk in it?", pronunciation: "eel yah dü lay duh-DAHN", register: "core", note: "Natural spoken French for checking ingredients." },
+          { phrase: "Est-ce que ça contient des noix ?", meaning: "Does this contain nuts?", pronunciation: "ehs kuh sah kohn-TYAN day nwah", register: "polite", note: "Clear phrasing for allergies." },
+          { phrase: "Vous avez du lait d’avoine ?", meaning: "Do you have oat milk?", pronunciation: "voo zah-VAY dü lay dah-VWAHN", register: "follow-up", note: "Practical café follow-up." },
           { phrase: "Sans lait, s’il vous plaît.", meaning: "Without milk, please.", pronunciation: "sahn lay seel voo PLAY", register: "follow-up", note: "Works with any ingredient after sans." },
         ],
         languageNote: {
@@ -447,7 +447,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         setting: "An organic café in Berlin",
         keyPhrases: [
           { phrase: "Ist da Milch drin?", meaning: "Is there milk in it?", pronunciation: "ist dah milkh drin", register: "core", note: "Everyday spoken German — crisp and clear." },
-          { phrase: "Enthält das Nüsse?", meaning: "Does that contain nuts?", pronunciation: "ent-HELT dahs NOO-seh", register: "polite", note: "Useful phrasing for allergies." },
+          { phrase: "Enthält das Nüsse?", meaning: "Does that contain nuts?", pronunciation: "ent-HELT dahs NÜ-seh", register: "polite", note: "Useful phrasing for allergies." },
           { phrase: "Haben Sie Hafermilch?", meaning: "Do you have oat milk?", pronunciation: "HAH-ben zee HAH-fer-milkh", register: "follow-up", note: "Very common in German cafés." },
           { phrase: "Ohne Milch, bitte.", meaning: "Without milk, please.", pronunciation: "OH-neh milkh BIT-teh", register: "follow-up", note: "Simple and direct." },
         ],
@@ -491,7 +491,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.choose_drink",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
       "Your barista offers you a choice between two drinks (like coffee vs. tea, or hot vs. iced). Express your preference clearly, explain briefly why if asked, and confirm your drink.",
     practiceSteps: [
@@ -508,8 +508,8 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         keyPhrases: [
           { phrase: "Je préfère le thé.", meaning: "I prefer tea.", pronunciation: "zhuh pray-FAIR luh tay", register: "core", note: "Use le/la/les after préférer and aimer." },
           { phrase: "Je prends le café, s’il vous plaît.", meaning: "I'll take the coffee, please.", pronunciation: "zhuh prahn luh kah-FAY seel voo PLAY", register: "casual", note: "Direct way to pick one option." },
-          { phrase: "Plutôt du thé vert.", meaning: "Green tea, rather.", pronunciation: "ploo-TOH doo tay vair", register: "follow-up", note: "Plutôt ('rather') sounds wonderfully natural when choosing." },
-          { phrase: "Sans sucre, merci.", meaning: "Without sugar, thanks.", pronunciation: "sahn SOO-kruh mehr-SEE", register: "follow-up", note: "Handy finishing detail." },
+          { phrase: "Plutôt du thé vert.", meaning: "Green tea, rather.", pronunciation: "plü-TOH dü tay vair", register: "follow-up", note: "Plutôt ('rather') sounds wonderfully natural when choosing." },
+          { phrase: "Sans sucre, merci.", meaning: "Without sugar, thanks.", pronunciation: "sahn SÜ-kruh mehr-SEE", register: "follow-up", note: "Handy finishing detail." },
         ],
         languageNote: {
           title: "Always use 'le / la / les' with 'préférer'",
@@ -529,7 +529,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         keyPhrases: [
           { phrase: "Ich nehme lieber Tee.", meaning: "I'd rather have tea.", pronunciation: "ikh NAY-meh LEE-ber tay", register: "core", note: "Adding lieber ('rather') is the most natural way to express preference in German!" },
           { phrase: "Ich trinke lieber Kaffee.", meaning: "I prefer drinking coffee.", pronunciation: "ikh TRING-keh LEE-ber KAH-feh", register: "casual", note: "Natural everyday phrasing." },
-          { phrase: "Grüner Tee, bitte.", meaning: "Green tea, please.", pronunciation: "GROO-ner tay BIT-teh", register: "follow-up", note: "Narrows down your choice." },
+          { phrase: "Grüner Tee, bitte.", meaning: "Green tea, please.", pronunciation: "GRÜ-ner tay BIT-teh", register: "follow-up", note: "Narrows down your choice." },
           { phrase: "Mit Zitrone, aber ohne Zucker.", meaning: "With lemon, but without sugar.", pronunciation: "mit tsee-TROH-neh AH-ber OH-neh TSOO-ker", register: "follow-up", note: "Connects two details naturally." },
         ],
         languageNote: {
@@ -572,12 +572,12 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.where_to_have_order",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
       "You've just ordered your drink and the barista asks whether it's for here or to go. Answer clearly (and try both options), then ask where to sit or pick up your cup.",
     practiceSteps: [
-      "Order or confirm your drink",
       "Say clearly whether it is for here or to go",
+      "Try the other option too, so you can handle both",
       "Ask a quick follow-up (e.g., if a terrace table is free or where to pick up)",
       "Thank the barista",
     ],
@@ -587,10 +587,10 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "A busy Parisian espresso counter",
         keyPhrases: [
-          { phrase: "Sur place, s’il vous plaît.", meaning: "For here, please.", pronunciation: "soor plahs seel voo PLAY", register: "core", note: "Literally 'on site' — standard everywhere in France." },
+          { phrase: "Sur place, s’il vous plaît.", meaning: "For here, please.", pronunciation: "sür plahs seel voo PLAY", register: "core", note: "Literally 'on site' — standard everywhere in France." },
           { phrase: "À emporter, s’il vous plaît.", meaning: "To go, please.", pronunciation: "ah ahm-por-TAY seel voo PLAY", register: "core", note: "Literally 'to carry away'." },
           { phrase: "On peut s’asseoir en terrasse ?", meaning: "Can we sit on the terrace?", pronunciation: "ohn puh sah-SWAHR ahn teh-RAHS", register: "follow-up", note: "Classic French café question." },
-          { phrase: "Je vais m’installer là-bas.", meaning: "I'll sit over there.", pronunciation: "zhuh vay mahn-stah-LAY lah-BAH", register: "follow-up", note: "Natural confirmation when staying." },
+          { phrase: "Je vais m’installer là-bas.", meaning: "I'll sit over there.", pronunciation: "zhuh vay man-stah-LAY lah-BAH", register: "follow-up", note: "Natural confirmation when staying." },
         ],
         languageNote: {
           title: "Counter vs. Terrace prices in France",
@@ -653,7 +653,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.pay_by_card",
     moduleNumber: 2,
     estimatedMinutes: 7,
-    levelLabel: "Intermediate · A2",
+    levelLabel: "Elementary · A2",
     roleplayBrief:
       "You're ready to pay at the café register. Ask if you can pay by card (or contactless), respond when the cashier asks if you'd like a receipt, and say goodbye politely.",
     practiceSteps: [
@@ -670,8 +670,8 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         keyPhrases: [
           { phrase: "Je peux payer par carte ?", meaning: "Can I pay by card?", pronunciation: "zhuh puh pay-YAY par kart", register: "core", note: "Polite everyday phrasing." },
           { phrase: "Vous acceptez le sans contact ?", meaning: "Do you accept contactless?", pronunciation: "voo zahk-sep-TAY luh sahn kohn-TAHKT", register: "polite", note: "Super common in France for Apple Pay / tap." },
-          { phrase: "Non merci, pas besoin de ticket.", meaning: "No thanks, no need for a receipt.", pronunciation: "nohn mehr-SEE pah buh-ZWAHN duh tee-KAY", register: "follow-up", note: "Natural reply to 'Vous voulez le ticket ?'" },
-          { phrase: "Oui, je veux bien le reçu, merci.", meaning: "Yes, I'd like the receipt, thanks.", pronunciation: "wee zhuh vuh byahn luh ruh-SOO mehr-SEE", register: "follow-up", note: "Notice je veux bien is actually polite ('I'd be glad to')!" },
+          { phrase: "Non merci, pas besoin de ticket.", meaning: "No thanks, no need for a receipt.", pronunciation: "nohn mehr-SEE pah buh-ZWAN duh tee-KAY", register: "follow-up", note: "Natural reply to 'Vous voulez le ticket ?'" },
+          { phrase: "Oui, je veux bien le reçu, merci.", meaning: "Yes, I'd like the receipt, thanks.", pronunciation: "wee zhuh vuh byan luh ruh-SÜ mehr-SEE", register: "follow-up", note: "Notice je veux bien is actually polite ('I'd be glad to')!" },
         ],
         languageNote: {
           title: "'Carte bancaire' & 'Sans contact'",
@@ -734,7 +734,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m02.cafe_roleplay",
     moduleNumber: 2,
     estimatedMinutes: 9,
-    levelLabel: "Intermediate · A2 Capstone",
+    levelLabel: "Elementary · A2 Capstone",
     roleplayBrief:
       "Module 2 Capstone! Run a complete café visit from start to finish: greet your server, ask a question about the menu or an ingredient, order your drink with size and for-here/to-go, ask for the bill, and pay by card.",
     practiceSteps: [
@@ -747,10 +747,10 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
       "Weave in one realistic detail (like offering oat milk or asking if they want a receipt) so the full café visit feels authentic.",
     locales: {
       fr: {
-        setting: "Full visit to a sunlit Parisian café",
+        setting: "A sunlit Parisian café, from first order to the bill",
         keyPhrases: [
           { phrase: "Bonjour ! Qu’est-ce que vous recommandez ?", meaning: "Hello! What do you recommend?", pronunciation: "bohn-ZHOOR kehs kuh voo ruh-koh-mahn-DAY", register: "polite", note: "Warm, confident opening." },
-          { phrase: "Je voudrais un café crème, sur place.", meaning: "I'd like a coffee with milk, for here.", pronunciation: "zhuh voo-DRAY uhn kah-FAY krem soor plahs", register: "core", note: "Combines order + location in one smooth line." },
+          { phrase: "Je voudrais un café crème, sur place.", meaning: "I'd like a coffee with milk, for here.", pronunciation: "zhuh voo-DRAY uhn kah-FAY krem sür plahs", register: "core", note: "Combines order + location in one smooth line." },
           { phrase: "L’addition, s’il vous plaît.", meaning: "The bill, please.", pronunciation: "lah-dee-SYOHN seel voo PLAY", register: "core", note: "Essential phrase for wrapping up any café or restaurant visit." },
           { phrase: "Je peux payer par carte ? Merci, bonne journée !", meaning: "Can I pay by card? Thanks, have a good day!", pronunciation: "zhuh puh pay-YAY par kart mehr-SEE bohn zhoor-NAY", register: "follow-up", note: "Complete polished checkout." },
         ],
@@ -768,12 +768,12 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         ],
       },
       de: {
-        setting: "Full visit to a neighborhood coffee house in Vienna or Berlin",
+        setting: "A neighborhood coffee house in Vienna or Berlin, from first order to the bill",
         keyPhrases: [
           { phrase: "Hallo! Ich hätte gern einen Cappuccino.", meaning: "Hello! I'd like a cappuccino.", pronunciation: "HAH-loh ikh HET-teh gairn EYE-nen kah-poo-CHEE-noh", register: "core", note: "Confident café opener." },
           { phrase: "Zum Hiertrinken, und bitte mit Hafermilch.", meaning: "For here, and with oat milk please.", pronunciation: "tsoom HEER-tring-ken oont BIT-teh mit HAH-fer-milkh", register: "follow-up", note: "Packs both preferences cleanly." },
-          { phrase: "Die Rechnung, bitte. / Zahlen, bitte!", meaning: "The bill, please. / Ready to pay, please!", pronunciation: "dee REKH-noong BIT-teh / TSAH-len BIT-teh", register: "core", note: "Both are standard when calling the server to pay." },
-          { phrase: "Kann ich mit Karte zahlen? Danke, tschüss!", meaning: "Can I pay by card? Thanks, bye!", pronunciation: "kahn ikh mit KAR-teh TSAH-len DAHN-keh chooss", register: "follow-up", note: "Smooth closing." },
+          { phrase: "Die Rechnung, bitte.", meaning: "The bill, please.", pronunciation: "dee REKH-noong, BIT-teh", register: "core", note: "Standard when calling the server to pay; Zahlen, bitte! ('Ready to pay, please!') works too." },
+          { phrase: "Kann ich mit Karte zahlen? Danke, tschüss!", meaning: "Can I pay by card? Thanks, bye!", pronunciation: "kahn ikh mit KAR-teh TSAH-len DAHN-keh chüss", register: "follow-up", note: "Smooth closing." },
         ],
         languageNote: {
           title: "Paying at the table in Germany",
@@ -789,7 +789,7 @@ export const MODULE_2_GUIDES: readonly LessonSkillBlueprint[] = [
         ],
       },
       es: {
-        setting: "Full visit to a plaza café in Seville",
+        setting: "A plaza café in Seville, from first order to the bill",
         keyPhrases: [
           { phrase: "¡Hola! ¿Qué me recomiendas hoy?", meaning: "Hello! What do you recommend today?", pronunciation: "OH-lah keh meh reh-koh-MYEHN-dahs oy", register: "casual", note: "Friendly way to kick off a café visit." },
           { phrase: "Un café con leche de avena, para tomar aquí.", meaning: "A coffee with oat milk, for here.", pronunciation: "oon kah-FEH kohn LEH-cheh deh ah-BEH-nah PAH-rah toh-MAHR ah-KEE", register: "core", note: "Combines drink, ingredient, and seating." },

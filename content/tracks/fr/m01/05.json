@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m01.reply_how_you_are",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 1,
   "position": 5,
@@ -10,7 +10,7 @@
   "objective": "Reply when asked how you are",
   "examplePhrase": "Ça va bien, merci.",
   "englishMeaning": "I’m doing well, thank you.",
-  "pronunciationCue": "sah vah byahn, mehr-SEE",
+  "pronunciationCue": "sah vah byan mehr-SEE",
   "referenceAudio": {
     "file": "content/media/fr/fr.m01.reply_how_you_are.wav",
     "sha256": "89e5e808e4a68ecc7ccef4a0ccff17b253a771c6295f9b1c32fd2f062c0aae0e",

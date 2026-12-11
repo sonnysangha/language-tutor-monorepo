@@ -92,16 +92,41 @@ export interface ConvexVoiceClient {
   }): Promise<TutorCompleteResult>;
 }
 
+/** Default timeout for one Convex internal HTTP call. */
+export const CONVEX_TIMEOUT_MS = 10_000;
+
+export function isTimeoutError(error: unknown): boolean {
+  return error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError");
+}
+
 export function createConvexVoiceClient(config: {
   convexSiteUrl: string;
   internalSecret: string;
   fetchImpl?: typeof fetch;
+  timeoutMs?: number;
+  log?: (event: Record<string, unknown>) => void;
 }): ConvexVoiceClient & TutorAudioCache & TutorChatCatalog {
   const baseUrl = config.convexSiteUrl.replace(/\/$/, "");
   const doFetch = config.fetchImpl ?? fetch;
+  const timeoutMs = config.timeoutMs ?? CONVEX_TIMEOUT_MS;
+  const log = config.log ?? ((event: Record<string, unknown>) => console.error(JSON.stringify(event)));
+
+  async function send(path: string, init: RequestInit): Promise<Response> {
+    try {
+      return await doFetch(`${baseUrl}${path}`, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+    } catch (error) {
+      const timedOut = isTimeoutError(error);
+      log({ event: "convex.request_failed", path, timedOut, message: error instanceof Error ? error.message : String(error) });
+      throw new ConvexInternalError(
+        timedOut ? 504 : 503,
+        "VOICE_PROVIDER_UNAVAILABLE",
+        timedOut ? "The tutor service timed out. Try again." : "The tutor service is unavailable. Try again."
+      );
+    }
+  }
 
   async function post<T>(path: string, body: unknown): Promise<T> {
-    const res = await doFetch(`${baseUrl}${path}`, {
+    const res = await send(path, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${config.internalSecret}`,
@@ -110,7 +135,13 @@ export function createConvexVoiceClient(config: {
       body: JSON.stringify(body),
     });
 
-    const text = await res.text();
+    let text = "";
+    try {
+      text = await res.text();
+    } catch (error) {
+      log({ event: "convex.response_unreadable", path, status: res.status, message: String(error) });
+      throw new ConvexInternalError(504, "VOICE_PROVIDER_UNAVAILABLE", "The tutor service timed out. Try again.");
+    }
     let parsed: Record<string, unknown> = {};
     try {
       parsed = text ? (JSON.parse(text) as Record<string, unknown>) : {};
@@ -118,7 +149,15 @@ export function createConvexVoiceClient(config: {
       parsed = { message: text };
     }
 
+    // A 401/403 from an internal route means this worker's CONVEX_INTERNAL_SECRET is wrong:
+    // a server misconfiguration, not the learner's session. Never surface it as AUTH_EXPIRED.
+    if (res.status === 401 || (res.status === 403 && parsed.code === "AUTH_EXPIRED")) {
+      log({ event: "convex.internal_auth_failed", path, status: res.status });
+      throw new ConvexInternalError(503, "VOICE_PROVIDER_UNAVAILABLE", "The tutor service is unavailable. Try again.");
+    }
+
     if (!res.ok) {
+      if (res.status >= 500) log({ event: "convex.request_error", path, status: res.status, code: parsed.code ?? null });
       throw new ConvexInternalError(
         res.status,
         String(parsed.code ?? "VOICE_PROVIDER_UNAVAILABLE"),
@@ -137,7 +176,7 @@ export function createConvexVoiceClient(config: {
     claimTutorAudio: (params) => post("/internal/tutor-audio/claim", params),
     finishTutorAudio: async (revisionId, lease, audio) => {
       const query = new URLSearchParams({ revisionId, lease });
-      const response = await doFetch(`${baseUrl}/internal/tutor-audio/finish?${query}`, {
+      const response = await send(`/internal/tutor-audio/finish?${query}`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${config.internalSecret}`,

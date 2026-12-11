@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m03.describe_problem",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 3,
   "position": 1,
@@ -10,7 +10,7 @@
   "objective": "Describe a problem and ask for help",
   "examplePhrase": "Ich habe meine Tasche verloren. Können Sie mir helfen?",
   "englishMeaning": "I lost my bag. Can you help me?",
-  "pronunciationCue": "ikh HAH-beh MY-neh TAH-sheh fair-LOH-ren. KUH-nen zee meer HEL-fen",
+  "pronunciationCue": "ikh HAH-beh MY-neh TAH-sheh fair-LOH-ren KUR-nen zee meer HEL-fen",
   "referenceAudio": {
     "file": "content/media/de/de.m03.describe_problem.wav",
     "sha256": "27bac05507b8df82bb860fbfaf39dc5f1e59a36ab9e1e97f6393afa0a4d72dfd",

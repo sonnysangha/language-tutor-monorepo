@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m01.hello",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 1,
   "position": 1,
@@ -10,7 +10,7 @@
   "objective": "Greet the tutor",
   "examplePhrase": "¡Hola!",
   "englishMeaning": "Hello!",
-  "pronunciationCue": "OH-lah (silent h)",
+  "pronunciationCue": "OH-lah",
   "referenceAudio": {
     "file": "content/media/es/es.m01.hello.wav",
     "sha256": "f2e10c824ca5e31afb79e8aa18caebee090563b465ea20fd01e4538b47810998",

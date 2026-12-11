@@ -5,10 +5,14 @@ import {
   query,
 } from "./_generated/server";
 import { entitlementStatusValidator } from "./schema";
-import { getOptionalLearner } from "./model/auth";
+import { findLearnerByClerkUserId, getOptionalLearner } from "./model/auth";
 import { getLearnerEntitlement, hasActiveProEntitlement } from "./model/access";
 
-const SYNC_THROTTLE_MS = 5_000;
+export const SYNC_THROTTLE_MS = 5_000;
+/** Even a forced sync (after checkout) waits this long between Clerk lookups. */
+export const FORCED_SYNC_MIN_INTERVAL_MS = 2_000;
+/** A successful Pro verification is reused for paid worker requests this long. */
+export const VERIFIED_PRO_CACHE_MS = 60_000;
 
 export const getMyEntitlement = query({
   args: {},
@@ -90,10 +94,83 @@ export const getLearnerByClerkId = internalQuery({
   args: { clerkUserId: v.string() },
   returns: v.union(v.id("learners"), v.null()),
   handler: async (ctx, { clerkUserId }) => {
-    const learner = await ctx.db.query("learners")
-      .withIndex("by_clerk_user_id", (q) => q.eq("clerkUserId", clerkUserId))
-      .unique();
+    const learner = await findLearnerByClerkUserId(ctx, clerkUserId);
     return learner && learner.deletedAt === undefined ? learner._id : null;
+  },
+});
+
+/** Cached state used by verifyLessonEntitlement before it calls Clerk. */
+export const getVerificationCacheInternal = internalQuery({
+  args: { clerkUserId: v.string() },
+  returns: v.union(
+    v.null(),
+    v.object({
+      learnerId: v.id("learners"),
+      hasProLessons: v.boolean(),
+      lastVerifiedAt: v.number(),
+    })
+  ),
+  handler: async (ctx, { clerkUserId }) => {
+    const learner = await findLearnerByClerkUserId(ctx, clerkUserId);
+    if (!learner || learner.deletedAt !== undefined) return null;
+    const ent = await getLearnerEntitlement(ctx, learner._id);
+    return {
+      learnerId: learner._id,
+      hasProLessons: hasActiveProEntitlement(ent),
+      lastVerifiedAt: ent?.lastVerifiedAt ?? 0,
+    };
+  },
+});
+
+/**
+ * Atomically claims the right to call Clerk for this learner. Records the
+ * request time BEFORE the lookup, so failed lookups (including Clerk 429s) are
+ * throttled too and concurrent callers cannot all pass the check.
+ */
+export const reserveSyncInternal = internalMutation({
+  args: { learnerId: v.id("learners"), minIntervalMs: v.number() },
+  returns: v.object({ reserved: v.boolean(), hasProLessons: v.boolean() }),
+  handler: async (ctx, { learnerId, minIntervalMs }) => {
+    const learner = await ctx.db.get(learnerId);
+    if (!learner || learner.deletedAt !== undefined) {
+      throw new ConvexError({ code: "AUTH_EXPIRED", message: "Your account is unavailable." });
+    }
+    const now = Date.now();
+    const ent = await getLearnerEntitlement(ctx, learnerId);
+    const hasProLessons = hasActiveProEntitlement(ent, now);
+    if (ent && now - (ent.lastSyncRequestedAt ?? 0) < minIntervalMs) {
+      return { reserved: false, hasProLessons };
+    }
+    if (ent) {
+      await ctx.db.patch(ent._id, { lastSyncRequestedAt: now });
+    } else {
+      await ctx.db.insert("entitlements", {
+        learnerId,
+        clerkUserId: learner.clerkUserId,
+        planSlug: "free",
+        hasProLessons: false,
+        status: "free",
+        lastVerifiedAt: learner.createdAt,
+        lastSyncRequestedAt: now,
+        updatedAt: now,
+      });
+    }
+    return { reserved: true, hasProLessons };
+  },
+});
+
+/** Pro rows whose Clerk verification is getting old; refreshed by the cron. */
+export const listStaleProEntitlementsInternal = internalQuery({
+  args: { verifiedBefore: v.number(), limit: v.number() },
+  returns: v.array(v.object({ learnerId: v.id("learners"), clerkUserId: v.string() })),
+  handler: async (ctx, { verifiedBefore, limit }) => {
+    const rows = await ctx.db
+      .query("entitlements")
+      .withIndex("by_pro_and_verified", (q) =>
+        q.eq("hasProLessons", true).lt("lastVerifiedAt", verifiedBefore)
+      )
+      .take(limit);
+    return rows.map((row) => ({ learnerId: row.learnerId, clerkUserId: row.clerkUserId }));
   },
 });
 
@@ -142,7 +219,6 @@ export const upsertFromClerk = internalMutation({
         status: args.status,
         paidThroughAt: args.paidThroughAt,
         lastVerifiedAt: verifiedAt,
-        lastSyncRequestedAt: now,
         updatedAt: now,
       });
     } else {

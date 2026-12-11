@@ -1,48 +1,527 @@
+@layer ui-sdk;
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Playful design tokens. Cool canvas, flat tutor colour blocks, one cobalt
+ * action colour, one sunflower "new phrase" colour, tactile depth.
+ * Light on :root, dark on .dark (toggled on <html> by lib/theme.tsx).
+ * See apps/web/DESIGN.md.
+ */
 :root {
-  color-scheme: light dark;
-  --brand-accent: light-dark(#7442cc, #8b58d6);
-  --brand-accent-hover: light-dark(#6335b4, #9d6de0);
-  --brand-error: light-dark(#802466, #f0a5dd);
-  --bg-page: light-dark(#fdfaff, #15101c);
-  --bg-secondary: light-dark(#f3edf9, #251b31);
-  --bg-grouped: light-dark(#f6effc, #15101c);
-  --text-primary: light-dark(#1e122b, #f7efff);
-  --text-secondary: light-dark(#635473, #b4a3c7);
-  --text-tertiary: light-dark(#8a7a9c, #827097);
-  --tutor-surface: light-dark(#f0eafb, #282036);
-  --lesson-success: light-dark(#207346, #217849);
-  --lesson-completed-row: light-dark(#edf7ef, #192d25);
-  --lesson-completed-ink: light-dark(#216744, #91dbab);
-  --lesson-current-row: light-dark(#ede2fa, #38264e);
-  --lesson-current-ink: #ffffff;
-  --phrase-surface: light-dark(#fcf8ff, #21192d);
-  --phrase-border: light-dark(#9b82bd, #6e5690);
-  --chat-learner: light-dark(#512b86, #56328a);
-  --nav-surface: light-dark(#faf5ff, #1f172a);
-  --nav-border: light-dark(#e4d8f1, #3c2d4c);
-  --nav-selected: light-dark(#e8d9fa, #3d2854);
-  --sidebar-surface: light-dark(#f7efff, #20162c);
-  --sidebar-ink: light-dark(#512b86, #e9d7ff);
-  --tint-hover: light-dark(rgba(116, 66, 204, 0.07), rgba(168, 121, 235, 0.12));
+  color-scheme: light;
+  --radius: 1rem;
 
-  &:has(> head > meta[name="color-scheme"][content="dark"]) {
-    color-scheme: dark;
+  --background: #f4f5fb;
+  --foreground: #1a1c38;
+  --card: #ffffff;
+  --card-foreground: #1a1c38;
+  --popover: #ffffff;
+  --popover-foreground: #1a1c38;
+
+  --primary: #2d52ee;
+  --primary-foreground: #ffffff;
+  --primary-edge: #1b35b0;
+  --primary-soft: #e3e9ff;
+  --primary-soft-foreground: #1b35b0;
+  --secondary: #ffffff;
+  --secondary-foreground: #1a1c38;
+  --muted: #e9ebf5;
+  --muted-foreground: #4b4f6e;
+  --accent: #e9ebf5;
+  --accent-foreground: #1a1c38;
+  --destructive: #c4362b;
+  --destructive-foreground: #ffffff;
+  --destructive-fill: #d23b2f;
+  --destructive-edge: #9c2419;
+
+  --sun: #ffc93c;
+  --sun-foreground: #1a1c38;
+  --sun-edge: #d69a00;
+  --success: #137c4d;
+  --success-foreground: #ffffff;
+
+  --border: #d8dbea;
+  --input: #d8dbea;
+  --edge: #c7cbe0;
+  --ring: #2d52ee;
+
+  --chart-1: #2d52ee;
+  --chart-2: #6747dd;
+  --chart-3: #0f7a55;
+  --chart-4: #c24e1c;
+  --chart-5: #4b4f6e;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1c38;
+  --sidebar-primary: #2d52ee;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e9ebf5;
+  --sidebar-accent-foreground: #1a1c38;
+  --sidebar-border: #d8dbea;
+  --sidebar-ring: #2d52ee;
+
+  --chat-learner: var(--primary);
+  --chat-learner-foreground: #ffffff;
+  --segment-selected: var(--card);
+
+  /* Tutor palettes: block / ink / strong / edge / soft */
+  --sally: #cdbbfa;
+  --sally-ink: #2c1a73;
+  --sally-strong: #6747dd;
+  --sally-edge: #4b2fb0;
+  --sally-soft: #eee7ff;
+  --lukas: #a6e5c8;
+  --lukas-ink: #0a4732;
+  --lukas-strong: #0f7a55;
+  --lukas-edge: #0a5a3e;
+  --lukas-soft: #e0f7ec;
+  --lucia: #ffc6a6;
+  --lucia-ink: #6e2a0a;
+  --lucia-strong: #c24e1c;
+  --lucia-edge: #8e3510;
+  --lucia-soft: #ffeadf;
+  --t-on-strong: #ffffff;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #121428;
+  --foreground: #eef0ff;
+  --card: #1c1f3a;
+  --card-foreground: #eef0ff;
+  --popover: #232747;
+  --popover-foreground: #eef0ff;
+
+  --primary: #4766f5;
+  --primary-foreground: #ffffff;
+  --primary-edge: #2a41b8;
+  --primary-soft: #23306b;
+  --primary-soft-foreground: #c9d3ff;
+  --secondary: #1c1f3a;
+  --secondary-foreground: #eef0ff;
+  --muted: #272b4d;
+  --muted-foreground: #aab0d2;
+  --accent: #272b4d;
+  --accent-foreground: #eef0ff;
+  --destructive: #ff7a6e;
+  --destructive-foreground: #ffffff;
+  --destructive-fill: #d23b2f;
+  --destructive-edge: #8a1d14;
+
+  --sun: #ffc93c;
+  --sun-foreground: #1a1c38;
+  --sun-edge: #b88400;
+  --success: #3cc489;
+  --success-foreground: #0d1f17;
+
+  --border: #323760;
+  --input: #3a3f6b;
+  --edge: #0b0d1e;
+  --ring: #8ea2ff;
+
+  --chart-1: #4766f5;
+  --chart-2: #a88dff;
+  --chart-3: #4bd39c;
+  --chart-4: #ff9461;
+  --chart-5: #aab0d2;
+
+  --sidebar: #171a33;
+  --sidebar-foreground: #eef0ff;
+  --sidebar-primary: #4766f5;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #272b4d;
+  --sidebar-accent-foreground: #eef0ff;
+  --sidebar-border: #2a2e55;
+  --sidebar-ring: #8ea2ff;
+
+  --sally: #3b2c7c;
+  --sally-ink: #e8dfff;
+  --sally-strong: #a88dff;
+  --sally-edge: #25195a;
+  --sally-soft: #2a2456;
+  --lukas: #124b39;
+  --lukas-ink: #cbf6e2;
+  --lukas-strong: #4bd39c;
+  --lukas-edge: #0a3024;
+  --lukas-soft: #173a33;
+  --lucia: #6a2d14;
+  --lucia-ink: #ffe2d2;
+  --lucia-strong: #ff9461;
+  --lucia-edge: #43190a;
+  --lucia-soft: #3b2427;
+  --t-on-strong: #14112b;
+}
+
+/*
+ * Tutor worlds. <LanguageWorld lang="de"> (data-lang) points the scoped
+ * --t-* aliases at one palette. :root defaults to Sally.
+ */
+:root,
+[data-lang="fr"] {
+  --t: var(--sally);
+  --t-ink: var(--sally-ink);
+  --t-strong: var(--sally-strong);
+  --t-edge: var(--sally-edge);
+  --t-soft: var(--sally-soft);
+}
+[data-lang="de"] {
+  --t: var(--lukas);
+  --t-ink: var(--lukas-ink);
+  --t-strong: var(--lukas-strong);
+  --t-edge: var(--lukas-edge);
+  --t-soft: var(--lukas-soft);
+}
+[data-lang="es"] {
+  --t: var(--lucia);
+  --t-ink: var(--lucia-ink);
+  --t-strong: var(--lucia-strong);
+  --t-edge: var(--lucia-edge);
+  --t-soft: var(--lucia-soft);
+}
+/*
+ * Derived tones. var() resolves where it is declared, so anything built from
+ * --t-* is re-declared on every [data-lang] scope or it keeps the root tutor.
+ */
+:root,
+[data-lang] {
+  --accent-soft: var(--t-soft);
+  --accent-soft-foreground: var(--t-ink);
+  --chat-tutor: var(--t-soft);
+  --chat-tutor-foreground: var(--foreground);
+  --chat-tutor-border: var(--t);
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), ui-rounded, ui-sans-serif, system-ui,
+    sans-serif;
+  --font-heading: var(--font-fredoka), ui-rounded, ui-sans-serif, system-ui,
+    sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-edge: var(--primary-edge);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-fill: var(--destructive-fill);
+  --color-sun: var(--sun);
+  --color-sun-foreground: var(--sun-foreground);
+  --color-sun-edge: var(--sun-edge);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-edge: var(--edge);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-chat-tutor: var(--chat-tutor);
+  --color-chat-tutor-foreground: var(--chat-tutor-foreground);
+  --color-chat-tutor-border: var(--chat-tutor-border);
+  --color-chat-learner: var(--chat-learner);
+  --color-chat-learner-foreground: var(--chat-learner-foreground);
+  --color-segment-selected: var(--segment-selected);
+
+  /* Scoped tutor colours (follow the nearest [data-lang]) */
+  --color-tutor: var(--t);
+  --color-tutor-ink: var(--t-ink);
+  --color-tutor-strong: var(--t-strong);
+  --color-tutor-edge: var(--t-edge);
+  --color-tutor-soft: var(--t-soft);
+  --color-tutor-on-strong: var(--t-on-strong);
+
+  /* Fixed tutor colours, for places that show all three at once */
+  --color-sally: var(--sally);
+  --color-sally-ink: var(--sally-ink);
+  --color-sally-strong: var(--sally-strong);
+  --color-lukas: var(--lukas);
+  --color-lukas-ink: var(--lukas-ink);
+  --color-lukas-strong: var(--lukas-strong);
+  --color-lucia: var(--lucia);
+  --color-lucia-ink: var(--lucia-ink);
+  --color-lucia-strong: var(--lucia-strong);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.125);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.25);
+
+  --animate-pop: pop 280ms cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  --animate-bob: bob 2.4s ease-in-out 3;
+  --animate-dot: dot 1s ease-in-out infinite;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
-
-  &:has(> head > meta[name="color-scheme"][content="light"]) {
-    color-scheme: light;
+  @keyframes bob {
+    50% {
+      transform: translateX(5px);
+    }
+  }
+  @keyframes dot {
+    0%,
+    80%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
   }
 }
 
-html,
-body {
-  height: 100%;
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    transition:
+      background-color 0.2s ease-out,
+      color 0.2s ease-out;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--primary-soft);
+    color: var(--primary-soft-foreground);
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/*
+ * Depth. A solid offset edge, never a blur. Sets --tw-shadow so focus rings
+ * still compose. Size: edge-sm / edge / edge-lg. Colour: edge-line,
+ * edge-primary, edge-sun, edge-tutor, edge-destructive (default --edge).
+ */
+@utility edge-sm {
+  --edge-y: 3px;
+  --tw-shadow: 0 3px 0 var(--edge-color, var(--edge));
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow);
+}
+@utility edge {
+  --edge-y: 4px;
+  --tw-shadow: 0 4px 0 var(--edge-color, var(--edge));
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow);
+}
+@utility edge-lg {
+  --edge-y: 6px;
+  --tw-shadow: 0 6px 0 var(--edge-color, var(--edge));
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow);
+}
+@utility edge-line {
+  --edge-color: var(--border);
+}
+@utility edge-primary {
+  --edge-color: var(--primary-edge);
+}
+@utility edge-sun {
+  --edge-color: var(--sun-edge);
+}
+@utility edge-tutor {
+  --edge-color: var(--t-edge);
+}
+@utility edge-destructive {
+  --edge-color: var(--destructive-edge);
+}
+/* Tactile press: drops by the edge height and the edge collapses. */
+@utility pressable {
+  transition-property: transform, box-shadow, filter, background-color, color,
+    border-color;
+  transition-duration: 90ms;
+  transition-timing-function: ease-out;
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(var(--edge-y, 0px));
+    --tw-shadow: 0 0 #0000;
+  }
+}
+
+/*
+ * Type scale. Named type-* (not text-*) so cn() never mistakes them for a
+ * text colour and drops them. Fredoka = display + target language,
+ * Instrument Sans = UI + English.
+ */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 6.4vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+@utility type-h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+@utility type-h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+@utility type-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+@utility type-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+@utility type-phrase {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+@utility type-phrase-sm {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+@utility type-button {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1;
+  letter-spacing: 0.005em;
+}
+@utility type-lead {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+@utility type-ui {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+@utility type-row {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+@utility type-label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+@utility type-small {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+@utility type-caption {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+@utility type-overline {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+@utility tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 dialog:modal {
@@ -51,7 +530,6 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background-color: rgba(0, 0, 0, 0.5);
-  overflow: hidden;
+  background-color: rgb(10 12 30 / 0.55);
   overscroll-behavior: contain;
 }

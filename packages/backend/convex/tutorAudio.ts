@@ -2,6 +2,7 @@ import { ConvexError, v } from "convex/values";
 import { tutorAudioProfile } from "../../contracts/src/tutor-audio";
 import { internalMutation } from "./_generated/server";
 import { evaluateLessonAccess } from "./model/access";
+import { findLearnerByClerkUserId } from "./model/auth";
 
 export const claimClip = internalMutation({
   args: { lessonKey: v.string(), clerkUserId: v.string(), hasProLessons: v.boolean(), lease: v.string() },
@@ -14,8 +15,7 @@ export const claimClip = internalMutation({
     })
   ),
   handler: async (ctx, args) => {
-    const learner = await ctx.db.query("learners")
-      .withIndex("by_clerk_user_id", (q) => q.eq("clerkUserId", args.clerkUserId)).unique();
+    const learner = await findLearnerByClerkUserId(ctx, args.clerkUserId);
     if (!learner || learner.deletedAt) {
       throw new ConvexError({ code: "AUTH_EXPIRED", message: "Sign in to hear this phrase." });
     }

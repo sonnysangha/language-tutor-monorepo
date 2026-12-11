@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m02.where_to_have_order",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 2,
   "position": 8,
@@ -10,7 +10,7 @@
   "objective": "Say where you’ll have your order",
   "examplePhrase": "Sur place, s’il vous plaît.",
   "englishMeaning": "For here, please.",
-  "pronunciationCue": "soor plahs, seel voo PLEH",
+  "pronunciationCue": "sür plahs seel voo PLAY",
   "referenceAudio": {
     "file": "content/media/fr/fr.m02.where_to_have_order.wav",
     "sha256": "3a0eb93c3f7967e2314636495d1b9310ffdf59e3d5a7a6181f7ef7bc846c9934",

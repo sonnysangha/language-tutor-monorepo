@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m02.check_ingredient",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 2,
   "position": 6,
@@ -10,7 +10,7 @@
   "objective": "Check an ingredient",
   "examplePhrase": "¿Lleva leche?",
   "englishMeaning": "Is there milk in it?",
-  "pronunciationCue": "YEH-vah LEH-cheh",
+  "pronunciationCue": "YEH-bah LEH-cheh",
   "referenceAudio": {
     "file": "content/media/es/es.m02.check_ingredient.wav",
     "sha256": "e547aeb635fb3cec76c2c37432fd750e20fec531951d768cf1fe70f64ef38917",

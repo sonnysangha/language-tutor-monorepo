@@ -4,50 +4,73 @@ import {
   useSignUp,
   useSSO,
 } from "@clerk/expo";
-import { Ionicons } from "@expo/vector-icons";
 import * as Linking from "expo-linking";
-import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ScrollView, Text, TextInput, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { FlagImage } from "@/components/UiPrimitives";
+  Button,
+  ErrorText,
+  FONT,
+  RADIUS,
+  Surface,
+  TutorAvatar,
+  TYPE,
+  haptics,
+  useAccessibilityAnnouncement,
+} from "@/components/UiPrimitives";
 import { useTheme } from "@/hooks/useTheme";
 
 type AuthMode = "sign_in" | "sign_up";
 
-function getClerkErrorInfo(error: unknown, fallback: string) {
+const RESEND_COOLDOWN_SECONDS = 30;
+
+const FIELD_LABELS: Record<string, string> = {
+  first_name: "first name",
+  last_name: "last name",
+  username: "username",
+  password: "password",
+  phone_number: "phone number",
+  legal_accepted: "acceptance of the terms",
+};
+
+/** Message for a sign-in that verified the code but still isn't complete. */
+function signInIncompleteMessage(status: string) {
+  if (status === "needs_second_factor") {
+    return "Your account uses two-step verification, which the app can't finish yet. Continue with Google, or sign in on the web.";
+  }
+  if (status === "needs_new_password") {
+    return "Your account needs a new password. Reset it on the web, then sign in here.";
+  }
+  return "We couldn't finish signing you in. Try again or continue with Google.";
+}
+
+/** Message for a sign-up that verified the code but still isn't complete. */
+function signUpIncompleteMessage(missingFields: readonly string[]) {
+  const named = missingFields
+    .map((f) => FIELD_LABELS[f] ?? f.replace(/_/g, " "))
+    .filter(Boolean);
+  if (named.length > 0) {
+    return `We couldn't finish creating your account: it still needs your ${named.join(", ")}. Continue with Google, or sign up on the web.`;
+  }
+  return "We couldn't finish creating your account. Try again or continue with Google.";
+}
+
+function getClerkErrorCode(error: unknown) {
   if (isClerkAPIResponseError(error)) {
-    const first = error.errors?.[0];
-    return {
-      code: first?.code ?? "",
-      message: first?.longMessage ?? first?.message ?? fallback,
-    };
+    return error.errors?.[0]?.code ?? "";
   }
   if (error && typeof error === "object") {
-    const e = error as { code?: string; longMessage?: string; message?: string };
-    return {
-      code: e.code ?? "",
-      message: e.longMessage ?? e.message ?? fallback,
-    };
+    return (error as { code?: string }).code ?? "";
   }
-  return { code: "", message: fallback };
+  return "";
 }
 
 export default function SignInScreen() {
-  const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { colors } = useTheme();
-  const { signIn, errors: signInErrors, fetchStatus: signInFetch } = useSignIn();
-  const { signUp, errors: signUpErrors, fetchStatus: signUpFetch } = useSignUp();
+  const { signIn, fetchStatus: signInFetch } = useSignIn();
+  const { signUp, fetchStatus: signUpFetch } = useSignUp();
   const { startSSOFlow } = useSSO();
 
   const [email, setEmail] = useState("");
@@ -56,23 +79,48 @@ export default function SignInScreen() {
   const [mode, setMode] = useState<AuthMode>("sign_in");
   const [localError, setLocalError] = useState("");
   const [ssoLoading, setSsoLoading] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+  const [codeSent, setCodeSent] = useState(false);
+  const codeSentTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [focusedField, setFocusedField] = useState<"email" | "code" | null>(
+    null
+  );
 
   const busy =
     signInFetch === "fetching" || signUpFetch === "fetching" || ssoLoading;
 
-  const navigateAfterAuth = ({
-    session,
-  }: {
-    session?: { currentTask?: unknown } | null;
-  }) => {
-    if (session?.currentTask) return;
-    router.replace("/(tabs)");
-  };
+  useEffect(() => {
+    if (localError) haptics.error();
+  }, [localError]);
+
+  // iOS ignores accessibilityLiveRegion, so speak "Code sent" to VoiceOver.
+  useAccessibilityAnnouncement(codeSent ? "Code sent" : null);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const id = setTimeout(() => setCooldown((c) => Math.max(0, c - 1)), 1000);
+    return () => clearTimeout(id);
+  }, [cooldown]);
+
+  useEffect(
+    () => () => {
+      if (codeSentTimer.current) clearTimeout(codeSentTimer.current);
+    },
+    []
+  );
+
+  // The root Stack.Protected guard switches to the app once a session is
+  // active, so there is nothing to navigate to here.
+  const navigateAfterAuth = () => {};
+
+  function startCooldown() {
+    setCooldown(RESEND_COOLDOWN_SECONDS);
+  }
 
   async function handleSendEmailCode() {
     const trimmed = email.trim();
     if (!trimmed) {
-      setLocalError("Enter your email address.");
+      setLocalError("Enter your email.");
       return;
     }
     setLocalError("");
@@ -82,42 +130,60 @@ export default function SignInScreen() {
     });
 
     if (error) {
-      const info = getClerkErrorInfo(error, "Could not send sign-in code.");
-      if (info.code === "form_identifier_not_found") {
+      if (getClerkErrorCode(error) === "form_identifier_not_found") {
         const { error: createErr } = await signUp.create({
           emailAddress: trimmed,
         });
         if (createErr) {
-          setLocalError(
-            getClerkErrorInfo(createErr, "Could not create account.").message
-          );
+          setLocalError("Couldn't create your account. Try again.");
           return;
         }
         const { error: sendErr } = await signUp.verifications.sendEmailCode();
         if (sendErr) {
-          setLocalError(
-            getClerkErrorInfo(sendErr, "Could not send verification code.")
-              .message
-          );
+          setLocalError("Couldn't send the code. Try again.");
           return;
         }
         setMode("sign_up");
+        setCode("");
         setStep("verify");
+        startCooldown();
         return;
       }
 
-      setLocalError(info.message);
+      setLocalError("Couldn't send the code. Try again.");
       return;
     }
 
     setMode("sign_in");
+    setCode("");
     setStep("verify");
+    startCooldown();
   }
 
-  async function handleVerifyCode() {
-    const trimmedCode = code.trim();
-    if (!trimmedCode) {
-      setLocalError("Enter the verification code sent to your email.");
+  async function handleResendCode() {
+    if (busy || cooldown > 0) return;
+    setLocalError("");
+
+    const { error } =
+      mode === "sign_up"
+        ? await signUp.verifications.sendEmailCode()
+        : await signIn.emailCode.sendCode({ emailAddress: email.trim() });
+
+    if (error) {
+      setLocalError("Couldn't send the code. Try again.");
+      return;
+    }
+
+    startCooldown();
+    setCodeSent(true);
+    if (codeSentTimer.current) clearTimeout(codeSentTimer.current);
+    codeSentTimer.current = setTimeout(() => setCodeSent(false), 3000);
+  }
+
+  async function handleVerifyCode(value: string = code) {
+    const trimmedCode = value.trim();
+    if (trimmedCode.length !== 6) {
+      setLocalError("Enter the 6-digit code.");
       return;
     }
     setLocalError("");
@@ -127,13 +193,14 @@ export default function SignInScreen() {
         code: trimmedCode,
       });
       if (error) {
-        setLocalError(
-          getClerkErrorInfo(error, "Invalid verification code.").message
-        );
+        setLocalError("That code didn't work. Check it and try again.");
         return;
       }
       if (signIn.status === "complete") {
         await signIn.finalize({ navigate: navigateAfterAuth });
+      } else {
+        // e.g. needs_second_factor: say so instead of stalling silently.
+        setLocalError(signInIncompleteMessage(signIn.status));
       }
       return;
     }
@@ -142,13 +209,14 @@ export default function SignInScreen() {
       code: trimmedCode,
     });
     if (error) {
-      setLocalError(
-        getClerkErrorInfo(error, "Invalid verification code.").message
-      );
+      setLocalError("That code didn't work. Check it and try again.");
       return;
     }
     if (signUp.status === "complete") {
       await signUp.finalize({ navigate: navigateAfterAuth });
+    } else {
+      // e.g. missing_requirements when the instance asks for more fields.
+      setLocalError(signUpIncompleteMessage(signUp.missingFields ?? []));
     }
   }
 
@@ -165,12 +233,9 @@ export default function SignInScreen() {
       });
       if (createdSessionId && setActive) {
         await setActive({ session: createdSessionId });
-        router.replace("/(tabs)");
       }
-    } catch (err) {
-      setLocalError(
-        err instanceof Error ? err.message : "Google sign-in failed."
-      );
+    } catch {
+      setLocalError("Couldn't sign in with Google. Try again.");
     } finally {
       setSsoLoading(false);
     }
@@ -181,308 +246,266 @@ export default function SignInScreen() {
     signUp.reset();
     setCode("");
     setLocalError("");
+    setCooldown(0);
+    setCodeSent(false);
     setStep("email");
   }
 
-  const fieldError =
-    localError ||
-    signInErrors?.fields?.identifier?.message ||
-    signInErrors?.fields?.code?.message ||
-    signUpErrors?.fields?.emailAddress?.message ||
-    signUpErrors?.fields?.code?.message ||
-    "";
+  const inputStyle = (field: "email" | "code") => ({
+    minHeight: 54,
+    borderRadius: RADIUS.md,
+    borderCurve: "continuous" as const,
+    backgroundColor: colors.elevated,
+    borderWidth: 2,
+    borderColor: focusedField === field ? colors.ring : colors.input,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    ...TYPE.body,
+    lineHeight: undefined,
+    color: colors.label,
+  });
+
+  const resendLabel =
+    cooldown > 0
+      ? `Resend code in 0:${String(cooldown).padStart(2, "0")}`
+      : "Resend code";
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
-        <ScrollView
-          contentContainerStyle={styles.container}
-          keyboardShouldPersistTaps="handled"
+    <ScrollView
+      style={{ flex: 1, backgroundColor: colors.background }}
+      contentInsetAdjustmentBehavior="never"
+      keyboardDismissMode="interactive"
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{
+        paddingHorizontal: 16,
+        paddingTop: insets.top + 24,
+        paddingBottom: insets.bottom + 20,
+        gap: 16,
+      }}
+    >
+      <TutorCover />
+
+      <View style={{ gap: 8 }}>
+        <Text
+          accessibilityRole="header"
+          style={[TYPE.largeTitle, { color: colors.label }]}
         >
-          <View style={styles.flagRow}>
-            {(["fr", "de", "es"] as const).map((slug, idx) => (
-              <View
-                key={slug}
-                style={[
-                  styles.flagWrap,
-                  {
-                    marginLeft: idx === 0 ? 0 : -10,
-                    borderColor: colors.background,
-                  },
-                ]}
-              >
-                <FlagImage slug={slug} width={44} height={30} />
-              </View>
-            ))}
+          Language Tutor
+        </Text>
+        <Text style={[TYPE.body, { color: colors.secondaryLabel }]}>
+          Practise French, German or Spanish with a tutor who talks back. The
+          first lesson in each course is free.
+        </Text>
+      </View>
+
+      {step === "email" ? (
+        <View style={{ gap: 12 }}>
+          <Text
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+            style={[TYPE.label, { color: colors.label }]}
+          >
+            Email
+          </Text>
+          <TextInput
+            value={email}
+            onChangeText={(v) => {
+              setEmail(v);
+              setLocalError("");
+            }}
+            placeholder="you@example.com"
+            placeholderTextColor={colors.tertiaryLabel}
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="email-address"
+            textContentType="emailAddress"
+            autoComplete="email"
+            returnKeyType="go"
+            onSubmitEditing={() => void handleSendEmailCode()}
+            accessibilityLabel="Email"
+            onFocus={() => setFocusedField("email")}
+            onBlur={() => setFocusedField(null)}
+            style={inputStyle("email")}
+          />
+          <Text style={[TYPE.footnote, { color: colors.secondaryLabel }]}>
+            We&apos;ll email you a 6-digit code. New here? We&apos;ll create
+            your account.
+          </Text>
+
+          {localError ? <ErrorText message={localError} /> : null}
+
+          <Button
+            title="Continue"
+            size="lg"
+            variant="primary"
+            fullWidth
+            loading={busy && !ssoLoading}
+            disabled={busy}
+            onPress={() => void handleSendEmailCode()}
+          />
+          <OrDivider />
+          <Button
+            title="Continue with Google"
+            size="lg"
+            variant="secondary"
+            icon="logo-google"
+            fullWidth
+            loading={ssoLoading}
+            disabled={busy}
+            onPress={() => void handleGoogleSSO()}
+          />
+        </View>
+      ) : (
+        <View style={{ gap: 12 }}>
+          <View style={{ gap: 4 }}>
+            <Text
+              accessibilityRole="header"
+              style={[TYPE.title2, { color: colors.label }]}
+            >
+              Check your email
+            </Text>
+            <Text style={[TYPE.body, { color: colors.secondaryLabel }]}>
+              Enter the code we sent to {email.trim()}.
+            </Text>
           </View>
 
-          <Text style={[styles.title, { color: colors.label }]}>
-            Speak a new language with a live tutor
-          </Text>
-          <Text style={[styles.subtitle, { color: colors.secondaryLabel }]}>
-            French, German and Spanish. Your first lesson in each is free.
-          </Text>
+          <TextInput
+            value={code}
+            onChangeText={(v) => {
+              const digits = v.replace(/[^0-9]/g, "").slice(0, 6);
+              setCode(digits);
+              setLocalError("");
+              if (digits.length === 6 && !busy) {
+                void handleVerifyCode(digits);
+              }
+            }}
+            placeholder="000000"
+            placeholderTextColor={colors.tertiaryLabel}
+            keyboardType="number-pad"
+            textContentType="oneTimeCode"
+            autoComplete="one-time-code"
+            maxLength={6}
+            autoFocus
+            returnKeyType="done"
+            onSubmitEditing={() => void handleVerifyCode()}
+            accessibilityLabel="6-digit code"
+            onFocus={() => setFocusedField("code")}
+            onBlur={() => setFocusedField(null)}
+            style={[
+              inputStyle("code"),
+              {
+                fontFamily: FONT.display,
+                fontSize: 24,
+                letterSpacing: 8,
+                textAlign: "center",
+                fontVariant: ["tabular-nums"],
+              },
+            ]}
+          />
 
-          {step === "email" ? (
-            <View style={styles.form}>
-              <TextInput
-                value={email}
-                onChangeText={(v) => {
-                  setEmail(v);
-                  setLocalError("");
-                }}
-                placeholder="Email address"
-                placeholderTextColor={colors.secondaryLabel}
-                autoCapitalize="none"
-                autoCorrect={false}
-                keyboardType="email-address"
-                textContentType="emailAddress"
-                returnKeyType="go"
-                onSubmitEditing={() => void handleSendEmailCode()}
-                style={[
-                  styles.input,
-                  {
-                    borderColor: colors.phraseBorder,
-                    backgroundColor: colors.phraseSurface,
-                    color: colors.label,
-                  },
-                ]}
+          {localError ? <ErrorText message={localError} /> : null}
+
+          <Button
+            title="Continue"
+            size="lg"
+            variant="primary"
+            fullWidth
+            loading={busy}
+            disabled={busy}
+            onPress={() => void handleVerifyCode()}
+          />
+
+          <View style={{ alignItems: "flex-start", gap: 4 }}>
+            <View
+              style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+            >
+              <Button
+                title={resendLabel}
+                variant="plain"
+                size="sm"
+                disabled={busy || cooldown > 0}
+                onPress={() => void handleResendCode()}
               />
-
-              <Pressable
-                onPress={() => void handleSendEmailCode()}
-                disabled={busy}
-                style={({ pressed }) => [
-                  styles.primaryBtn,
-                  {
-                    backgroundColor: colors.accent,
-                    opacity: busy || pressed ? 0.8 : 1,
-                  },
-                ]}
-              >
-                {busy ? (
-                  <ActivityIndicator color="#fff" />
-                ) : (
-                  <Text style={styles.primaryBtnText}>Continue with Email</Text>
-                )}
-              </Pressable>
-
-              <View style={styles.dividerRow}>
-                <View
-                  style={[
-                    styles.dividerLine,
-                    { backgroundColor: colors.navigationBorder },
-                  ]}
-                />
+              {codeSent ? (
                 <Text
-                  style={[styles.dividerText, { color: colors.secondaryLabel }]}
+                  accessibilityLiveRegion="polite"
+                  style={[TYPE.footnote, { color: colors.secondaryLabel }]}
                 >
-                  or
+                  Code sent
                 </Text>
-                <View
-                  style={[
-                    styles.dividerLine,
-                    { backgroundColor: colors.navigationBorder },
-                  ]}
-                />
-              </View>
-
-              <Pressable
-                onPress={() => void handleGoogleSSO()}
-                disabled={busy}
-                style={({ pressed }) => [
-                  styles.secondaryBtn,
-                  {
-                    borderColor: colors.navigationBorder,
-                    backgroundColor: colors.phraseSurface,
-                    opacity: busy || pressed ? 0.8 : 1,
-                  },
-                ]}
-              >
-                <Ionicons name="logo-google" size={18} color={colors.label} />
-                <Text style={[styles.secondaryBtnText, { color: colors.label }]}>
-                  Continue with Google
-                </Text>
-              </Pressable>
+              ) : null}
             </View>
-          ) : (
-            <View style={styles.form}>
-              <Text style={[styles.verifyInfo, { color: colors.secondaryLabel }]}>
-                Enter the 6-digit code sent to {email.trim()}
-              </Text>
+            <Button
+              title="Use a different email"
+              variant="plain"
+              size="sm"
+              onPress={handleReset}
+            />
+          </View>
+        </View>
+      )}
 
-              <TextInput
-                value={code}
-                onChangeText={(v) => {
-                  setCode(v);
-                  setLocalError("");
-                }}
-                placeholder="Verification code"
-                placeholderTextColor={colors.secondaryLabel}
-                keyboardType="number-pad"
-                textContentType="oneTimeCode"
-                returnKeyType="done"
-                onSubmitEditing={() => void handleVerifyCode()}
-                style={[
-                  styles.input,
-                  {
-                    borderColor: colors.phraseBorder,
-                    backgroundColor: colors.phraseSurface,
-                    color: colors.label,
-                  },
-                ]}
-              />
-
-              <Pressable
-                onPress={() => void handleVerifyCode()}
-                disabled={busy}
-                style={({ pressed }) => [
-                  styles.primaryBtn,
-                  {
-                    backgroundColor: colors.accent,
-                    opacity: busy || pressed ? 0.8 : 1,
-                  },
-                ]}
-              >
-                {busy ? (
-                  <ActivityIndicator color="#fff" />
-                ) : (
-                  <Text style={styles.primaryBtnText}>Verify and continue</Text>
-                )}
-              </Pressable>
-
-              <View style={styles.verifyActions}>
-                <Pressable onPress={() => void handleSendEmailCode()}>
-                  <Text style={[styles.linkText, { color: colors.sidebarInk }]}>
-                    Resend code
-                  </Text>
-                </Pressable>
-                <Pressable onPress={handleReset}>
-                  <Text style={[styles.linkText, { color: colors.secondaryLabel }]}>
-                    Use another email
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
-          )}
-
-          {fieldError ? (
-            <Text style={[styles.errorText, { color: colors.error }]}>
-              {fieldError}
-            </Text>
-          ) : null}
-
-          <View nativeID="clerk-captcha" />
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+      <View nativeID="clerk-captcha" />
+    </ScrollView>
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1 },
-  container: {
-    flexGrow: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: 24,
-    paddingVertical: 32,
-  },
-  flagRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  flagWrap: {
-    borderWidth: 2,
-    borderRadius: 6,
-    overflow: "hidden",
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: "700",
-    textAlign: "center",
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 15,
-    textAlign: "center",
-    lineHeight: 22,
-    marginBottom: 28,
-    maxWidth: 320,
-  },
-  form: {
-    width: "100%",
-    maxWidth: 360,
-    gap: 12,
-  },
-  input: {
-    minHeight: 48,
-    borderWidth: 1,
-    borderRadius: 14,
-    paddingHorizontal: 16,
-    fontSize: 16,
-  },
-  primaryBtn: {
-    minHeight: 50,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 16,
-  },
-  primaryBtnText: {
-    color: "#ffffff",
-    fontSize: 16,
-    fontWeight: "600",
-  },
-  dividerRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    marginVertical: 4,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-  },
-  dividerText: {
-    fontSize: 13,
-  },
-  secondaryBtn: {
-    minHeight: 50,
-    borderRadius: 14,
-    borderWidth: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 10,
-    paddingHorizontal: 16,
-  },
-  secondaryBtnText: {
-    fontSize: 15,
-    fontWeight: "600",
-  },
-  verifyInfo: {
-    fontSize: 14,
-    textAlign: "center",
-    marginBottom: 4,
-  },
-  verifyActions: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingTop: 4,
-  },
-  linkText: {
-    fontSize: 14,
-    fontWeight: "600",
-  },
-  errorText: {
-    marginTop: 14,
-    fontSize: 13,
-    textAlign: "center",
-    maxWidth: 340,
-  },
-});
+const COVER_SLUGS = ["fr", "de", "es"] as const;
+
+/** The three tutors on their colour discs, with one line (the web's TutorCover). */
+function TutorCover() {
+  const { colors } = useTheme();
+  return (
+    <Surface
+      tone="primary"
+      depth="lg"
+      radius={RADIUS.block}
+      padding={20}
+      contentStyle={{ gap: 14 }}
+    >
+      <View
+        accessible
+        accessibilityLabel="Your tutors: Sally, Lukas and Lucía"
+        style={{ flexDirection: "row" }}
+      >
+        {COVER_SLUGS.map((slug, index) => (
+          <View
+            key={slug}
+            style={{
+              marginLeft: index === 0 ? 0 : -14,
+              padding: 3,
+              borderRadius: 40,
+              backgroundColor: colors.accent,
+              zIndex: COVER_SLUGS.length - index,
+            }}
+          >
+            <TutorAvatar slug={slug} size={64} />
+          </View>
+        ))}
+      </View>
+      <Text style={[TYPE.h3, { color: colors.onAccent }]}>
+        Your tutors are waiting.
+      </Text>
+    </Surface>
+  );
+}
+
+function OrDivider() {
+  const { colors } = useTheme();
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 12,
+        marginVertical: 4,
+      }}
+    >
+      <View style={{ flex: 1, height: 2, backgroundColor: colors.border }} />
+      <Text style={[TYPE.overline, { color: colors.secondaryLabel }]}>or</Text>
+      <View style={{ flex: 1, height: 2, backgroundColor: colors.border }} />
+    </View>
+  );
+}

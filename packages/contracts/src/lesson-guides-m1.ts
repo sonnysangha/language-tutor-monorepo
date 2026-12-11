@@ -30,7 +30,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
           {
             phrase: "Salut !",
             meaning: "Hi! / Hey!",
-            pronunciation: "sah-LOO",
+            pronunciation: "sah-LÜ",
             register: "casual",
             note: "Warm and relaxed — use with friends, classmates, or peers your age.",
           },
@@ -181,7 +181,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
     estimatedMinutes: 6,
     levelLabel: "Beginner · A1",
     roleplayBrief:
-      "You're at a local language meetup introducing yourself to new people. State your name clearly, react when your tutor shares theirs, and keep the introduction moving.",
+      "You're at a local language meetup introducing yourself to new people. State your name clearly, react to your tutor's name, and keep the introduction moving.",
     practiceSteps: [
       "Introduce yourself with your real name",
       "Try a second casual or polite way to state your name",
@@ -194,7 +194,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "An evening language-exchange meetup in Paris",
         keyPhrases: [
-          { phrase: "Je m’appelle…", meaning: "My name is…", pronunciation: "zhuh mah-PEL", register: "core", note: "Literally 'I call myself…' — standard in both casual and formal settings." },
+          { phrase: "Je m’appelle Alex.", meaning: "My name is Alex.", pronunciation: "zhuh mah-PEL Alex", register: "core", note: "Literally 'I call myself Alex' — swap in your own name. Standard in both casual and formal settings." },
           { phrase: "Moi, c’est…", meaning: "I'm… (casual)", pronunciation: "mwah seh", register: "casual", note: "Very common among friends and at social events." },
           { phrase: "Je suis…", meaning: "I am…", pronunciation: "zhuh swee", register: "polite", note: "Crisp and natural, especially when introducing yourself professionally." },
           { phrase: "Enchanté ! Et toi ?", meaning: "Nice to meet you! And you?", pronunciation: "ahn-shahn-TAY ay twah", register: "follow-up", note: "Hands the conversation right back to your partner." },
@@ -206,8 +206,8 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
           tip: "Blend m' and appelle smoothly into one beat: mah-PEL.",
         },
         sampleDialogue: [
-          { speaker: "tutor", text: "Bonjour ! Bienvenue au meetup. Comment tu t’appelles ?", translation: "Hello! Welcome to the meetup. What's your name?" },
-          { speaker: "learner", text: "Bonjour ! Je m’appelle Alex. Et toi ?", translation: "Hello! My name is Alex. And you?" },
+          { speaker: "tutor", text: "Bonsoir ! Bienvenue au meetup. Comment tu t’appelles ?", translation: "Good evening! Welcome to the meetup. What's your name?" },
+          { speaker: "learner", text: "Bonsoir ! Je m’appelle Alex. Et toi ?", translation: "Good evening! My name is Alex. And you?" },
           { speaker: "tutor", text: "Moi, c’est Sally ! Enchantée, Alex.", translation: "I'm Sally! Nice to meet you, Alex." },
           { speaker: "learner", text: "Enchanté, Sally !", translation: "Nice to meet you, Sally!" },
         ],
@@ -215,7 +215,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "A friendly language café in Munich",
         keyPhrases: [
-          { phrase: "Ich heiße…", meaning: "My name is…", pronunciation: "ikh HIGH-seh", register: "core", note: "Most common way to introduce yourself in German." },
+          { phrase: "Ich heiße Alex.", meaning: "My name is Alex.", pronunciation: "ikh HIGH-seh Alex", register: "core", note: "Most common way to introduce yourself in German — swap in your own name." },
           { phrase: "Ich bin…", meaning: "I am…", pronunciation: "ikh bin", register: "casual", note: "Relaxed and very natural when shaking hands or meeting peers." },
           { phrase: "Mein Name ist…", meaning: "My name is… (formal)", pronunciation: "mine NAH-meh ist", register: "polite", note: "Polite option for hotels, appointments, or business settings." },
           { phrase: "Freut mich! Und du?", meaning: "Nice to meet you! And you?", pronunciation: "FROYT mikh oont doo", register: "follow-up", note: "Keeps the introduction balanced and warm." },
@@ -236,7 +236,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       es: {
         setting: "A tapas-bar meetup in Barcelona",
         keyPhrases: [
-          { phrase: "Me llamo…", meaning: "My name is…", pronunciation: "meh YAH-moh", register: "core", note: "Literally 'I call myself…' — works in every situation." },
+          { phrase: "Me llamo Alex.", meaning: "My name is Alex.", pronunciation: "meh YAH-moh Alex", register: "core", note: "Literally 'I call myself Alex' — swap in your own name. Works in every situation." },
           { phrase: "Soy…", meaning: "I am…", pronunciation: "soy", register: "casual", note: "Short, warm, and super common in everyday conversation." },
           { phrase: "Mi nombre es…", meaning: "My name is… (formal)", pronunciation: "mee NOHM-breh ehs", register: "polite", note: "Clear and slightly more formal — great for check-ins or work." },
           { phrase: "¡Mucho gusto! ¿Y tú?", meaning: "Nice to meet you! And you?", pronunciation: "MOO-choh GOOS-toh ee too", register: "follow-up", note: "Invites the other person to share their name." },
@@ -262,11 +262,11 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
     estimatedMinutes: 6,
     levelLabel: "Beginner · A1",
     roleplayBrief:
-      "You strike up a conversation with a friendly stranger. Ask their name naturally (both casually and politely), react to their answer, and share yours.",
+      "Your tutor plays a friendly stranger you strike up a conversation with. Ask your tutor's name naturally (both casually and politely), react to the answer, and share yours.",
     practiceSteps: [
       "Ask your tutor's name casually",
       "Practice the polite version for a stranger or formal setting",
-      "React warmly to their name",
+      "React warmly to your tutor's name",
       "Share your own name when asked in return",
     ],
     twistPrompt:
@@ -275,16 +275,16 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "Sitting next to someone new at a French bookshop event",
         keyPhrases: [
-          { phrase: "Comment tu t’appelles ?", meaning: "What's your name? (casual)", pronunciation: "koh-MAHN too tah-PEL", register: "core", note: "Everyday spoken French with peers and new friends." },
+          { phrase: "Comment tu t’appelles ?", meaning: "What's your name? (casual)", pronunciation: "koh-MAHN tü tah-PEL", register: "core", note: "Everyday spoken French with peers and new friends." },
           { phrase: "Comment vous appelez-vous ?", meaning: "What is your name? (polite)", pronunciation: "koh-MAHN voo zah-play VOO", register: "polite", note: "Polite form using vous — notice the smooth 'z' liaison in vous_appelez." },
-          { phrase: "Tu t’appelles comment ?", meaning: "What are you called? (relaxed)", pronunciation: "too tah-PEL koh-MAHN", register: "casual", note: "Very natural spoken word order in casual conversation." },
+          { phrase: "Tu t’appelles comment ?", meaning: "What are you called? (relaxed)", pronunciation: "tü tah-PEL koh-MAHN", register: "casual", note: "Very natural spoken word order in casual conversation." },
           { phrase: "Et toi ? / Et vous ?", meaning: "And you?", pronunciation: "ay twah / ay voo", register: "follow-up", note: "Quick way to bounce the question back." },
         ],
         languageNote: {
           title: "Tu vs. Vous when asking a name",
           explanation:
             "Use tu with peers, kids, and casual social meetups; use vous with older adults, staff, or anyone you want to show respect to. In French, raising your intonation at the end turns a statement into a question.",
-          tip: "In spoken French, Comment tu t'appelles ? and Tu t'appelles comment ? are both heard constantly.",
+          tip: "In spoken French, Comment tu t'appelles ? and Tu t'appelles comment ? are both heard constantly. Sound guide: ü in a cue is the French u — say ee with rounded lips, so tu is tü, never too (that's tout).",
         },
         sampleDialogue: [
           { speaker: "tutor", text: "Bonjour ! On ne s’est pas encore présentés.", translation: "Hello! We haven't introduced ourselves yet." },
@@ -343,12 +343,12 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
     estimatedMinutes: 6,
     levelLabel: "Beginner · A1",
     roleplayBrief:
-      "You bump into a friend you haven't seen since last week. Ask how they're doing, react to their real answer, and tell them how you're doing too.",
+      "You bump into a friend you haven't seen since last week, played by your tutor. Ask how your tutor is doing, react to the real answer, and share how you're doing too.",
     practiceSteps: [
-      "Greet your tutor and ask how they are doing",
+      "Greet your tutor and ask how it's going",
       "Use a polite or fuller variation of the question",
       "React naturally to your tutor's mood",
-      "Answer when they ask how you're doing back",
+      "Answer when your tutor asks how you're doing back",
     ],
     twistPrompt:
       "Answer that you're a bit tired or busy today rather than just 'fine', so the learner reacts naturally and replies about their own day.",
@@ -358,7 +358,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
         keyPhrases: [
           { phrase: "Ça va ?", meaning: "How are you? / All good?", pronunciation: "sah VAH", register: "core", note: "The heartbeat of spoken French — works as both question and answer." },
           { phrase: "Comment ça va ?", meaning: "How's it going?", pronunciation: "koh-mahn sah VAH", register: "casual", note: "Slightly warmer and fuller than Ça va ?" },
-          { phrase: "Comment vas-tu ?", meaning: "How are you? (friendly)", pronunciation: "koh-mahn vah TOO", register: "casual", note: "Clear, textbook-friendly way to check on a friend." },
+          { phrase: "Comment vas-tu ?", meaning: "How are you? (friendly)", pronunciation: "koh-mahn vah TÜ", register: "casual", note: "Clear, textbook-friendly way to check on a friend." },
           { phrase: "Comment allez-vous ?", meaning: "How are you? (polite)", pronunciation: "koh-mahn tah-lay VOO", register: "polite", note: "Polite version for colleagues, elders, or shopkeepers." },
         ],
         languageNote: {
@@ -377,7 +377,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "Bumping into a friend at a park in Cologne",
         keyPhrases: [
-          { phrase: "Wie geht’s?", meaning: "How's it going?", pronunciation: "vee GAYTS", register: "core", note: "Everyday contraction of Wie geht es dir?" },
+          { phrase: "Wie geht’s dir?", meaning: "How are you?", pronunciation: "vee GAYTS deer", register: "core", note: "Everyday contraction of Wie geht es dir? — Wie geht’s? on its own works too." },
           { phrase: "Wie geht es dir?", meaning: "How are you? (friendly)", pronunciation: "vee gayt ehs deer", register: "casual", note: "Warm and genuine check-in with a friend." },
           { phrase: "Wie geht es Ihnen?", meaning: "How are you? (polite)", pronunciation: "vee gayt ehs EE-nen", register: "polite", note: "Formal version using Ihnen." },
           { phrase: "Alles klar?", meaning: "Everything good?", pronunciation: "AH-les klahr", register: "casual", note: "Super common informal greeting among younger Germans." },
@@ -424,10 +424,10 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
     estimatedMinutes: 6,
     levelLabel: "Beginner · A1",
     roleplayBrief:
-      "Your tutor checks in on how your day is going. Answer honestly (great, okay, or tired), thank them, and ask how they are in return.",
+      "Your tutor checks in on how your day is going. Answer honestly (great, okay, or tired), say thanks, and ask how your tutor is in return.",
     practiceSteps: [
       "Say how you're doing and add 'thank you'",
-      "Ask your tutor how they are doing in return",
+      "Ask how your tutor is doing in return",
       "Add one short extra detail (e.g., busy, tired, or excited)",
       "React naturally to your tutor's response",
     ],
@@ -437,8 +437,8 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "Catching up over morning coffee in Lyon",
         keyPhrases: [
-          { phrase: "Ça va bien, merci.", meaning: "I'm doing well, thank you.", pronunciation: "sah vah byahn mehr-SEE", register: "core", note: "Polite, natural default reply." },
-          { phrase: "Très bien, merci ! Et toi ?", meaning: "Very well, thanks! And you?", pronunciation: "tray byahn mehr-SEE ay twah", register: "follow-up", note: "Shows enthusiasm and passes the turn back." },
+          { phrase: "Ça va bien, merci.", meaning: "I'm doing well, thank you.", pronunciation: "sah vah byan mehr-SEE", register: "core", note: "Polite, natural default reply." },
+          { phrase: "Très bien, merci ! Et toi ?", meaning: "Very well, thanks! And you?", pronunciation: "tray byan mehr-SEE ay twah", register: "follow-up", note: "Shows enthusiasm and passes the turn back." },
           { phrase: "Comme ci, comme ça.", meaning: "So-so / Okay.", pronunciation: "kohm see kohm sah", register: "casual", note: "Classic honest answer when your day is just average." },
           { phrase: "Je suis un peu fatigué(e).", meaning: "I'm a little tired.", pronunciation: "zhuh swee uhn puh fah-tee-GAY", register: "casual", note: "Great for giving a real conversational answer." },
         ],
@@ -446,7 +446,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
           title: "Adding 'merci' and 'et toi ?'",
           explanation:
             "In French, answering simply 'Bien' can sound abrupt. Pairing your answer with merci and bouncing back Et toi ? (casual) or Et vous ? (polite) keeps the exchange warm.",
-          tip: "Use Pas mal (not bad) when you want to sound casually idiomatic.",
+          tip: "Use Pas mal (not bad) when you want to sound casually idiomatic. Sound guide: an in a cue (bien = byan) is the nasal in bien, vin and demain; ahn (comment = koh-MAHN) is the deeper nasal in an, en and blanc. Don't say the n in either.",
         },
         sampleDialogue: [
           { speaker: "tutor", text: "Salut ! Comment tu vas aujourd’hui ?", translation: "Hi! How are you doing today?" },
@@ -461,7 +461,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
           { phrase: "Mir geht’s gut, danke.", meaning: "I'm doing well, thank you.", pronunciation: "meer gayts goot DAHN-keh", register: "core", note: "Natural full reply — literally 'to me it goes well'." },
           { phrase: "Sehr gut, danke! Und dir?", meaning: "Very well, thanks! And you?", pronunciation: "zair goot DAHN-keh oont deer", register: "follow-up", note: "Friendly return question for someone you address with du." },
           { phrase: "Ganz gut.", meaning: "Pretty good.", pronunciation: "gahnts goot", register: "casual", note: "A classic understated German reply." },
-          { phrase: "Ich bin ein bisschen müde.", meaning: "I'm a little tired.", pronunciation: "ikh bin ine BISS-khen MOO-deh", register: "casual", note: "Useful for honest everyday check-ins." },
+          { phrase: "Ich bin ein bisschen müde.", meaning: "I'm a little tired.", pronunciation: "ikh bin ine BISS-khen MÜ-deh", register: "casual", note: "Useful for honest everyday check-ins." },
         ],
         languageNote: {
           title: "Why 'Mir geht’s gut' instead of 'Ich bin gut'?",
@@ -505,7 +505,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
     estimatedMinutes: 6,
     levelLabel: "Beginner · A1",
     roleplayBrief:
-      "You're chatting with a fellow traveler on a train. Say what city or country you're from, mention where you live now if different, and ask where they're from too.",
+      "You're chatting with a fellow traveler on a train. Say what city or country you're from, mention where you live now if different, and ask the same question back.",
     practiceSteps: [
       "Say what city or country you are from",
       "Respond to a follow-up question about your hometown",
@@ -518,10 +518,10 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "Sharing a table on a TGV train to Marseille",
         keyPhrases: [
-          { phrase: "Je viens de Londres.", meaning: "I'm from London.", pronunciation: "zhuh vyahn duh LOHN-druh", register: "core", note: "Use de before any city name (or d' before a vowel)." },
+          { phrase: "Je viens de Londres.", meaning: "I'm from London.", pronunciation: "zhuh vyan duh LOHN-druh", register: "core", note: "Use de before any city name (or d' before a vowel)." },
           { phrase: "Je suis de…", meaning: "I'm from…", pronunciation: "zhuh swee duh", register: "casual", note: "Quick, conversational alternative to Je viens de." },
           { phrase: "J’habite à…", meaning: "I live in…", pronunciation: "zhah-BEET ah", register: "follow-up", note: "Great if you're from one city but live in another." },
-          { phrase: "Et toi, tu viens d’où ?", meaning: "And you, where are you from?", pronunciation: "ay twah too vyahn doo", register: "follow-up", note: "Keeps the travel chat two-way." },
+          { phrase: "Et toi, tu viens d’où ?", meaning: "And you, where are you from?", pronunciation: "ay twah tü vyan doo", register: "follow-up", note: "Keeps the travel chat two-way." },
         ],
         languageNote: {
           title: "de, du, or des with countries vs. cities",
@@ -586,12 +586,12 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
     estimatedMinutes: 6,
     levelLabel: "Beginner · A1",
     roleplayBrief:
-      "You're meeting travelers at a hostel lounge. Ask where your tutor is from, react to their city, and share where you're from when they ask back.",
+      "You're meeting travelers at a hostel lounge. Ask where your tutor is from, react to the city, and share where you're from when asked back.",
     practiceSteps: [
       "Ask where your tutor is from",
-      "React to the city or region they mention",
-      "Answer naturally when they ask where you are from",
-      "Ask one short follow-up about their hometown",
+      "React to the city or region your tutor mentions",
+      "Answer naturally when your tutor asks where you are from",
+      "Ask one short follow-up about your tutor's hometown",
     ],
     twistPrompt:
       "Mention a specific city and ask if the learner has ever been there so the conversation goes beyond a single exchange.",
@@ -599,10 +599,10 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "A boutique hotel lounge in Nice",
         keyPhrases: [
-          { phrase: "Tu viens d’où ?", meaning: "Where are you from? (casual)", pronunciation: "too vyahn doo", register: "core", note: "Most natural spoken phrasing with peers." },
-          { phrase: "D’où viens-tu ?", meaning: "Where do you come from?", pronunciation: "doo vyahn too", register: "casual", note: "Classic inverted question form." },
+          { phrase: "Tu viens d’où ?", meaning: "Where are you from? (casual)", pronunciation: "tü vyan doo", register: "core", note: "Most natural spoken phrasing with peers." },
+          { phrase: "D’où viens-tu ?", meaning: "Where do you come from?", pronunciation: "doo vyan tü", register: "casual", note: "Classic inverted question form." },
           { phrase: "Vous venez d’où ?", meaning: "Where are you from? (polite)", pronunciation: "voo vuh-nay doo", register: "polite", note: "Polite version using vous." },
-          { phrase: "C’est une belle ville !", meaning: "That's a beautiful city!", pronunciation: "seh toon bel veel", register: "follow-up", note: "Warm reaction to any city your partner names." },
+          { phrase: "C’est une belle ville !", meaning: "That's a beautiful city!", pronunciation: "seh tün bel veel", register: "follow-up", note: "Warm reaction to any city your partner names." },
         ],
         languageNote: {
           title: "Putting 'où' at the end in spoken French",
@@ -670,7 +670,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       "You're at a language exchange talking about the languages you speak and the one you're learning. Share what you speak, mention you're practicing a little, and ask your tutor too.",
     practiceSteps: [
       "Say which language(s) you speak",
-      "Say that you speak a little of your target language",
+      "Say that you speak your target language a little",
       "Ask which languages your tutor speaks",
       "React and share why you're learning",
     ],
@@ -683,7 +683,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
           { phrase: "Je parle anglais.", meaning: "I speak English.", pronunciation: "zhuh parl ahn-GLAY", register: "core", note: "No article needed after parler for languages." },
           { phrase: "Je parle un peu français.", meaning: "I speak a little French.", pronunciation: "zhuh parl uhn puh frahn-SAY", register: "core", note: "Modest, practical phrase you'll use constantly." },
           { phrase: "J’apprends le français.", meaning: "I'm learning French.", pronunciation: "zhah-PRAHN luh frahn-SAY", register: "follow-up", note: "Notice apprendre takes the article le." },
-          { phrase: "Quelles langues tu parles ?", meaning: "Which languages do you speak?", pronunciation: "kel lahng too parl", register: "follow-up", note: "Great follow-up at any international meetup." },
+          { phrase: "Quelles langues tu parles ?", meaning: "Which languages do you speak?", pronunciation: "kel lahng tü parl", register: "follow-up", note: "Great follow-up at any international meetup." },
         ],
         languageNote: {
           title: "Language names are lowercase in French",
@@ -748,12 +748,12 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
     estimatedMinutes: 6,
     levelLabel: "Beginner · A1",
     roleplayBrief:
-      "You're wrapping up a great coffee chat with your tutor and heading out. Thank them, wish them a good day or evening, and say a natural goodbye.",
+      "You're wrapping up a great coffee chat with your tutor and heading out. Say a natural goodbye, add a thank-you, wish a good day or evening, and return the wish when you get one back.",
     practiceSteps: [
-      "Thank your tutor or say it was nice chatting",
-      "Wish them a good day or evening",
-      "Say goodbye matching casual or polite tone",
-      "Respond to their parting wish",
+      "Say goodbye, matching a casual or polite tone",
+      "Thank your tutor for the chat",
+      "Wish your tutor a good day or evening",
+      "Return your tutor's parting wish",
     ],
     twistPrompt:
       "Ask if you'll see them again tomorrow or next week so they can use a 'See you soon' phrase naturally.",
@@ -762,9 +762,9 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
         setting: "Standing up from a café table in Lyon",
         keyPhrases: [
           { phrase: "Au revoir !", meaning: "Goodbye!", pronunciation: "oh ruh-VWAHR", register: "core", note: "Polite, classic farewell that works everywhere." },
-          { phrase: "À bientôt !", meaning: "See you soon!", pronunciation: "ah byahn-TOH", register: "follow-up", note: "Warm farewell when you expect to meet again." },
+          { phrase: "À bientôt !", meaning: "See you soon!", pronunciation: "ah byan-TOH", register: "follow-up", note: "Warm farewell when you expect to meet again." },
           { phrase: "Bonne journée !", meaning: "Have a good day!", pronunciation: "bohn zhoor-NAY", register: "polite", note: "Almost always paired with Au revoir during the day (Bonne soirée in the evening)." },
-          { phrase: "Salut ! À demain !", meaning: "Bye! See you tomorrow!", pronunciation: "sah-LOO ah duh-MAHN", register: "casual", note: "Salut works for both 'hi' and 'bye' with friends." },
+          { phrase: "Salut ! À demain !", meaning: "Bye! See you tomorrow!", pronunciation: "sah-LÜ ah duh-MAN", register: "casual", note: "Salut works for both 'hi' and 'bye' with friends." },
         ],
         languageNote: {
           title: "Bonjour vs. Bonne journée",
@@ -782,7 +782,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "Stepping out of a café in Munich",
         keyPhrases: [
-          { phrase: "Tschüss!", meaning: "Bye!", pronunciation: "chooss", register: "core", note: "Warm, standard everyday goodbye across Germany." },
+          { phrase: "Tschüss!", meaning: "Bye!", pronunciation: "chüss", register: "core", note: "Warm, standard everyday goodbye across Germany." },
           { phrase: "Auf Wiedersehen!", meaning: "Goodbye! (formal)", pronunciation: "owf VEE-der-zay-en", register: "polite", note: "Polite farewell for shops, hotels, or formal contacts." },
           { phrase: "Bis bald!", meaning: "See you soon!", pronunciation: "biss bahlt", register: "follow-up", note: "Friendly way to say you'll catch up again (or Bis morgen! for tomorrow)." },
           { phrase: "Schönen Tag noch!", meaning: "Have a nice rest of your day!", pronunciation: "SHUR-nen tahk nokh", register: "polite", note: "Super natural German sign-off — locals say this constantly." },
@@ -791,7 +791,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
           title: "The magic word 'noch' in 'Schönen Tag noch!'",
           explanation:
             "Adding noch ('still / remaining') makes 'Have a nice rest of your day!' sound genuinely idiomatic. In the evening, swap Tag for Abend: Schönen Abend noch!",
-          tip: "Tschüss is widely used even in casual shops; save Auf Wiedersehen for clearly formal settings.",
+          tip: "Tschüss is widely used even in casual shops; save Auf Wiedersehen for clearly formal settings. Sound guide: ü in a cue is German ü — say ee with rounded lips, so Tschüss is chüss, not chooss.",
         },
         sampleDialogue: [
           { speaker: "tutor", text: "Das war echt nett! Ich muss jetzt leider los.", translation: "That was really nice! Sadly I have to head off now." },
@@ -829,10 +829,10 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
     estimatedMinutes: 8,
     levelLabel: "Beginner · A1 Capstone",
     roleplayBrief:
-      "Module 1 Capstone! Meet your tutor for the very first time and carry a full introductory conversation from greeting to goodbye: names, how you're doing, where you're from, languages you speak, and a warm farewell.",
+      "Module 1 Capstone! Your tutor plays a friendly stranger you've never met. Carry a full introductory conversation from greeting to goodbye: names, how you're doing, where you're from, languages you speak, and a warm farewell.",
     practiceSteps: [
       "Open with a natural greeting and introduce yourself",
-      "Ask your tutor's name and how they are doing",
+      "Ask your tutor's name and how it's going",
       "Share where you're from and what languages you speak",
       "Wrap up the chat warmly and say goodbye",
     ],
@@ -840,12 +840,12 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       "Keep the meetup feeling authentic — react genuinely to every detail they share and ask one unexpected light question (like how they're liking the city) before parting.",
     locales: {
       fr: {
-        setting: "First night at a French conversation club in Paris",
+        setting: "First afternoon at a French conversation club in Paris",
         keyPhrases: [
-          { phrase: "Bonjour ! Je m’appelle…, et toi ?", meaning: "Hello! My name is…, and you?", pronunciation: "bohn-ZHOOR zhuh mah-PEL ay twah", register: "core", note: "Complete opening that invites a reply right away." },
-          { phrase: "Ça va bien, merci. Tu viens d’où ?", meaning: "I'm well, thanks. Where are you from?", pronunciation: "sah vah byahn mehr-SEE too vyahn doo", register: "follow-up", note: "Links your check-in smoothly into a new topic." },
-          { phrase: "Je viens de… et je parle un peu français.", meaning: "I'm from… and I speak a little French.", pronunciation: "zhuh vyahn duh ay zhuh parl uhn puh frahn-SAY", register: "core", note: "Combines two Module 1 skills into one natural sentence." },
-          { phrase: "Ravi de te rencontrer ! À bientôt !", meaning: "Delighted to meet you! See you soon!", pronunciation: "rah-VEE duh tuh rahn-kohn-TRAY ah byahn-TOH", register: "polite", note: "Polished closing line for a first conversation." },
+          { phrase: "Bonjour ! Je m’appelle Alex. Et toi ?", meaning: "Hello! My name is Alex. And you?", pronunciation: "bohn-ZHOOR, zhuh mah-PEL Alex, ay twah", register: "core", note: "Complete opening that invites a reply right away — swap in your own name." },
+          { phrase: "Ça va bien, merci. Tu viens d’où ?", meaning: "I'm well, thanks. Where are you from?", pronunciation: "sah vah byan mehr-SEE tü vyan doo", register: "follow-up", note: "Links your check-in smoothly into a new topic." },
+          { phrase: "Je viens de… et je parle un peu français.", meaning: "I'm from… and I speak a little French.", pronunciation: "zhuh vyan duh ay zhuh parl uhn puh frahn-SAY", register: "core", note: "Combines two Module 1 skills into one natural sentence." },
+          { phrase: "Ravi de te rencontrer ! À bientôt !", meaning: "Delighted to meet you! See you soon!", pronunciation: "rah-VEE duh tuh rahn-kohn-TRAY ah byan-TOH", register: "polite", note: "Polished closing line for a first conversation." },
         ],
         languageNote: {
           title: "Connecting short sentences with 'et' and 'mais'",
@@ -854,8 +854,8 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
           tip: "Always bounce one question back (Et toi ?) so the conversation feels like a real back-and-forth.",
         },
         sampleDialogue: [
-          { speaker: "tutor", text: "Bonsoir ! Bienvenue au club. Comment tu t’appelles ?", translation: "Good evening! Welcome to the club. What's your name?" },
-          { speaker: "learner", text: "Bonsoir ! Je m’appelle Alex, et toi ?", translation: "Good evening! My name is Alex, and you?" },
+          { speaker: "tutor", text: "Bonjour ! Bienvenue au club. Comment tu t’appelles ?", translation: "Hello! Welcome to the club. What's your name?" },
+          { speaker: "learner", text: "Bonjour ! Je m’appelle Alex, et toi ?", translation: "Hello! My name is Alex, and you?" },
           { speaker: "tutor", text: "Moi, c’est Sally ! Enchantée. Tu viens d’où ?", translation: "I'm Sally! Nice to meet you. Where are you from?" },
           { speaker: "learner", text: "Je viens de Londres et je parle un peu français. À bientôt !", translation: "I'm from London and I speak a little French. See you soon!" },
         ],
@@ -863,10 +863,10 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "First evening at a social meetup in Berlin",
         keyPhrases: [
-          { phrase: "Hallo! Ich heiße…. Und wie heißt du?", meaning: "Hello! My name is…. And what's your name?", pronunciation: "HAH-loh ikh HIGH-seh oont vee highst doo", register: "core", note: "Confident full opener." },
+          { phrase: "Hallo! Ich heiße Alex. Und du?", meaning: "Hello! My name is Alex. And you?", pronunciation: "HAH-loh, ikh HIGH-seh Alex, oont doo", register: "core", note: "Confident full opener — swap in your own name." },
           { phrase: "Mir geht’s gut, danke! Woher kommst du?", meaning: "I'm well, thanks! Where are you from?", pronunciation: "meer gayts goot DAHN-keh voh-HAIR komst doo", register: "follow-up", note: "Moves smoothly from greeting to getting-to-know-you." },
           { phrase: "Ich komme aus… und spreche ein bisschen Deutsch.", meaning: "I'm from… and speak a little German.", pronunciation: "ikh KOM-meh ows oont SHPREH-kheh ine BISS-khen doych", register: "core", note: "Combines origin and language naturally." },
-          { phrase: "Es war schön, dich kennenzulernen! Tschüss!", meaning: "It was great meeting you! Bye!", pronunciation: "ehs vahr shurn dikh KEN-en-tsoo-lair-nen chooss", register: "polite", note: "Warm closing for your first full chat." },
+          { phrase: "Es war schön, dich kennenzulernen! Tschüss!", meaning: "It was great meeting you! Bye!", pronunciation: "ehs vahr shurn dikh KEN-en-tsoo-lair-nen chüss", register: "polite", note: "Warm closing for your first full chat." },
         ],
         languageNote: {
           title: "Keeping the verb in position 2",
@@ -884,7 +884,7 @@ export const MODULE_1_GUIDES: readonly LessonSkillBlueprint[] = [
       es: {
         setting: "First night at a welcome social in Barcelona",
         keyPhrases: [
-          { phrase: "¡Hola! Me llamo…. ¿Y tú?", meaning: "Hello! My name is…. And you?", pronunciation: "OH-lah meh YAH-moh ee too", register: "core", note: "Friendly complete opener." },
+          { phrase: "¡Hola! Me llamo Alex. ¿Y tú?", meaning: "Hello! My name is Alex. And you?", pronunciation: "OH-lah, meh YAH-moh Alex, ee too", register: "core", note: "Friendly complete opener — swap in your own name." },
           { phrase: "Muy bien, gracias. ¿De dónde eres?", meaning: "Very well, thanks. Where are you from?", pronunciation: "mwee byehn GRAH-syahs deh DOHN-deh EH-rehs", register: "follow-up", note: "Keeps the meetup flowing naturally." },
           { phrase: "Soy de… y hablo un poco de español.", meaning: "I'm from… and I speak a little Spanish.", pronunciation: "soy deh ee AH-bloh oon POH-koh deh ehs-pah-NYOHL", register: "core", note: "Combines origin and language smoothly." },
           { phrase: "¡Un placer conocerte! ¡Hasta luego!", meaning: "A pleasure meeting you! See you later!", pronunciation: "oon plah-SEHR koh-noh-SEHR-teh AHS-tah LWEH-goh", register: "polite", note: "Polished, warm sign-off." },

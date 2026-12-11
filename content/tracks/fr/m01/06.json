@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m01.say_origin",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 1,
   "position": 6,
@@ -10,7 +10,7 @@
   "objective": "Say where you’re from",
   "examplePhrase": "Je viens de Londres.",
   "englishMeaning": "I’m from London.",
-  "pronunciationCue": "zhuh vyahn duh LOHN-druh",
+  "pronunciationCue": "zhuh vyan duh LOHN-druh",
   "referenceAudio": {
     "file": "content/media/fr/fr.m01.say_origin.wav",
     "sha256": "4872334ca7206c32cead503919bed14a62f43050ada2be51962a0060423a7669",

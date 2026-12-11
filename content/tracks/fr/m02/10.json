@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m02.cafe_roleplay",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 2,
   "position": 10,
@@ -10,7 +10,7 @@
   "objective": "Order, answer a follow-up, and ask for the bill",
   "examplePhrase": "L’addition, s’il vous plaît.",
   "englishMeaning": "The bill, please.",
-  "pronunciationCue": "lah-dee-SYOHN, seel voo PLEH",
+  "pronunciationCue": "lah-dee-SYOHN seel voo PLAY",
   "referenceAudio": {
     "file": "content/media/fr/fr.m02.cafe_roleplay.wav",
     "sha256": "ede0d89586bd7ae5abbce9eb8dea93b25843ff7375c2d93f4c2c4b76e8ddd93c",

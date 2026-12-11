@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m02.where_to_have_order",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 2,
   "position": 8,
@@ -10,7 +10,7 @@
   "objective": "Say where you’ll have your order",
   "examplePhrase": "Zum Hiertrinken, bitte.",
   "englishMeaning": "For here, please.",
-  "pronunciationCue": "tsoom HEER-tring-ken, BIH-teh",
+  "pronunciationCue": "tsoom HEER-tring-ken BIT-teh",
   "referenceAudio": {
     "file": "content/media/de/de.m02.where_to_have_order.wav",
     "sha256": "1eec17a0ac13fa06f1d24b654b3efd8f8a0e9f9debf839af406d2c8572863171",

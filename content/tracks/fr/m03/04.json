@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m03.missed_connection",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 3,
   "position": 4,
@@ -10,7 +10,7 @@
   "objective": "Explain why you missed a connection",
   "examplePhrase": "J’ai raté ma correspondance parce que mon train était en retard.",
   "englishMeaning": "I missed my connection because my train was delayed.",
-  "pronunciationCue": "zhay rah-TAY mah koh-rehs-pohn-DAHNS pahrs-kuh mohn trahn ay-teh ahn ruh-TAHR",
+  "pronunciationCue": "zhay rah-TAY mah koh-rehs-pohn-DAHNS pars kuh mohn tran ay-TAY ahn ruh-TAR",
   "referenceAudio": {
     "file": "content/media/fr/fr.m03.missed_connection.wav",
     "sha256": "df36abb67e2cf8a041abc59f2b5dcd7729a8f29a53013eb0a76f6af1cdd9fc8c",

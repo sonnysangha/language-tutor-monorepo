@@ -70,3 +70,19 @@ export function requireOwner<T extends { learnerId: Id<"learners"> }>(
   }
   return doc;
 }
+
+/**
+ * Looks a learner up by Clerk user id without `.unique()`, which would throw if
+ * an issuer change ever left two rows for one Clerk user. A live row wins over a
+ * tombstone; a tombstone is still returned so callers can refuse deleted users.
+ */
+export async function findLearnerByClerkUserId(
+  ctx: QueryCtx | MutationCtx,
+  clerkUserId: string
+): Promise<Doc<"learners"> | null> {
+  const rows = await ctx.db
+    .query("learners")
+    .withIndex("by_clerk_user_id", (q) => q.eq("clerkUserId", clerkUserId))
+    .take(5);
+  return rows.find((row) => row.deletedAt === undefined) ?? rows[0] ?? null;
+}

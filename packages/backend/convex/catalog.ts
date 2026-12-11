@@ -7,14 +7,16 @@ import {
   publishStateValidator,
   trackSlugValidator,
 } from "./schema";
-import { getOptionalLearner, requireLearner } from "./model/auth";
+import { findLearnerByClerkUserId, getOptionalLearner, requireLearner } from "./model/auth";
 import { requireLessonEntitlementCheck, tutorLessonDetails, tutorLessonValidator } from "./model/tutor";
 import {
   adjacentPublishedLessons,
   evaluateLessonAccess,
   findNextLessonForTrack,
+  findSequencePrerequisite,
   getLearnerEntitlement,
   hasActiveProEntitlement,
+  isLessonLive,
 } from "./model/access";
 
 const recommendedLessonValidator = v.union(
@@ -25,6 +27,17 @@ const recommendedLessonValidator = v.union(
     moduleNumber: v.number(),
     position: v.number(),
     requiresPro: v.boolean(),
+  })
+);
+
+const lastLessonValidator = v.union(
+  v.null(),
+  v.object({
+    lessonKey: v.string(),
+    title: v.string(),
+    moduleNumber: v.number(),
+    position: v.number(),
+    isCompleted: v.boolean(),
   })
 );
 
@@ -56,7 +69,17 @@ export const listTracks = query({
       completedCount: v.number(),
       totalPublishedCount: v.number(),
       lastLessonKey: v.union(v.string(), v.null()),
+      /** When the learner last opened or finished a lesson in this course (ms), or null. */
+      positionUpdatedAt: v.union(v.number(), v.null()),
+      lastLesson: lastLessonValidator,
+      /** First incomplete lesson in course order. */
       recommendedNextLesson: recommendedLessonValidator,
+      /**
+       * Where "Continue" should land: the saved lesson if it is unfinished and
+       * open, else the lesson after it if unfinished and open, else
+       * recommendedNextLesson.
+       */
+      resumeLesson: recommendedLessonValidator,
       modules: v.array(moduleSummaryValidator),
     })
   ),
@@ -155,6 +178,47 @@ export const listTracks = query({
         ? await findNextLessonForTrack(ctx, learner._id, track._id, isPro)
         : null;
 
+      let lastLessonSummary: {
+        lessonKey: string;
+        title: string;
+        moduleNumber: number;
+        position: number;
+        isCompleted: boolean;
+      } | null = null;
+      let resumeLesson = recommendedNextLesson;
+      if (learner && lastLesson && isLessonLive(lastLesson)) {
+        const lastModule = await ctx.db.get(lastLesson.moduleId);
+        const lastRev = lastLesson.activeRevisionId
+          ? await ctx.db.get(lastLesson.activeRevisionId)
+          : null;
+        lastLessonSummary = {
+          lessonKey: lastLesson.lessonKey,
+          title: lastRev?.title ?? lastLesson.lessonKey,
+          moduleNumber: lastModule?.moduleNumber ?? 0,
+          position: lastLesson.position,
+          isCompleted: completedSet.has(lastLesson._id),
+        };
+        const candidate = completedSet.has(lastLesson._id)
+          ? (await adjacentPublishedLessons(ctx, lastLesson)).next
+          : lastLesson;
+        if (candidate && !completedSet.has(candidate._id)) {
+          const access = await evaluateLessonAccess(ctx, learner._id, candidate);
+          if (access.allowed) {
+            const candidateModule = await ctx.db.get(candidate.moduleId);
+            const candidateRev = candidate.activeRevisionId
+              ? await ctx.db.get(candidate.activeRevisionId)
+              : null;
+            resumeLesson = {
+              lessonKey: candidate.lessonKey,
+              title: candidateRev?.title ?? candidate.lessonKey,
+              moduleNumber: candidateModule?.moduleNumber ?? 0,
+              position: candidate.position,
+              requiresPro: false,
+            };
+          }
+        }
+      }
+
       results.push({
         trackId: track._id,
         slug: track.slug,
@@ -164,7 +228,10 @@ export const listTracks = query({
         completedCount: trackCompleted,
         totalPublishedCount: trackPublished,
         lastLessonKey: lastLesson?.lessonKey ?? null,
+        positionUpdatedAt: position?.updatedAt ?? null,
+        lastLesson: lastLessonSummary,
         recommendedNextLesson,
+        resumeLesson,
         modules: moduleSummaries,
       });
     }
@@ -256,13 +323,25 @@ export const getModule = query({
       const comp = completionByLesson.get(lesson._id);
       const isLockedByPlan = lesson.accessTier === "pro" && !isPro;
 
+      // Mirrors evaluateLessonAccess: the nearest earlier published lesson in
+      // this module, or the previous module's last lesson for the first one.
       let isLockedBySequence = false;
       let prerequisiteLessonKey: string | null = null;
-      if (lesson.position > 1) {
-        const prev = publishedLessons.find(
-          (l) => l.position === lesson.position - 1
+      const prev = i > 0
+        ? publishedLessons[i - 1]
+        : (await findSequencePrerequisite(ctx, lesson))?.lesson;
+      if (prev && !comp) {
+        const prevDone = completionByLesson.has(prev._id) || (
+          learner && prev.moduleId !== mod._id
+            ? (await ctx.db
+                .query("lessonCompletions")
+                .withIndex("by_learner_and_lesson", (q) =>
+                  q.eq("learnerId", learner._id).eq("lessonId", prev._id)
+                )
+                .first()) !== null
+            : false
         );
-        if (prev && !completionByLesson.has(prev._id)) {
+        if (!prevDone) {
           isLockedBySequence = true;
           prerequisiteLessonKey = prev.lessonKey;
         }
@@ -544,6 +623,30 @@ export const publishLessonRevision = internalMutation({
       .query("lessons")
       .withIndex("by_lesson_key", (q) => q.eq("lessonKey", args.lessonKey))
       .unique();
+
+    // Keep (moduleId, position) unique: by_module_and_position lookups assume it.
+    const occupants = await ctx.db
+      .query("lessons")
+      .withIndex("by_module_and_position", (q) =>
+        q.eq("moduleId", args.moduleId).eq("position", args.position)
+      )
+      .take(5);
+    const others = occupants.filter((other) => other.lessonKey !== args.lessonKey);
+    if (others.length > 0) {
+      const canSwap =
+        lesson !== null && others.length === 1 && lesson.moduleId === args.moduleId;
+      if (!canSwap || !lesson) {
+        throw new ConvexError({
+          code: "INVALID_REQUEST",
+          message: `Position ${args.position} in this module is already used by ${others
+            .map((other) => other.lessonKey)
+            .join(", ")}. Move that lesson first.`,
+        });
+      }
+      // Reordering within a module: the displaced lesson takes this lesson's old slot.
+      await ctx.db.patch(others[0]!._id, { position: lesson.position });
+    }
+
     if (!lesson) {
       const lessonId = await ctx.db.insert("lessons", {
         lessonKey: args.lessonKey,
@@ -586,6 +689,8 @@ export const publishLessonRevision = internalMutation({
     }
 
     await ctx.db.patch(lesson._id, {
+      trackId: args.trackId,
+      moduleId: args.moduleId,
       position: args.position,
       accessTier: args.accessTier,
       publishState: args.publishState,
@@ -609,9 +714,7 @@ export const getTutorChatLesson = internalQuery({
     lesson: tutorLessonValidator,
   }),
   handler: async (ctx, { lessonKey, clerkUserId, verifiedPro }) => {
-    const learner = await ctx.db.query("learners")
-      .withIndex("by_clerk_user_id", (q) => q.eq("clerkUserId", clerkUserId))
-      .unique();
+    const learner = await findLearnerByClerkUserId(ctx, clerkUserId);
     if (!learner || learner.deletedAt !== undefined) {
       throw new ConvexError({ code: "AUTH_EXPIRED", message: "Sign in to practice with the tutor." });
     }

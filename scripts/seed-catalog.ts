@@ -35,9 +35,12 @@ function getConvexSiteUrl(): string {
 
 async function main() {
   const siteUrl = getConvexSiteUrl();
-  const secret = process.env.CONVEX_INTERNAL_SECRET;
+  // Catalog routes use their own secret, never the voice worker's CONVEX_INTERNAL_SECRET.
+  const secret = process.env.CONVEX_SEED_SECRET;
   if (!secret) {
-    throw new Error("Set CONVEX_INTERNAL_SECRET before running seed-catalog.");
+    throw new Error(
+      "Set CONVEX_SEED_SECRET (same value as the Convex deployment env var) before running seed-catalog."
+    );
   }
 
   const files = walkJsonFiles(TRACKS_DIR);

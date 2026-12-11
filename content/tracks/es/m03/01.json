@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m03.describe_problem",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 3,
   "position": 1,
@@ -10,7 +10,7 @@
   "objective": "Describe a problem and ask for help",
   "examplePhrase": "He perdido mi bolso. ¿Puede ayudarme?",
   "englishMeaning": "I lost my bag. Can you help me?",
-  "pronunciationCue": "eh pehr-DEE-doh mee BOHL-soh. PWEH-deh ah-yoo-DAHR-meh",
+  "pronunciationCue": "eh pehr-DEE-doh mee BOHL-soh PWEH-deh ah-yoo-DAR-meh",
   "referenceAudio": {
     "file": "content/media/es/es.m03.describe_problem.wav",
     "sha256": "4f7c360fee005be00ada0699cd461294b49d0b7196b47b8fc1795099a7765c52",

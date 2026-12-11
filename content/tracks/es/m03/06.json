@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m03.compare_alternatives",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 3,
   "position": 6,
@@ -10,7 +10,7 @@
   "objective": "Compare two alternatives",
   "examplePhrase": "El autobús es más barato, pero el tren es más rápido.",
   "englishMeaning": "The bus is cheaper, but the train is faster.",
-  "pronunciationCue": "ehl ow-toh-BOOS ehs mahs bah-RAH-toh, PEH-roh ehl trehn ehs mahs RAH-pee-doh",
+  "pronunciationCue": "ehl ow-toh-BOOS ehs mahs bah-RAH-toh PEH-roh ehl trehn ehs mahs RAH-pee-doh",
   "referenceAudio": {
     "file": "content/media/es/es.m03.compare_alternatives.wav",
     "sha256": "a98921421fe6efa07f46cdf03d49d321190f110e9bc8d9d904c5b168c5f4d69d",

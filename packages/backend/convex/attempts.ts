@@ -1,14 +1,48 @@
 import { ConvexError, v } from "convex/values";
 import { internal } from "./_generated/api";
-import { internalMutation, mutation, query } from "./_generated/server";
+import type { Doc } from "./_generated/dataModel";
+import { internalMutation, mutation, query, type MutationCtx } from "./_generated/server";
 import { attemptStatusValidator, completionSourceValidator } from "./schema";
 import { requireLearner, requireOwner } from "./model/auth";
 import { adjacentPublishedLessons, evaluateLessonAccess } from "./model/access";
 import { requireLessonEntitlementCheck, tutorLessonDetails, tutorLessonValidator } from "./model/tutor";
+import { chargeVoiceUsage, getVoiceSecondsUsed } from "./model/voiceUsage";
 
 const DEFAULT_MAX_SESSION_SECONDS = 180;
 const DEFAULT_DAILY_LIMIT_SECONDS = 1800;
 const ATTEMPT_SETUP_TIMEOUT_MS = 60_000;
+// createAttempt rate limits per learner (each attempt also schedules a job).
+const ATTEMPT_RATE_LIMITS = [
+  { windowMs: 60_000, max: 10 },
+  { windowMs: 60 * 60_000, max: 60 },
+] as const;
+
+/**
+ * Ends an active attempt, caps its duration at the session maximum and charges
+ * the seconds to the learner's voice usage. Every path that makes an attempt
+ * inactive goes through here so the daily quota sees all real usage.
+ */
+async function closeAttempt(
+  ctx: MutationCtx,
+  attempt: Doc<"lessonAttempts">,
+  status: "ended" | "failed" | "expired",
+  now: number,
+  extra: { providerCleanupPending?: boolean } = {}
+): Promise<number> {
+  const durationSeconds = attempt.startedAt === undefined
+    ? 0
+    : Math.min(getMaxSessionSeconds(), Math.max(0, Math.floor((now - attempt.startedAt) / 1000)));
+  await ctx.db.patch(attempt._id, {
+    status,
+    isActive: false,
+    endedAt: now,
+    durationSeconds,
+    ...(attempt.providerSessionId ? { providerCleanupPending: true } : {}),
+    ...extra,
+  });
+  await chargeVoiceUsage(ctx, attempt, durationSeconds);
+  return durationSeconds;
+}
 
 function getMaxSessionSeconds(): number {
   const raw = Number(process.env.VOICE_SESSION_MAX_SECONDS ?? "");
@@ -69,6 +103,22 @@ export const createAttempt = mutation({
     }
 
     const now = Date.now();
+    for (const limit of ATTEMPT_RATE_LIMITS) {
+      const recent = await ctx.db
+        .query("lessonAttempts")
+        .withIndex("by_learner_and_created", (q) =>
+          q.eq("learnerId", learner._id).gte("createdAt", now - limit.windowMs)
+        )
+        .take(limit.max);
+      if (recent.length >= limit.max) {
+        const oldest = recent[0]!.createdAt;
+        throw new ConvexError({
+          code: "RATE_LIMITED",
+          message: "Too many call attempts. Wait a moment and try again.",
+          retryAfterSeconds: Math.max(1, Math.ceil((oldest + limit.windowMs - now) / 1000)),
+        });
+      }
+    }
     const maxSessionSeconds = getMaxSessionSeconds();
     // Replace this learner's active attempt in the same transaction as the insert.
     const activeAttempts = await ctx.db
@@ -81,15 +131,7 @@ export const createAttempt = mutation({
       const deadline = attempt.startedAt === undefined
         ? attempt.createdAt + ATTEMPT_SETUP_TIMEOUT_MS
         : attempt.startedAt + maxSessionSeconds * 1000;
-      await ctx.db.patch(attempt._id, {
-        status: now >= deadline ? "expired" : "ended",
-        isActive: false,
-        endedAt: now,
-        durationSeconds: attempt.startedAt === undefined
-          ? 0
-          : Math.min(maxSessionSeconds, Math.max(0, Math.floor((now - attempt.startedAt) / 1000))),
-        ...(attempt.providerSessionId ? { providerCleanupPending: true } : {}),
-      });
+      await closeAttempt(ctx, attempt, now >= deadline ? "expired" : "ended", now);
     }
 
     const attemptId = await ctx.db.insert("lessonAttempts", {
@@ -181,16 +223,7 @@ export const cancelActiveAttempt = mutation({
         learner._id
       );
       if (attempt.isActive) {
-        const dur = attempt.startedAt
-          ? Math.max(0, Math.floor((now - attempt.startedAt) / 1000))
-          : 0;
-        await ctx.db.patch(attempt._id, {
-          status: "ended",
-          isActive: false,
-          durationSeconds: dur,
-          endedAt: now,
-          ...(attempt.providerSessionId ? { providerCleanupPending: true } : {}),
-        });
+        await closeAttempt(ctx, attempt, "ended", now);
       }
       return null;
     }
@@ -202,16 +235,7 @@ export const cancelActiveAttempt = mutation({
       )
       .take(10);
     for (const active of actives) {
-      const dur = active.startedAt
-        ? Math.max(0, Math.floor((now - active.startedAt) / 1000))
-        : 0;
-      await ctx.db.patch(active._id, {
-        status: "ended",
-        isActive: false,
-        durationSeconds: dur,
-        endedAt: now,
-        ...(active.providerSessionId ? { providerCleanupPending: true } : {}),
-      });
+      await closeAttempt(ctx, active, "ended", now);
     }
     return null;
   },
@@ -284,23 +308,10 @@ export const startVoiceInternal = internalMutation({
     // Daily voice quota check (rolling 24h)
     const now = Date.now();
     const dayStart = now - 24 * 60 * 60 * 1000;
-    const recentAttempts = await ctx.db
-      .query("lessonAttempts")
-      .withIndex("by_learner_and_created", (q) =>
-        q.eq("learnerId", learner._id).gte("createdAt", dayStart)
-      )
-      .take(200);
-    const usedSeconds = recentAttempts.reduce(
-      (sum, a) => sum + a.durationSeconds,
-      0
-    );
+    const usedSeconds = await getVoiceSecondsUsed(ctx, learner._id, now);
     const dailyLimit = getDailyLimitSeconds();
     if (usedSeconds >= dailyLimit) {
-      await ctx.db.patch(attempt._id, {
-        status: "failed",
-        isActive: false,
-        endedAt: now,
-      });
+      await closeAttempt(ctx, attempt, "failed", now);
       throw new ConvexError({
         code: "VOICE_QUOTA_EXCEEDED",
         message: "Daily voice practice limit reached.",
@@ -395,21 +406,9 @@ export const endAttemptInternal = internalMutation({
       : attempt.providerSessionId;
     if (!attempt.isActive) return { providerSessionId };
 
-    const now = Date.now();
-    const durationSeconds = attempt.startedAt
-      ? Math.min(
-          getMaxSessionSeconds(),
-          Math.max(0, Math.floor((now - attempt.startedAt) / 1000))
-        )
-      : 0;
-
-    await ctx.db.patch(attempt._id, {
-      status: args.finalStatus,
-      isActive: false,
-      durationSeconds,
-      endedAt: now,
-      ...(providerSessionId ? { providerCleanupPending: true } : {}),
-    });
+    await closeAttempt(ctx, attempt, args.finalStatus, Date.now(), providerSessionId
+      ? { providerCleanupPending: true }
+      : { providerCleanupPending: attempt.providerCleanupPending });
     return { providerSessionId };
   },
 });
@@ -421,17 +420,7 @@ export const expireAttempt = internalMutation({
     const attempt = await ctx.db.get(args.attemptId);
     if (!attempt || !attempt.isActive) return null;
     if (args.onlyCreated && attempt.status !== "created") return null;
-    const now = Date.now();
-    const maxSec = getMaxSessionSeconds();
-    await ctx.db.patch(attempt._id, {
-      status: "expired",
-      isActive: false,
-      durationSeconds: attempt.startedAt
-        ? Math.min(maxSec, Math.max(0, Math.floor((now - attempt.startedAt) / 1000)))
-        : 0,
-      endedAt: now,
-      ...(attempt.providerSessionId ? { providerCleanupPending: true } : {}),
-    });
+    await closeAttempt(ctx, attempt, "expired", Date.now());
     return null;
   },
 });

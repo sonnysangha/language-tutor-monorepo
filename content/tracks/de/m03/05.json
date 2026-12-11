@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m03.next_departure",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 3,
   "position": 5,
@@ -10,7 +10,7 @@
   "objective": "Ask about the next departure",
   "examplePhrase": "Wann fährt der nächste Zug?",
   "englishMeaning": "What time does the next train leave?",
-  "pronunciationCue": "vahn fairt dair NEKH-steh tsoog",
+  "pronunciationCue": "vahn fairt dair NEKH-steh tsook",
   "referenceAudio": {
     "file": "content/media/de/de.m03.next_departure.wav",
     "sha256": "65476c3e758869ecc97e7e44b2546f3280571c4f7238f28170a1799b43b996c6",

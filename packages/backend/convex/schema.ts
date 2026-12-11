@@ -166,7 +166,15 @@ export default defineSchema({
     updatedAt: v.number(),
   })
     .index("by_learner", ["learnerId"])
-    .index("by_clerk_user_id", ["clerkUserId"]),
+    .index("by_clerk_user_id", ["clerkUserId"])
+    .index("by_pro_and_verified", ["hasProLessons", "lastVerifiedAt"]),
+
+  // Seconds of voice practice per learner per started hour (rolling quota).
+  voiceUsage: defineTable({
+    learnerId: v.id("learners"),
+    hourStart: v.number(),
+    seconds: v.number(),
+  }).index("by_learner_and_hour", ["learnerId", "hourStart"]),
 
   accountDeletionRequests: defineTable({
     clerkUserId: v.string(),
@@ -177,7 +185,10 @@ export default defineSchema({
       v.literal("completed"),
       v.literal("failed")
     ),
+    learnerId: v.optional(v.id("learners")),
     requestedAt: v.number(),
+    dataPurgedAt: v.optional(v.number()),
+    clerkDeletedAt: v.optional(v.number()),
     completedAt: v.optional(v.number()),
   }).index("by_clerk_user_id", ["clerkUserId"]),
 });

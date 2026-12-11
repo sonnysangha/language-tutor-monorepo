@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m03.clarify_misunderstanding",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 3,
   "position": 3,
@@ -10,7 +10,7 @@
   "objective": "Clarify a misunderstanding",
   "examplePhrase": "Je voulais dire demain matin.",
   "englishMeaning": "I meant tomorrow morning.",
-  "pronunciationCue": "zhuh voo-leh deer duh-MAHN mah-TAHN",
+  "pronunciationCue": "zhuh voo-LAY deer duh-MAN mah-TAN",
   "referenceAudio": {
     "file": "content/media/fr/fr.m03.clarify_misunderstanding.wav",
     "sha256": "1bf90a5b93a28fef89409dee5f2550e8bf3cdb85ebe9c8b421cd1db270fc4c69",

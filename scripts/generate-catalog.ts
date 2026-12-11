@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -25,6 +25,8 @@ interface CurriculumRow {
     retryHint: string;
     rubric: string;
     feedback?: string;
+    /** Per-language override when the English meaning names language-specific details (e.g. a city). */
+    englishMeaning?: string;
   };
   de: {
     phrase: string;
@@ -34,6 +36,8 @@ interface CurriculumRow {
     retryHint: string;
     rubric: string;
     feedback?: string;
+    /** Per-language override when the English meaning names language-specific details (e.g. a city). */
+    englishMeaning?: string;
   };
   es: {
     phrase: string;
@@ -43,6 +47,8 @@ interface CurriculumRow {
     retryHint: string;
     rubric: string;
     feedback?: string;
+    /** Per-language override when the English meaning names language-specific details (e.g. a city). */
+    englishMeaning?: string;
   };
 }
 
@@ -77,7 +83,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "¡Hola!",
-      cue: "OH-lah (silent h)",
+      cue: "OH-lah",
       opener: "¡Hola!",
       variants: ["Hola", "Buenos días", "Buenas tardes"],
       retryHint: "Try saying Hola — remember the 'h' is silent.",
@@ -96,7 +102,7 @@ const ROWS: CurriculumRow[] = [
     fr: {
       phrase: "Je m’appelle Alex.",
       cue: "zhuh mah-PEL Alex",
-      opener: "Bonjour ! Je m’appelle Sally. Et toi ?",
+      opener: "Bonsoir ! Je m’appelle Sally. Et toi ?",
       variants: ["Je m'appelle", "Moi c'est", "Je suis"],
       retryHint: "Say 'Je m’appelle' followed by your name.",
       rubric:
@@ -125,12 +131,12 @@ const ROWS: CurriculumRow[] = [
     moduleNumber: 1,
     position: 3,
     slug: "ask_name",
-    title: "Ask their name",
+    title: "Ask someone’s name",
     objective: "Ask the tutor’s name",
     englishMeaning: "What is your name?",
     fr: {
       phrase: "Comment tu t’appelles ?",
-      cue: "koh-MAHN too tah-PEL",
+      cue: "koh-MAHN tü tah-PEL",
       opener: "Bonjour ! Tu veux connaître mon prénom ? Demande-moi !",
       variants: ["Comment tu t'appelles", "Comment vous appelez-vous", "Tu t'appelles comment"],
       retryHint: "Try asking: Comment tu t’appelles ?",
@@ -157,7 +163,7 @@ const ROWS: CurriculumRow[] = [
     moduleNumber: 1,
     position: 4,
     slug: "ask_how_they_are",
-    title: "Ask how they are",
+    title: "Ask how someone is",
     objective: "Ask how the tutor is",
     englishMeaning: "How are you?",
     fr: {
@@ -194,7 +200,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "I’m doing well, thank you.",
     fr: {
       phrase: "Ça va bien, merci.",
-      cue: "sah vah byahn, mehr-SEE",
+      cue: "sah vah byan mehr-SEE",
       opener: "Bonjour ! Ça va ?",
       variants: ["Ça va bien", "Très bien, merci", "Ça va, merci", "Bien, merci"],
       retryHint: "Reply with: Ça va bien, merci.",
@@ -202,7 +208,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Mir geht’s gut, danke.",
-      cue: "meer gayts goot, DAHN-keh",
+      cue: "meer gayts goot DAHN-keh",
       opener: "Hallo! Wie geht’s dir?",
       variants: ["Mir geht's gut, danke", "Mir geht es gut", "Gut, danke", "Sehr gut, danke"],
       retryHint: "Reply with: Mir geht’s gut, danke.",
@@ -210,7 +216,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "Estoy bien, gracias.",
-      cue: "ehs-TOY byehn, GRAH-syahs",
+      cue: "ehs-TOY byehn GRAH-syahs",
       opener: "¡Hola! ¿Cómo estás?",
       variants: ["Estoy bien, gracias", "Muy bien, gracias", "Bien, gracias"],
       retryHint: "Reply with: Estoy bien, gracias.",
@@ -226,7 +232,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "I’m from London.",
     fr: {
       phrase: "Je viens de Londres.",
-      cue: "zhuh vyahn duh LOHN-druh",
+      cue: "zhuh vyan duh LOHN-druh",
       opener: "Bonjour ! Tu viens d’où ?",
       variants: ["Je viens de", "Je viens du", "Je viens des", "Je suis de"],
       retryHint: "Say 'Je viens de' plus your city or country.",
@@ -234,7 +240,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Ich komme aus London.",
-      cue: "ikh KOH-meh ows LOHN-dohn",
+      cue: "ikh KOM-meh ows LON-don",
       opener: "Hallo! Woher kommst du?",
       variants: ["Ich komme aus", "Ich bin aus"],
       retryHint: "Say 'Ich komme aus' plus your city or country.",
@@ -258,7 +264,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Where are you from?",
     fr: {
       phrase: "Tu viens d’où ?",
-      cue: "too vyahn DOO",
+      cue: "tü vyan doo",
       opener: "J’adore voyager ! Demande-moi d’où je viens.",
       variants: ["Tu viens d'où", "D'où viens-tu", "Vous venez d'où"],
       retryHint: "Try asking: Tu viens d’où ?",
@@ -266,7 +272,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Woher kommst du?",
-      cue: "voh-HAIR kohmst doo",
+      cue: "voh-HAIR komst doo",
       opener: "Ich reise gern! Frag mich, woher ich komme.",
       variants: ["Woher kommst du", "Woher kommen Sie", "Wo kommst du her"],
       retryHint: "Try asking: Woher kommst du?",
@@ -290,7 +296,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "I speak English.",
     fr: {
       phrase: "Je parle anglais.",
-      cue: "zhuh pahrl ahn-GLEH",
+      cue: "zhuh parl ahn-GLAY",
       opener: "Quelles langues parles-tu ?",
       variants: ["Je parle anglais", "Je parle français", "Je parle un peu français"],
       retryHint: "Say 'Je parle' followed by a language like anglais or français.",
@@ -298,7 +304,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Ich spreche Englisch.",
-      cue: "ikh SHPREH-kheh EHNG-lish",
+      cue: "ikh SHPREH-kheh ENG-lish",
       opener: "Welche Sprachen sprichst du?",
       variants: ["Ich spreche Englisch", "Ich spreche Deutsch", "Ich spreche ein bisschen Deutsch"],
       retryHint: "Say 'Ich spreche' followed by Englisch or Deutsch.",
@@ -330,7 +336,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Tschüss!",
-      cue: "chooss",
+      cue: "chüss",
       opener: "Danke für das Gespräch! Bis bald!",
       variants: ["Tschüss", "Auf Wiedersehen", "Bis bald", "Ciao"],
       retryHint: "Try saying: Tschüss!",
@@ -338,7 +344,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "¡Hasta luego!",
-      cue: "AH-stah LWEH-goh",
+      cue: "AHS-tah LWEH-goh",
       opener: "¡Gracias por hablar conmigo! ¡Nos vemos!",
       variants: ["Hasta luego", "Adiós", "Nos vemos", "Chao"],
       retryHint: "Try saying: ¡Hasta luego!",
@@ -354,7 +360,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Hello! My name is Alex. And you?",
     fr: {
       phrase: "Bonjour ! Je m’appelle Alex. Et toi ?",
-      cue: "bohn-ZHOOR, zhuh mah-PEL Alex, eh twah",
+      cue: "bohn-ZHOOR, zhuh mah-PEL Alex, ay twah",
       opener: "Bonjour ! On ne se connaît pas encore.",
       variants: ["Bonjour, je m'appelle", "Salut, je m'appelle", "Et toi", "Comment tu t'appelles"],
       retryHint: "Combine a greeting, 'Je m’appelle ...', and a question like 'Et toi ?'.",
@@ -391,7 +397,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "A coffee, please.",
     fr: {
       phrase: "Un café, s’il vous plaît.",
-      cue: "uhn kah-FAY, seel voo PLEH",
+      cue: "uhn kah-FAY seel voo PLAY",
       opener: "Bonjour ! Qu’est-ce que je vous sers ?",
       variants: ["Un café, s'il vous plaît", "Je voudrais un café", "Un thé, s'il vous plaît"],
       retryHint: "Order politely using 's’il vous plaît'.",
@@ -399,7 +405,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Einen Kaffee, bitte.",
-      cue: "EYE-nen KAH-feh, BIH-teh",
+      cue: "EYE-nen KAH-feh BIT-teh",
       opener: "Hallo! Was darf es sein?",
       variants: ["Einen Kaffee, bitte", "Ich hätte gern einen Kaffee", "Einen Tee, bitte"],
       retryHint: "Order politely using 'bitte'.",
@@ -407,7 +413,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "Un café, por favor.",
-      cue: "oon kah-FEH, pohr fah-VOHR",
+      cue: "oon kah-FEH por fah-BOR",
       opener: "¡Hola! ¿Qué le pongo?",
       variants: ["Un café, por favor", "Quisiera un café", "Un té, por favor"],
       retryHint: "Order politely using 'por favor'.",
@@ -423,7 +429,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "How much does that cost?",
     fr: {
       phrase: "Ça coûte combien ?",
-      cue: "sah koot kohm-BYAHN",
+      cue: "sah koot kohm-BYAN",
       opener: "Voici notre croissant du jour !",
       variants: ["Ça coûte combien", "C'est combien", "Combien coûte"],
       retryHint: "Ask: Ça coûte combien ?",
@@ -431,7 +437,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Wie viel kostet das?",
-      cue: "vee feel KOHS-tet dahs",
+      cue: "vee feel KOS-tet dahs",
       opener: "Hier ist unser frisches Croissant!",
       variants: ["Wie viel kostet das", "Was kostet das"],
       retryHint: "Ask: Wie viel kostet das?",
@@ -455,7 +461,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Do you have a menu?",
     fr: {
       phrase: "Vous avez un menu ?",
-      cue: "voo zah-VAY uhn muh-NOO",
+      cue: "voo zah-VAY uhn muh-NÜ",
       opener: "Bienvenue au café ! Je peux vous aider ?",
       variants: ["Vous avez un menu", "Vous avez la carte", "Je peux voir le menu"],
       retryHint: "Ask: Vous avez un menu ? or Vous avez la carte ?",
@@ -487,7 +493,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "What do you recommend?",
     fr: {
       phrase: "Qu’est-ce que vous recommandez ?",
-      cue: "kehs-kuh voo ruh-koh-mahn-DAY",
+      cue: "kehs kuh voo ruh-koh-mahn-DAY",
       opener: "Nous avons plusieurs spécialités aujourd’hui.",
       variants: ["Qu'est-ce que vous recommandez", "Vous recommandez quoi", "Que me conseillez-vous"],
       retryHint: "Ask: Qu’est-ce que vous recommandez ?",
@@ -495,7 +501,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Was empfehlen Sie?",
-      cue: "vahs ehm-PFAY-len zee",
+      cue: "vahs emp-FAY-len zee",
       opener: "Wir haben heute viele Spezialitäten.",
       variants: ["Was empfehlen Sie", "Was können Sie empfehlen"],
       retryHint: "Ask: Was empfehlen Sie?",
@@ -519,7 +525,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Do you have a smaller size?",
     fr: {
       phrase: "Vous avez une taille plus petite ?",
-      cue: "voo zah-VAY oon tye ploo puh-TEET",
+      cue: "voo zah-VAY ün tye plü puh-TEET",
       opener: "Voici un grand café.",
       variants: ["Vous avez une taille plus petite", "En plus petit", "Une plus petite taille"],
       retryHint: "Ask: Vous avez une taille plus petite ?",
@@ -527,18 +533,18 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Haben Sie eine kleinere Größe?",
-      cue: "HAH-ben zee EYE-neh KLY-neh-reh GRUH-seh",
+      cue: "HAH-ben zee EYE-neh KLY-neh-reh GRUR-seh",
       opener: "Hier ist ein großer Kaffee.",
       variants: ["Haben Sie eine kleinere Größe", "Geht das kleiner", "Eine Nummer kleiner"],
       retryHint: "Ask: Haben Sie eine kleinere Größe?",
       rubric: "Hear the learner request a smaller or different size in German.",
     },
     es: {
-      phrase: "¿Tiene una talla más pequeña?",
-      cue: "TYEH-neh OO-nah TAH-yah mahs peh-KEH-nyah",
+      phrase: "¿Tiene un tamaño más pequeño?",
+      cue: "TYEH-neh oon tah-MAH-nyoh mahs peh-KEH-nyoh",
       opener: "Aquí tiene el tamaño grande.",
-      variants: ["Tiene una talla más pequeña", "Tiene un tamaño más pequeño", "Más pequeño, por favor"],
-      retryHint: "Ask: ¿Tiene una talla más pequeña? or ¿Tiene un tamaño más pequeño?",
+      variants: ["Tiene un tamaño más pequeño", "Más pequeño, por favor", "Tiene una talla más pequeña"],
+      retryHint: "Ask: ¿Tiene un tamaño más pequeño? (tamaño is the word for drink sizes; talla is for clothes)",
       rubric: "Hear the learner request a smaller or different size in Spanish.",
     },
   },
@@ -551,7 +557,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Is there milk in it?",
     fr: {
       phrase: "Il y a du lait dedans ?",
-      cue: "eel yah doo leh duh-DAHN",
+      cue: "eel yah dü lay duh-DAHN",
       opener: "Je peux vous préparer notre boisson maison.",
       variants: ["Il y a du lait dedans", "Est-ce qu'il y a du lait", "Ça contient du lait"],
       retryHint: "Ask: Il y a du lait dedans ?",
@@ -567,7 +573,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "¿Lleva leche?",
-      cue: "YEH-vah LEH-cheh",
+      cue: "YEH-bah LEH-cheh",
       opener: "Le preparo nuestra bebida especial de la casa.",
       variants: ["Lleva leche", "Tiene leche", "Contiene leche"],
       retryHint: "Ask: ¿Lleva leche?",
@@ -615,7 +621,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "For here, please.",
     fr: {
       phrase: "Sur place, s’il vous plaît.",
-      cue: "soor plahs, seel voo PLEH",
+      cue: "sür plahs seel voo PLAY",
       opener: "C’est sur place ou à emporter ?",
       variants: ["Sur place, s'il vous plaît", "Sur place", "À emporter, s'il vous plaît"],
       retryHint: "Answer: Sur place, s’il vous plaît.",
@@ -623,7 +629,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Zum Hiertrinken, bitte.",
-      cue: "tsoom HEER-tring-ken, BIH-teh",
+      cue: "tsoom HEER-tring-ken BIT-teh",
       opener: "Zum Hiertrinken oder zum Mitnehmen?",
       variants: ["Zum Hiertrinken, bitte", "Hier, bitte", "Zum Mitnehmen, bitte"],
       retryHint: "Answer: Zum Hiertrinken, bitte.",
@@ -631,7 +637,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "Para tomar aquí, por favor.",
-      cue: "PAH-rah toh-MAHR ah-KEE, pohr fah-VOHR",
+      cue: "PAH-rah toh-MAHR ah-KEE por fah-BOR",
       opener: "¿Es para tomar aquí o para llevar?",
       variants: ["Para tomar aquí, por favor", "Aquí, por favor", "Para llevar, por favor"],
       retryHint: "Answer: Para tomar aquí, por favor.",
@@ -647,7 +653,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Can I pay by card?",
     fr: {
       phrase: "Je peux payer par carte ?",
-      cue: "zhuh puh pay-YAY pahr kahrt",
+      cue: "zhuh puh pay-YAY par kart",
       opener: "Cela fait quatre euros cinquante.",
       variants: ["Je peux payer par carte", "Vous acceptez la carte", "Par carte, s'il vous plaît"],
       retryHint: "Ask: Je peux payer par carte ?",
@@ -663,7 +669,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "¿Puedo pagar con tarjeta?",
-      cue: "PWEH-doh pah-GAHR kohn tahr-HEH-tah",
+      cue: "PWEH-doh pah-GAR kohn tar-HEH-tah",
       opener: "Son cuatro euros con cincuenta.",
       variants: ["Puedo pagar con tarjeta", "Aceptan tarjeta", "Con tarjeta, por favor"],
       retryHint: "Ask: ¿Puedo pagar con tarjeta?",
@@ -679,7 +685,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "The bill, please.",
     fr: {
       phrase: "L’addition, s’il vous plaît.",
-      cue: "lah-dee-SYOHN, seel voo PLEH",
+      cue: "lah-dee-SYOHN seel voo PLAY",
       opener: "Bonjour ! Bienvenue au café. Que souhaitez-vous commander ?",
       variants: ["L'addition, s'il vous plaît", "Un café, s'il vous plaît", "Sur place"],
       retryHint: "Order a drink, answer the server's question, then ask: L’addition, s’il vous plaît.",
@@ -688,7 +694,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Die Rechnung, bitte.",
-      cue: "dee REKH-noong, BIH-teh",
+      cue: "dee REKH-noong, BIT-teh",
       opener: "Hallo! Willkommen im Café. Was möchten Sie bestellen?",
       variants: ["Die Rechnung, bitte", "Einen Kaffee, bitte", "Zum Hiertrinken"],
       retryHint: "Order a drink, answer the follow-up, then say: Die Rechnung, bitte.",
@@ -697,7 +703,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "La cuenta, por favor.",
-      cue: "lah KWEHN-tah, pohr fah-VOHR",
+      cue: "lah KWEHN-tah por fah-BOR",
       opener: "¡Hola! Bienvenido al café. ¿Qué desea pedir?",
       variants: ["La cuenta, por favor", "Un café, por favor", "Para tomar aquí"],
       retryHint: "Order a drink, answer the follow-up, then say: La cuenta, por favor.",
@@ -716,7 +722,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "I lost my bag. Can you help me?",
     fr: {
       phrase: "J’ai perdu mon sac. Vous pouvez m’aider ?",
-      cue: "zhay pair-DOO mohn sahk. voo poo-VAY may-DAY",
+      cue: "zhay pair-DÜ mohn sahk voo poo-VAY may-DAY",
       opener: "Bonjour, bureau d’information. Comment puis-je vous aider ?",
       variants: ["J'ai perdu mon sac", "Vous pouvez m'aider", "Pouvez-vous m'aider"],
       retryHint: "Explain the problem and ask: Vous pouvez m’aider ?",
@@ -724,7 +730,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Ich habe meine Tasche verloren. Können Sie mir helfen?",
-      cue: "ikh HAH-beh MY-neh TAH-sheh fair-LOH-ren. KUH-nen zee meer HEL-fen",
+      cue: "ikh HAH-beh MY-neh TAH-sheh fair-LOH-ren KUR-nen zee meer HEL-fen",
       opener: "Guten Tag, Reiseinformation. Wie kann ich Ihnen helfen?",
       variants: ["Ich habe meine Tasche verloren", "Können Sie mir helfen"],
       retryHint: "Explain the problem and ask: Können Sie mir helfen?",
@@ -732,7 +738,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "He perdido mi bolso. ¿Puede ayudarme?",
-      cue: "eh pehr-DEE-doh mee BOHL-soh. PWEH-deh ah-yoo-DAHR-meh",
+      cue: "eh pehr-DEE-doh mee BOHL-soh PWEH-deh ah-yoo-DAR-meh",
       opener: "Buenos días, oficina de información. ¿Cómo puedo ayudarle?",
       variants: ["He perdido mi bolso", "Perdí mi bolso", "Puede ayudarme"],
       retryHint: "Explain the problem and ask: ¿Puede ayudarme?",
@@ -748,7 +754,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Could you repeat that more slowly?",
     fr: {
       phrase: "Vous pouvez répéter plus lentement ?",
-      cue: "voo poo-VAY ray-pay-TAY ploo lahnt-MAHN",
+      cue: "voo poo-VAY ray-pay-TAY plü lahnt-MAHN",
       opener: "Le train partira voie quatorze après le changement de quai à dix-sept heures vingt.",
       variants: ["Vous pouvez répéter plus lentement", "Pouvez-vous parler plus lentement", "Répétez plus lentement"],
       retryHint: "Ask: Vous pouvez répéter plus lentement ?",
@@ -756,7 +762,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Können Sie das langsamer wiederholen?",
-      cue: "KUH-nen zee dahs LAHNG-zah-mer vee-der-HOH-len",
+      cue: "KUR-nen zee dahs LAHNG-zah-mer vee-der-HOH-len",
       opener: "Der Zug fährt heute von Gleis vierzehn nach dem Gleiswechsel um siebzehn Uhr zwanzig ab.",
       variants: ["Können Sie das langsamer wiederholen", "Könnten Sie langsamer sprechen"],
       retryHint: "Ask: Können Sie das langsamer wiederholen?",
@@ -780,7 +786,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "I meant tomorrow morning.",
     fr: {
       phrase: "Je voulais dire demain matin.",
-      cue: "zhuh voo-leh deer duh-MAHN mah-TAHN",
+      cue: "zhuh voo-LAY deer duh-MAN mah-TAN",
       opener: "D’accord, je vous réserve donc pour ce soir ?",
       variants: ["Je voulais dire demain matin", "Non, demain matin", "Je parlais de demain matin"],
       retryHint: "Clarify with: Je voulais dire demain matin.",
@@ -788,7 +794,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Ich meinte morgen früh.",
-      cue: "ikh MYN-teh MOR-gen froo",
+      cue: "ikh MINE-teh MOR-gen frü",
       opener: "In Ordnung, dann buche ich für heute Abend?",
       variants: ["Ich meinte morgen früh", "Nein, morgen früh", "Ich meinte morgen Vormittag"],
       retryHint: "Clarify with: Ich meinte morgen früh.",
@@ -796,7 +802,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "Quería decir mañana por la mañana.",
-      cue: "keh-REE-ah deh-SEER mah-NYAH-nah pohr lah mah-NYAH-nah",
+      cue: "keh-REE-ah deh-SEER mah-NYAH-nah por lah mah-NYAH-nah",
       opener: "Perfecto, ¿entonces reservo para esta noche?",
       variants: ["Quería decir mañana por la mañana", "No, mañana por la mañana"],
       retryHint: "Clarify with: Quería decir mañana por la mañana.",
@@ -812,7 +818,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "I missed my connection because my train was delayed.",
     fr: {
       phrase: "J’ai raté ma correspondance parce que mon train était en retard.",
-      cue: "zhay rah-TAY mah koh-rehs-pohn-DAHNS pahrs-kuh mohn trahn ay-teh ahn ruh-TAHR",
+      cue: "zhay rah-TAY mah koh-rehs-pohn-DAHNS pars kuh mohn tran ay-TAY ahn ruh-TAR",
       opener: "Que s’est-il passé avec votre trajet ?",
       variants: ["J'ai raté ma correspondance", "Mon train était en retard"],
       retryHint: "Explain: J’ai raté ma correspondance parce que mon train était en retard.",
@@ -820,7 +826,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Ich habe meinen Anschluss verpasst, weil mein Zug Verspätung hatte.",
-      cue: "ikh HAH-beh MY-nen AHN-shlooss fair-PAHST, vyle myn tsoog fair-SHPAY-toong HAH-teh",
+      cue: "ikh HAH-beh MY-nen AHN-shloos fair-PAHST vile mine tsook fair-SHPAY-toong HAH-teh",
       opener: "Was ist auf Ihrer Reise passiert?",
       variants: ["Ich habe meinen Anschluss verpasst", "Mein Zug hatte Verspätung"],
       retryHint: "Explain: Ich habe meinen Anschluss verpasst, weil mein Zug Verspätung hatte.",
@@ -828,7 +834,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "Perdí mi conexión porque mi tren se retrasó.",
-      cue: "pehr-DEE mee koh-nehk-SYOHN POHR-keh mee trehn seh reh-trah-SOH",
+      cue: "pehr-DEE mee koh-nehk-SYOHN POR-keh mee trehn seh reh-trah-SOH",
       opener: "¿Qué ocurrió con su viaje?",
       variants: ["Perdí mi conexión", "Mi tren se retrasó", "He perdido mi conexión"],
       retryHint: "Explain: Perdí mi conexión porque mi tren se retrasó.",
@@ -844,7 +850,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "What time does the next train leave?",
     fr: {
       phrase: "À quelle heure part le prochain train ?",
-      cue: "ah kehl uhr pahr luh proh-SHAHN trahn",
+      cue: "ah kel ur par luh proh-SHAN tran",
       opener: "Je regarde les prochains départs pour vous.",
       variants: ["À quelle heure part le prochain train", "Quand part le prochain train"],
       retryHint: "Ask: À quelle heure part le prochain train ?",
@@ -852,7 +858,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Wann fährt der nächste Zug?",
-      cue: "vahn fairt dair NEKH-steh tsoog",
+      cue: "vahn fairt dair NEKH-steh tsook",
       opener: "Ich schaue nach den nächsten Abfahrten für Sie.",
       variants: ["Wann fährt der nächste Zug", "Um wie viel Uhr fährt der nächste Zug"],
       retryHint: "Ask: Wann fährt der nächste Zug?",
@@ -876,7 +882,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "The bus is cheaper, but the train is faster.",
     fr: {
       phrase: "Le bus coûte moins cher, mais le train est plus rapide.",
-      cue: "luh boos koot mwahn shair, meh luh trahn eh ploo rah-PEED",
+      cue: "luh büs koot mwan shair may luh tran ay plü rah-PEED",
       opener: "Vous avez le choix entre le bus et le train. Qu’en pensez-vous ?",
       variants: ["Le bus coûte moins cher", "Le train est plus rapide", "Moins cher, mais plus rapide"],
       retryHint: "Compare both: Le bus coûte moins cher, mais le train est plus rapide.",
@@ -884,7 +890,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Der Bus ist günstiger, aber der Zug ist schneller.",
-      cue: "dair boos ist GOON-stee-ger, AH-ber dair tsoog ist SHNEH-ler",
+      cue: "dair boos ist GÜN-stee-ger AH-ber dair tsook ist SHNEL-ler",
       opener: "Sie können den Bus oder den Zug nehmen. Was denken Sie?",
       variants: ["Der Bus ist günstiger", "Der Zug ist schneller", "Billiger, aber schneller"],
       retryHint: "Compare both: Der Bus ist günstiger, aber der Zug ist schneller.",
@@ -892,7 +898,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "El autobús es más barato, pero el tren es más rápido.",
-      cue: "ehl ow-toh-BOOS ehs mahs bah-RAH-toh, PEH-roh ehl trehn ehs mahs RAH-pee-doh",
+      cue: "ehl ow-toh-BOOS ehs mahs bah-RAH-toh PEH-roh ehl trehn ehs mahs RAH-pee-doh",
       opener: "Tiene la opción del autobús o del tren. ¿Qué opina?",
       variants: ["El autobús es más barato", "El tren es más rápido"],
       retryHint: "Compare both: El autobús es más barato, pero el tren es más rápido.",
@@ -908,7 +914,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Is my ticket valid for the next train?",
     fr: {
       phrase: "Est-ce que mon billet est valable pour le prochain train ?",
-      cue: "ehs-kuh mohn bee-YEH eh vah-LAHB pour luh proh-SHAHN trahn",
+      cue: "ehs kuh mohn bee-YAY ay vah-LAH-bluh poor luh proh-SHAN tran",
       opener: "Le prochain train part dans trente minutes.",
       variants: ["Est-ce que mon billet est valable", "Mon billet fonctionne pour le prochain train"],
       retryHint: "Ask: Est-ce que mon billet est valable pour le prochain train ?",
@@ -916,7 +922,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Gilt meine Fahrkarte auch für den nächsten Zug?",
-      cue: "gilt MY-neh FAR-kar-teh owkh foor dayn NEKH-sten tsoog",
+      cue: "gilt MY-neh FAR-kar-teh owkh für dayn NEKH-sten tsook",
       opener: "Der nächste Zug fährt in dreißig Minuten ab.",
       variants: ["Gilt meine Fahrkarte", "Ist mein Ticket gültig"],
       retryHint: "Ask: Gilt meine Fahrkarte auch für den nächsten Zug?",
@@ -924,7 +930,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "¿Mi billete sirve para el próximo tren?",
-      cue: "mee bee-YEH-teh SEER-veh PAH-rah ehl PROHK-see-moh trehn",
+      cue: "mee bee-YEH-teh SEER-beh PAH-rah ehl PROHK-see-moh trehn",
       opener: "El próximo tren sale dentro de treinta minutos.",
       variants: ["Mi billete sirve para el próximo tren", "Es válido mi billete"],
       retryHint: "Ask: ¿Mi billete sirve para el próximo tren?",
@@ -940,7 +946,7 @@ const ROWS: CurriculumRow[] = [
     englishMeaning: "Could I change my reservation?",
     fr: {
       phrase: "Est-ce que je pourrais changer ma réservation ?",
-      cue: "ehs-kuh zhuh poo-REH shahn-ZHAY mah ray-zair-vah-SYOHN",
+      cue: "ehs kuh zhuh poo-RAY shahn-ZHAY mah ray-zair-vah-SYOHN",
       opener: "Je vois votre dossier à l’écran. Que souhaitez-vous faire ?",
       variants: ["Est-ce que je pourrais changer ma réservation", "Je voudrais modifier ma réservation"],
       retryHint: "Ask politely: Est-ce que je pourrais changer ma réservation ?",
@@ -948,7 +954,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Könnte ich meine Reservierung ändern?",
-      cue: "KUHN-teh ikh MY-neh reh-zair-VEE-roong EHN-dern",
+      cue: "KURN-teh ikh MY-neh reh-zair-VEE-roong EN-dern",
       opener: "Ich sehe Ihre Buchung auf dem Bildschirm. Was möchten Sie tun?",
       variants: ["Könnte ich meine Reservierung ändern", "Kann ich meine Buchung umbuchen"],
       retryHint: "Ask politely: Könnte ich meine Reservierung ändern?",
@@ -956,7 +962,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "¿Podría cambiar mi reserva?",
-      cue: "poh-DREE-ah kahm-BYAHR mee reh-SEHR-vah",
+      cue: "poh-DREE-ah kahm-BYAR mee reh-SEHR-bah",
       opener: "Tengo su reserva en pantalla. ¿Qué le gustaría hacer?",
       variants: ["Podría cambiar mi reserva", "Quisiera modificar mi reserva"],
       retryHint: "Ask politely: ¿Podría cambiar mi reserva?",
@@ -969,10 +975,11 @@ const ROWS: CurriculumRow[] = [
     slug: "confirm_new_plan",
     title: "Repeat the new plan back to confirm",
     objective: "Repeat the new plan back to confirm",
-    englishMeaning: "If I understood correctly, I need to transfer in Lyon / Cologne / Madrid.",
+    englishMeaning: "If I understood correctly, I need to transfer.",
     fr: {
       phrase: "Si j’ai bien compris, je dois changer à Lyon.",
-      cue: "see zhay byahn kohm-PREE, zhuh dwah shahn-ZHAY ah lee-OHN",
+      englishMeaning: "If I understood correctly, I need to transfer in Lyon.",
+      cue: "see zhay byan kohm-PREE zhuh dwah shahn-ZHAY ah lyohn",
       opener: "Votre nouveau train part à quinze heures avec une correspondance à Lyon.",
       variants: ["Si j'ai bien compris", "Je dois changer à Lyon", "Donc je change à Lyon"],
       retryHint: "Confirm with: Si j’ai bien compris, je dois changer à Lyon.",
@@ -980,7 +987,8 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Wenn ich Sie richtig verstanden habe, muss ich in Köln umsteigen.",
-      cue: "vehn ikh zee RIKH-tikh fair-SHTAHN-den HAH-beh, moos ikh in kuhln OOM-shty-gen",
+      englishMeaning: "If I understood correctly, I need to transfer in Cologne.",
+      cue: "ven ikh zee RIKH-tikh fair-SHTAHN-den HAH-beh moos ikh in kurln OOM-shty-gen",
       opener: "Ihr neuer Zug fährt um fünfzehn Uhr mit Umstieg in Köln.",
       variants: ["Wenn ich Sie richtig verstanden habe", "Ich muss in Köln umsteigen"],
       retryHint: "Confirm with: Wenn ich Sie richtig verstanden habe, muss ich in Köln umsteigen.",
@@ -988,7 +996,8 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "Si he entendido bien, tengo que hacer transbordo en Madrid.",
-      cue: "see eh ehn-tehn-DEE-doh byehn, TEHN-goh keh ah-SEHR trahns-BOHR-doh ehn mah-DREED",
+      englishMeaning: "If I understood correctly, I need to transfer in Madrid.",
+      cue: "see eh ehn-tehn-DEE-doh byehn TEHN-goh keh ah-SEHR trahns-BOR-doh ehn mah-DREED",
       opener: "Su nuevo tren sale a las quince horas con transbordo en Madrid.",
       variants: ["Si he entendido bien", "Tengo que hacer transbordo en Madrid"],
       retryHint: "Confirm with: Si he entendido bien, tengo que hacer transbordo en Madrid.",
@@ -1000,11 +1009,11 @@ const ROWS: CurriculumRow[] = [
     position: 10,
     slug: "travel_roleplay",
     title: "Complete a travel role-play",
-    objective: "Explain a missed train, handle a follow-up, confirm an alternative",
+    objective: "Explain a missed train, handle a follow-up, and confirm an alternative",
     englishMeaning: "I missed my train. Can I take the next one?",
     fr: {
       phrase: "J’ai raté mon train. Je peux prendre le suivant ?",
-      cue: "zhay rah-TAY mohn trahn. zhuh puh prahn-druh luh swee-VAHN",
+      cue: "zhay rah-TAY mohn tran zhuh puh PRAHN-druh luh swee-VAHN",
       opener: "Bonjour, guichet SNCF. En quoi puis-je vous aider ?",
       variants: ["J'ai raté mon train", "Je peux prendre le suivant", "Si j'ai bien compris"],
       retryHint:
@@ -1014,7 +1023,7 @@ const ROWS: CurriculumRow[] = [
     },
     de: {
       phrase: "Ich habe meinen Zug verpasst. Kann ich den nächsten nehmen?",
-      cue: "ikh HAH-beh MY-nen tsoog fair-PAHST. kahn ikh dayn NEKH-sten NAY-men",
+      cue: "ikh HAH-beh MY-nen tsook fair-PAHST kahn ikh dayn NEKH-sten NAY-men",
       opener: "Guten Tag, Reisezentrum. Wie kann ich Ihnen helfen?",
       variants: ["Ich habe meinen Zug verpasst", "Kann ich den nächsten nehmen", "Verstanden"],
       retryHint:
@@ -1024,7 +1033,7 @@ const ROWS: CurriculumRow[] = [
     },
     es: {
       phrase: "He perdido mi tren. ¿Puedo tomar el siguiente?",
-      cue: "eh pehr-DEE-doh mee trehn. PWEH-doh toh-MAHR ehl see-GYEHN-teh",
+      cue: "eh pehr-DEE-doh mee trehn PWEH-doh toh-MAR ehl see-GYEHN-teh",
       opener: "Buenos días, atención al viajero. ¿En qué puedo ayudarle?",
       variants: ["He perdido mi tren", "Puedo tomar el siguiente", "Si he entendido bien"],
       retryHint:
@@ -1056,6 +1065,34 @@ function synthesizeWav(phrase: string, track: TrackSlug, outPath: string): strin
   return createHash("sha256").update(buf).digest("hex");
 }
 
+const FORCE_AUDIO = process.argv.includes("--force-audio");
+
+/**
+ * Keep the revision number already in the lesson JSON. Seeding never rewrites
+ * an existing revision, so a lesson whose text changed gets a bumped number by
+ * hand (or by the seed workflow) and regenerating must not reset it to 1.
+ */
+function existingRevisionNumber(jsonPath: string): number {
+  if (!existsSync(jsonPath)) return 1;
+  try {
+    const prev = JSON.parse(readFileSync(jsonPath, "utf8")) as { revisionNumber?: number };
+    return typeof prev.revisionNumber === "number" && prev.revisionNumber >= 1 ? prev.revisionNumber : 1;
+  } catch {
+    return 1;
+  }
+}
+
+function reusableAudioSha(jsonPath: string, audioPath: string, phrase: string): string | null {
+  if (FORCE_AUDIO || !existsSync(jsonPath) || !existsSync(audioPath)) return null;
+  try {
+    const prev = JSON.parse(readFileSync(jsonPath, "utf8")) as { examplePhrase?: string };
+    if (prev.examplePhrase !== phrase) return null;
+    return createHash("sha256").update(readFileSync(audioPath)).digest("hex");
+  } catch {
+    return null;
+  }
+}
+
 function main() {
   mkdirSync(TRACKS_DIR, { recursive: true });
   mkdirSync(MEDIA_DIR, { recursive: true });
@@ -1073,13 +1110,16 @@ function main() {
 
       const relAudio = `content/media/${track}/${lessonKey}.wav`;
       const absAudio = join(ROOT, relAudio);
-      const sha256 = synthesizeWav(lang.phrase, track, absAudio);
+      const outJson = join(TRACKS_DIR, track, modStr, `${posStr}.json`);
+      // Re-synthesize only when the phrase changed (or audio is missing) so unrelated
+      // text edits don't churn every WAV checksum. Pass --force-audio to rebuild all.
+      const sha256 = reusableAudioSha(outJson, absAudio, lang.phrase) ?? synthesizeWav(lang.phrase, track, absAudio);
       const bytes = readFileSync(absAudio).length;
       manifest[lessonKey] = { file: relAudio, sha256, bytes };
 
       const record = {
         lessonKey,
-        revisionNumber: 1,
+        revisionNumber: existingRevisionNumber(outJson),
         trackSlug: track,
         moduleNumber: row.moduleNumber,
         position: row.position,
@@ -1088,7 +1128,7 @@ function main() {
         title: row.title,
         objective: row.objective,
         examplePhrase: lang.phrase,
-        englishMeaning: row.englishMeaning,
+        englishMeaning: lang.englishMeaning ?? row.englishMeaning,
         pronunciationCue: lang.cue,
         referenceAudio: {
           file: relAudio,
@@ -1104,7 +1144,6 @@ function main() {
         },
       };
 
-      const outJson = join(TRACKS_DIR, track, modStr, `${posStr}.json`);
       mkdirSync(dirname(outJson), { recursive: true });
       writeFileSync(outJson, JSON.stringify(record, null, 2) + "\n");
       total++;

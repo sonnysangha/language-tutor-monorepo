@@ -13,6 +13,11 @@ export type AccessDenial =
       prerequisiteLessonKey?: string;
     };
 
+/** A stored Pro row is trusted only this long after its last successful Clerk lookup. */
+export const PRO_VERIFICATION_TTL_MS = 24 * 60 * 60 * 1000;
+/** Renewals land shortly after the period ends; allow this much slack before relocking. */
+export const PRO_PERIOD_GRACE_MS = 3 * 24 * 60 * 60 * 1000;
+
 export function hasActiveProEntitlement(
   entitlement: Doc<"entitlements"> | null,
   now: number = Date.now()
@@ -20,8 +25,16 @@ export function hasActiveProEntitlement(
   if (!entitlement || !entitlement.hasProLessons) {
     return false;
   }
+  // The row is a cache of Clerk Billing. Once it is too old to trust, treat the
+  // learner as free until a sync (client launch, webhook or cron) re-verifies it.
+  if (now - entitlement.lastVerifiedAt > PRO_VERIFICATION_TTL_MS) {
+    return false;
+  }
   if (entitlement.status === "active" || entitlement.status === "past_due") {
-    return true;
+    return (
+      entitlement.paidThroughAt === undefined ||
+      entitlement.paidThroughAt + PRO_PERIOD_GRACE_MS > now
+    );
   }
   if (
     entitlement.status === "canceled" &&
@@ -75,29 +88,20 @@ export async function evaluateLessonAccess(
     }
   }
 
-  if (lesson.position > 1) {
-    const previousLesson = await ctx.db
-      .query("lessons")
-      .withIndex("by_module_and_position", (q) =>
-        q.eq("moduleId", lesson.moduleId).eq("position", lesson.position - 1)
-      )
-      .unique();
-
-    if (previousLesson) {
-      const priorCompletion = await ctx.db
-        .query("lessonCompletions")
-        .withIndex("by_learner_and_lesson", (q) =>
-          q.eq("learnerId", learnerId).eq("lessonId", previousLesson._id)
-        )
-        .unique();
-      if (!priorCompletion) {
-        return {
-          allowed: false,
-          code: "FORBIDDEN_SEQUENCE_LOCKED",
-          message: `Complete Lesson ${lesson.position - 1} first to unlock this lesson.`,
-          prerequisiteLessonKey: previousLesson.lessonKey,
-        };
-      }
+  const prerequisite = await findSequencePrerequisite(ctx, lesson);
+  if (prerequisite) {
+    const [ownCompletion, priorCompletion] = await Promise.all([
+      getCompletion(ctx, learnerId, lesson._id),
+      getCompletion(ctx, learnerId, prerequisite.lesson._id),
+    ]);
+    // A lesson the learner already finished stays open for review.
+    if (!ownCompletion && !priorCompletion) {
+      return {
+        allowed: false,
+        code: "FORBIDDEN_SEQUENCE_LOCKED",
+        message: sequenceLockMessage(prerequisite),
+        prerequisiteLessonKey: prerequisite.lesson.lessonKey,
+      };
     }
   }
 
@@ -238,4 +242,84 @@ export async function recordCompletionAtomic(
   }
 
   return { completion, created: true };
+}
+
+export function isLessonLive(lesson: Doc<"lessons">): boolean {
+  return lesson.publishState === "published" && lesson.activeRevisionId !== undefined;
+}
+
+async function getCompletion(
+  ctx: QueryCtx | MutationCtx,
+  learnerId: Id<"learners">,
+  lessonId: Id<"lessons">
+) {
+  return await ctx.db
+    .query("lessonCompletions")
+    .withIndex("by_learner_and_lesson", (q) =>
+      q.eq("learnerId", learnerId).eq("lessonId", lessonId)
+    )
+    .first();
+}
+
+export interface SequencePrerequisite {
+  lesson: Doc<"lessons">;
+  /** True when the prerequisite is the last lesson of an earlier module. */
+  crossModule: boolean;
+  moduleNumber: number;
+}
+
+export function sequenceLockMessage(prerequisite: SequencePrerequisite): string {
+  return prerequisite.crossModule
+    ? `Finish Module ${prerequisite.moduleNumber} first to unlock this lesson.`
+    : `Complete Lesson ${prerequisite.lesson.position} first to unlock this lesson.`;
+}
+
+/**
+ * The lesson a learner must complete before `lesson` unlocks: the nearest
+ * earlier published lesson in the same module, or, for the first published
+ * lesson of a module, the last published lesson of the nearest earlier
+ * published module. Draft and retired lessons are skipped so retiring one
+ * never strands the lessons after it.
+ */
+export async function findSequencePrerequisite(
+  ctx: QueryCtx | MutationCtx,
+  lesson: Doc<"lessons">
+): Promise<SequencePrerequisite | null> {
+  const mod = await ctx.db.get(lesson.moduleId);
+  if (!mod) return null;
+
+  const earlierInModule = await ctx.db
+    .query("lessons")
+    .withIndex("by_module_and_position", (q) =>
+      q.eq("moduleId", lesson.moduleId).lt("position", lesson.position)
+    )
+    .order("desc")
+    .take(20);
+  const sameModule = earlierInModule.find(
+    (candidate) => candidate._id !== lesson._id && isLessonLive(candidate)
+  );
+  if (sameModule) {
+    return { lesson: sameModule, crossModule: false, moduleNumber: mod.moduleNumber };
+  }
+
+  const earlierModules = await ctx.db
+    .query("modules")
+    .withIndex("by_track_and_number", (q) =>
+      q.eq("trackId", mod.trackId).lt("moduleNumber", mod.moduleNumber)
+    )
+    .order("desc")
+    .take(10);
+  for (const previousModule of earlierModules) {
+    if (previousModule.publishState !== "published") continue;
+    const lessons = await ctx.db
+      .query("lessons")
+      .withIndex("by_module_and_position", (q) => q.eq("moduleId", previousModule._id))
+      .order("desc")
+      .take(20);
+    const last = lessons.find(isLessonLive);
+    if (last) {
+      return { lesson: last, crossModule: true, moduleNumber: previousModule.moduleNumber };
+    }
+  }
+  return null;
 }

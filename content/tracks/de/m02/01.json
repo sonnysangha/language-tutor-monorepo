@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m02.order_drink",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 2,
   "position": 1,
@@ -10,7 +10,7 @@
   "objective": "Order a drink politely",
   "examplePhrase": "Einen Kaffee, bitte.",
   "englishMeaning": "A coffee, please.",
-  "pronunciationCue": "EYE-nen KAH-feh, BIH-teh",
+  "pronunciationCue": "EYE-nen KAH-feh BIT-teh",
   "referenceAudio": {
     "file": "content/media/de/de.m02.order_drink.wav",
     "sha256": "5f286de1f4eb2818d3ebdaf6ca8e24ec2276273435b8732338a4cf355cbd1ad7",

@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m03.request_change",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 3,
   "position": 8,
@@ -10,7 +10,7 @@
   "objective": "Request a change politely",
   "examplePhrase": "Est-ce que je pourrais changer ma réservation ?",
   "englishMeaning": "Could I change my reservation?",
-  "pronunciationCue": "ehs-kuh zhuh poo-REH shahn-ZHAY mah ray-zair-vah-SYOHN",
+  "pronunciationCue": "ehs kuh zhuh poo-RAY shahn-ZHAY mah ray-zair-vah-SYOHN",
   "referenceAudio": {
     "file": "content/media/fr/fr.m03.request_change.wav",
     "sha256": "27e912fc66b9a861d67a126dd9743c560b566cecd8bb8cd318e1a535e462479a",

@@ -34,6 +34,13 @@
           "microphonePermission": "Language Tutor uses your microphone for live spoken practice with the AI tutor."
         }
       ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "microphonePermission": "Language Tutor uses your microphone for live spoken practice with the AI tutor.",
+          "cameraPermission": "Language Tutor calls are audio only and do not use your camera."
+        }
+      ],
       "expo-web-browser"
     ],
     "experiments": {

@@ -5,11 +5,32 @@ import { api, internal } from "../convex/_generated/api";
 import schema from "../convex/schema";
 import { deriveEntitlementFromClerkSubscription } from "../convex/entitlementsNode";
 
-const { getUserBillingSubscription } = vi.hoisted(() => ({ getUserBillingSubscription: vi.fn() }));
+const { getUserBillingSubscription, deleteUser, getUser, getSession } = vi.hoisted(() => ({
+  getUserBillingSubscription: vi.fn(),
+  deleteUser: vi.fn(),
+  getUser: vi.fn(),
+  getSession: vi.fn(),
+}));
 vi.mock("@clerk/backend", async (importOriginal) => ({
   ...await importOriginal<typeof import("@clerk/backend")>(),
-  createClerkClient: () => ({ billing: { getUserBillingSubscription } }),
+  createClerkClient: () => ({
+    billing: { getUserBillingSubscription },
+    users: { deleteUser, getUser },
+    sessions: { getSession },
+  }),
 }));
+
+/** Ages every stored verification past the short Pro cache and clears the sync throttle. */
+async function expireVerificationCache(t: ReturnType<typeof convexTest>) {
+  await t.run(async (ctx) => {
+    for (const row of await ctx.db.query("entitlements").collect()) {
+      await ctx.db.patch(row._id, {
+        lastVerifiedAt: Math.min(row.lastVerifiedAt, Date.now() - 120_000),
+        lastSyncRequestedAt: 0,
+      });
+    }
+  });
+}
 
 const modules = (
   import.meta as unknown as {
@@ -237,11 +258,16 @@ describe("Convex Backend Invariants & Authz", () => {
       status: "active",
     });
 
-    // Pro user can open Module 2 Lesson 1 immediately
+    // Module 2 Lesson 1 waits for the end of Module 1 (cross-module prerequisite)
     const m2l1 = await asAlice.query(api.catalog.getLesson, {
       lessonKey: "fr.m02.order_drink",
     });
-    expect(m2l1.access).toBe("granted");
+    expect(m2l1).toMatchObject({
+      access: "denied",
+      code: "FORBIDDEN_SEQUENCE_LOCKED",
+      prerequisiteLessonKey: "fr.m01.say_name",
+      message: "Finish Module 1 first to unlock this lesson.",
+    });
 
     // Pro user CANNOT open Beginner Lesson 2 before completing Beginner Lesson 1
     const seqLocked = await asAlice.query(api.catalog.getLesson, {
@@ -261,11 +287,18 @@ describe("Convex Backend Invariants & Authz", () => {
       lessonKey: "fr.m01.say_name",
     });
     expect(unlocked.access).toBe("granted");
+    const m2Module = await asAlice.query(api.catalog.getModule, { trackSlug: "fr", moduleNumber: 2 });
+    expect(m2Module?.lessons[0]).toMatchObject({
+      isLockedBySequence: true,
+      prerequisiteLessonKey: "fr.m01.say_name",
+    });
 
     // Lapsing subscription relocks Pro lessons while keeping prior completions visible
     await asAlice.mutation(api.progress.completeLessonManually, {
       lessonKey: "fr.m01.say_name",
     });
+    await expect(asAlice.query(api.catalog.getLesson, { lessonKey: "fr.m02.order_drink" }))
+      .resolves.toMatchObject({ access: "granted" });
     await t.mutation(internal.entitlements.upsertFromClerk, {
       learnerId: ensured.learnerId,
       clerkUserId: "user_alice",
@@ -570,8 +603,12 @@ describe("Convex Backend Invariants & Authz", () => {
       const paid = await learner.mutation(api.attempts.createAttempt, {
         lessonKey: "fr.m01.say_name", idempotencyKey: "paid",
       });
+      // A Pro verification from the last minute is reused without calling Clerk.
+      const callsBefore = getUserBillingSubscription.mock.calls.length;
+      await expireVerificationCache(t);
       getUserBillingSubscription.mockRejectedValueOnce(new Error("Billing API temporarily unavailable"));
       expect((await post(startPath, { attemptId: paid.attemptId })).status).toBe(503);
+      expect(getUserBillingSubscription.mock.calls.length).toBe(callsBefore + 1);
       await expect(learner.query(api.entitlements.getMyEntitlement, {}))
         .resolves.toMatchObject({ hasProLessons: true, status: "active" });
 
@@ -584,6 +621,7 @@ describe("Convex Backend Invariants & Authz", () => {
         lessonKey: "fr.m01.say_name", idempotencyKey: "replacement",
       });
       getUserBillingSubscription.mockResolvedValue({ subscriptionItems: [] });
+      await expireVerificationCache(t);
       const denied = await post(startPath, { attemptId: replacement.attemptId, hasClerkProFeature: true });
       expect(denied.status).toBe(403);
       expect(await denied.json()).toMatchObject({ code: "FORBIDDEN_PRO_REQUIRED" });
@@ -623,6 +661,7 @@ describe("Convex Backend Invariants & Authz", () => {
       expect(await pro.json()).toMatchObject({ code: "FORBIDDEN_PRO_REQUIRED" });
 
       getUserBillingSubscription.mockResolvedValue({ subscriptionItems: [{ status: "active", plan: { slug: "pro" } }] });
+      await expireVerificationCache(t);
       const locked = await requestLesson("fr.m01.say_name");
       expect(locked.status).toBe(403);
       expect(await locked.json()).toMatchObject({ code: "FORBIDDEN_SEQUENCE_LOCKED" });
@@ -699,5 +738,248 @@ describe("Convex Backend Invariants & Authz", () => {
         now
       ).hasProLessons
     ).toBe(false);
+  });
+});
+
+describe("Audit fixes", () => {
+  const alice = { subject: "user_alice", tokenIdentifier: "clerk|user_alice" };
+
+  it("charges real voice seconds to a quota that junk attempts cannot hide, and rate-limits createAttempt", async () => {
+    vi.stubEnv("VOICE_DAILY_LIMIT_SECONDS", "100");
+    try {
+      const t = convexTest(schema, modules);
+      await seedMinimalCatalog(t);
+      const learner = t.withIdentity(alice);
+      const { learnerId } = await learner.mutation(api.learners.ensureCurrent, {});
+      const call = await learner.mutation(api.attempts.createAttempt, { lessonKey: "fr.m01.hello", idempotencyKey: "real" });
+      await t.mutation(internal.attempts.startVoiceInternal, { attemptId: call.attemptId, clerkUserId: "user_alice" });
+      await t.run((ctx) => ctx.db.patch(call.attemptId, { startedAt: Date.now() - 150_000 }));
+      await t.mutation(internal.attempts.endAttemptInternal, { attemptId: call.attemptId, finalStatus: "ended" });
+
+      // Pad the window with 300 older zero-length rows (the old check read only the oldest 200).
+      const revisionId = (await t.run((ctx) => ctx.db.get(call.attemptId)))!.lessonRevisionId;
+      const lessonId = (await t.run((ctx) => ctx.db.get(call.attemptId)))!.lessonId;
+      await t.run(async (ctx) => {
+        for (let i = 0; i < 300; i++) {
+          await ctx.db.insert("lessonAttempts", {
+            learnerId, lessonId, lessonRevisionId: revisionId, idempotencyKey: `junk-${i}`,
+            status: "expired", isActive: false, durationSeconds: 0, createdAt: Date.now() - 3_600_000 - i,
+          });
+        }
+      });
+      const next = await learner.mutation(api.attempts.createAttempt, { lessonKey: "fr.m01.hello", idempotencyKey: "next" });
+      await expect(t.mutation(internal.attempts.startVoiceInternal, { attemptId: next.attemptId, clerkUserId: "user_alice" }))
+        .rejects.toSatisfy((error: unknown) => {
+          expectConvexErrorCode(error, "VOICE_QUOTA_EXCEEDED");
+          return true;
+        });
+
+      for (let i = 0; i < 8; i++) {
+        await learner.mutation(api.attempts.createAttempt, { lessonKey: "fr.m01.hello", idempotencyKey: `burst-${i}` });
+      }
+      await expect(learner.mutation(api.attempts.createAttempt, { lessonKey: "fr.m01.hello", idempotencyKey: "burst-x" }))
+        .rejects.toSatisfy((error: unknown) => {
+          expectConvexErrorCode(error, "RATE_LIMITED");
+          return true;
+        });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("stops trusting stale or lapsed Pro rows", async () => {
+    const t = convexTest(schema, modules);
+    await seedMinimalCatalog(t);
+    const learner = t.withIdentity(alice);
+    const { learnerId } = await learner.mutation(api.learners.ensureCurrent, {});
+    const pro = { learnerId, clerkUserId: "user_alice", planSlug: "pro", hasProLessons: true, status: "active" as const };
+    await t.mutation(internal.entitlements.upsertFromClerk, { ...pro, verifiedAt: Date.now() - 25 * 3_600_000 });
+    await expect(learner.query(api.entitlements.getMyEntitlement, {})).resolves.toMatchObject({ hasProLessons: false });
+    await t.mutation(internal.entitlements.upsertFromClerk, { ...pro, paidThroughAt: Date.now() - 4 * 86_400_000 });
+    await expect(learner.query(api.entitlements.getMyEntitlement, {})).resolves.toMatchObject({ hasProLessons: false });
+    await t.mutation(internal.entitlements.upsertFromClerk, { ...pro, paidThroughAt: Date.now() + 86_400_000 });
+    await expect(learner.query(api.entitlements.getMyEntitlement, {})).resolves.toMatchObject({ hasProLessons: true });
+  });
+
+  it("throttles forced entitlement syncs, including failed lookups", async () => {
+    vi.stubEnv("CLERK_SECRET_KEY", "test-key");
+    getUserBillingSubscription.mockReset();
+    try {
+      const t = convexTest(schema, modules);
+      await seedMinimalCatalog(t);
+      const learner = t.withIdentity(alice);
+      await learner.mutation(api.learners.ensureCurrent, {});
+      getUserBillingSubscription.mockRejectedValue(new Error("429"));
+      await expect(learner.action(api.entitlementsNode.syncMyEntitlement, { force: true })).rejects.toBeInstanceOf(ConvexError);
+      await expect(learner.action(api.entitlementsNode.syncMyEntitlement, { force: true }))
+        .resolves.toMatchObject({ throttled: true });
+      expect(getUserBillingSubscription).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("requires server-verified recent auth, tombstones, purges in batches and keeps the tombstone if Clerk fails", async () => {
+    vi.stubEnv("CLERK_SECRET_KEY", "test-key");
+    vi.useFakeTimers();
+    deleteUser.mockReset();
+    getUser.mockReset();
+    getSession.mockReset();
+    try {
+      const t = convexTest(schema, modules);
+      await seedMinimalCatalog(t);
+      const learner = t.withIdentity(alice);
+      const { learnerId } = await learner.mutation(api.learners.ensureCurrent, {});
+      await learner.mutation(api.progress.completeLessonManually, { lessonKey: "fr.m01.hello" });
+      const revision = await t.run(async (ctx) => {
+        const a = await ctx.db.query("lessons").withIndex("by_lesson_key", (q) => q.eq("lessonKey", "fr.m01.hello")).unique();
+        return a!;
+      });
+      await t.run(async (ctx) => {
+        for (let i = 0; i < 450; i++) {
+          await ctx.db.insert("lessonAttempts", {
+            learnerId, lessonId: revision._id, lessonRevisionId: revision.activeRevisionId!, idempotencyKey: `old-${i}`,
+            status: "ended", isActive: false, durationSeconds: 0, createdAt: i,
+          });
+        }
+      });
+
+      // The client timestamp is ignored: an old sign-in is rejected.
+      getUser.mockResolvedValue({ lastSignInAt: Date.now() - 60 * 60_000 });
+      await expect(learner.action(api.learnersNode.requestAccountDeletion, { confirm: true, authenticatedAtMs: Date.now() }))
+        .rejects.toSatisfy((error: unknown) => {
+          expectConvexErrorCode(error, "RECENT_AUTH_REQUIRED");
+          return true;
+        });
+
+      getUser.mockResolvedValue({ lastSignInAt: Date.now() - 60_000 });
+      deleteUser.mockRejectedValueOnce(Object.assign(new Error("Clerk down"), { status: 500 }));
+      await expect(learner.action(api.learnersNode.requestAccountDeletion, { confirm: true }))
+        .rejects.toBeInstanceOf(ConvexError);
+      await t.finishAllScheduledFunctions(vi.runAllTimers);
+
+      const afterFailure = await t.run(async (ctx) => ({
+        learner: await ctx.db.get(learnerId),
+        attempts: (await ctx.db.query("lessonAttempts").collect()).length,
+        completions: (await ctx.db.query("lessonCompletions").collect()).length,
+      }));
+      expect(afterFailure.learner?.deletedAt).toBeDefined();
+      expect(afterFailure.attempts).toBe(0);
+      expect(afterFailure.completions).toBe(0);
+      await expect(learner.mutation(api.learners.ensureCurrent, {})).rejects.toSatisfy((error: unknown) => {
+        expectConvexErrorCode(error, "AUTH_EXPIRED");
+        return true;
+      });
+
+      // Retrying finishes the Clerk step and removes the tombstone.
+      deleteUser.mockResolvedValueOnce({});
+      await expect(learner.action(api.learnersNode.requestAccountDeletion, { confirm: true }))
+        .resolves.toMatchObject({ deleted: true });
+      const final = await t.run(async (ctx) => ({
+        learner: await ctx.db.get(learnerId),
+        requests: await ctx.db.query("accountDeletionRequests").collect(),
+      }));
+      expect(final.learner).toBeNull();
+      expect(final.requests.at(-1)?.status).toBe("completed");
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("skips retired lessons in the sequence lock and keeps module positions unique", async () => {
+    const t = convexTest(schema, modules);
+    await seedMinimalCatalog(t);
+    const learner = t.withIdentity(alice);
+    const { learnerId } = await learner.mutation(api.learners.ensureCurrent, {});
+    await t.mutation(internal.entitlements.upsertFromClerk, {
+      learnerId, clerkUserId: "user_alice", planSlug: "pro", hasProLessons: true, status: "active",
+    });
+    const base = await t.run(async (ctx) => {
+      const lesson = (await ctx.db.query("lessons").withIndex("by_lesson_key", (q) => q.eq("lessonKey", "fr.m01.say_name")).unique())!;
+      const rev = (await ctx.db.get(lesson.activeRevisionId!))!;
+      return { lesson, rev };
+    });
+    const publish = (lessonKey: string, position: number, publishState: "published" | "retired" = "published") =>
+      t.mutation(internal.catalog.publishLessonRevision, {
+        trackId: base.lesson.trackId, moduleId: base.lesson.moduleId, lessonKey, position,
+        accessTier: "pro", publishState, revisionNumber: 1, title: lessonKey, objective: "o",
+        examplePhrase: "p", englishMeaning: "m", referenceAudioStorageId: base.rev.referenceAudioStorageId,
+        referenceAudioSha256: "d".repeat(64), tutorOpener: "o", acceptableVariants: [], retryHint: "r", completionRubric: "c",
+      });
+    await publish("fr.m01.third", 3);
+    await learner.mutation(api.progress.completeLessonManually, { lessonKey: "fr.m01.hello" });
+    await publish("fr.m01.say_name", 2, "retired");
+    await expect(learner.query(api.catalog.getLesson, { lessonKey: "fr.m01.third" }))
+      .resolves.toMatchObject({ access: "granted" });
+
+    await expect(publish("fr.m01.intruder", 3)).rejects.toBeInstanceOf(ConvexError);
+    await publish("fr.m01.third", 2, "published");
+    const positions = await t.run(async (ctx) =>
+      (await ctx.db.query("lessons").withIndex("by_module_and_position", (q) => q.eq("moduleId", base.lesson.moduleId)).collect())
+        .map((l) => [l.lessonKey, l.position]));
+    expect(positions).toEqual([["fr.m01.hello", 1], ["fr.m01.third", 2], ["fr.m01.say_name", 3]]);
+  });
+
+  it("returns resume data so Continue picks the most recent course and saved lesson", async () => {
+    const t = convexTest(schema, modules);
+    await seedMinimalCatalog(t);
+    const learner = t.withIdentity(alice);
+    const { learnerId } = await learner.mutation(api.learners.ensureCurrent, {});
+    await t.mutation(internal.entitlements.upsertFromClerk, {
+      learnerId, clerkUserId: "user_alice", planSlug: "pro", hasProLessons: true, status: "active",
+    });
+    await learner.mutation(api.progress.saveTrackPosition, { trackSlug: "fr", lessonKey: "fr.m01.hello" });
+    await learner.mutation(api.progress.completeLessonManually, { lessonKey: "fr.m01.hello" });
+    await learner.mutation(api.progress.saveTrackPosition, { trackSlug: "de", lessonKey: "de.m01.hello" });
+    const tracks = await learner.query(api.catalog.listTracks, {});
+    const fr = tracks.find((track) => track.slug === "fr")!;
+    const de = tracks.find((track) => track.slug === "de")!;
+    expect(de.positionUpdatedAt).toBeGreaterThanOrEqual(fr.positionUpdatedAt!);
+    expect(fr.lastLesson).toMatchObject({ lessonKey: "fr.m01.hello", isCompleted: true, moduleNumber: 1, position: 1 });
+    expect(fr.resumeLesson).toMatchObject({ lessonKey: "fr.m01.say_name", requiresPro: false });
+    expect(de.resumeLesson).toMatchObject({ lessonKey: "de.m01.hello" });
+  });
+
+  it("adopts the existing learner after an issuer change instead of duplicating it", async () => {
+    const t = convexTest(schema, modules);
+    const first = await t.withIdentity(alice).mutation(api.learners.ensureCurrent, {});
+    const second = await t.withIdentity({ subject: "user_alice", tokenIdentifier: "https://new-issuer|user_alice" })
+      .mutation(api.learners.ensureCurrent, {});
+    expect(second.learnerId).toBe(first.learnerId);
+  });
+
+  it("keeps catalog routes on their own secret and verifies Clerk billing webhooks", async () => {
+    vi.stubEnv("CONVEX_INTERNAL_SECRET", "worker-secret");
+    vi.stubEnv("CONVEX_SEED_SECRET", "seed-secret");
+    const webhookKey = btoa("webhook-key-bytes-0123456789");
+    vi.stubEnv("CLERK_WEBHOOK_SIGNING_SECRET", `whsec_${webhookKey}`);
+    try {
+      const t = convexTest(schema, modules);
+      const upload = (secret: string) => t.fetch("/internal/catalog/seed-upload-url", {
+        method: "POST", headers: { Authorization: `Bearer ${secret}` },
+      });
+      expect((await upload("worker-secret")).status).toBe(401);
+      expect((await upload("seed-secret")).status).toBe(200);
+
+      const body = JSON.stringify({ type: "user.updated", data: {} });
+      const id = "msg_1";
+      const timestamp = String(Math.floor(Date.now() / 1000));
+      const key = await crypto.subtle.importKey(
+        "raw", Uint8Array.from(atob(webhookKey), (c) => c.charCodeAt(0)),
+        { name: "HMAC", hash: "SHA-256" }, false, ["sign"],
+      );
+      const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${id}.${timestamp}.${body}`)));
+      const signature = btoa(String.fromCharCode(...mac));
+      const send = (sig: string) => t.fetch("/webhooks/clerk-billing", {
+        method: "POST",
+        headers: { "svix-id": id, "svix-timestamp": timestamp, "svix-signature": `v1,${sig}` },
+        body,
+      });
+      expect((await send("bad")).status).toBe(400);
+      expect((await send(signature)).status).toBe(204);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

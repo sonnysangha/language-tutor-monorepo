@@ -1,4 +1,4 @@
-import type { TrackSlug } from "./lesson.js";
+import type { TrackSlug } from "./lesson-meta.js";
 
 export type PhraseRegister = "core" | "casual" | "polite" | "follow-up";
 
@@ -39,6 +39,12 @@ export interface LessonSkillBlueprint {
   moduleNumber: 1 | 2 | 3;
   estimatedMinutes: number;
   levelLabel: string;
+  /**
+   * Who the tutor plays, as it reads after "I'm Sally, " in the chat opening
+   * (e.g. "the station agent"). When omitted the opening infers it from the
+   * roleplay brief and setting.
+   */
+  tutorRole?: string;
   roleplayBrief: string;
   practiceSteps: string[];
   twistPrompt: string;
@@ -53,6 +59,7 @@ export interface LessonStudyGuide {
   estimatedMinutes: number;
   levelLabel: string;
   setting: string;
+  tutorRole?: string;
   roleplayBrief: string;
   twistPrompt: string;
   practiceSteps: string[];

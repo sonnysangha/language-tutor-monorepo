@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m02.ask_recommendation",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 2,
   "position": 4,
@@ -10,7 +10,7 @@
   "objective": "Ask for a recommendation",
   "examplePhrase": "Was empfehlen Sie?",
   "englishMeaning": "What do you recommend?",
-  "pronunciationCue": "vahs ehm-PFAY-len zee",
+  "pronunciationCue": "vahs emp-FAY-len zee",
   "referenceAudio": {
     "file": "content/media/de/de.m02.ask_recommendation.wav",
     "sha256": "049200b66f3716ebc08a1f748e9265ef655c8c2f7034de0152985b8da7597bed",

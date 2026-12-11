@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m02.ask_recommendation",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 2,
   "position": 4,
@@ -10,7 +10,7 @@
   "objective": "Ask for a recommendation",
   "examplePhrase": "Qu’est-ce que vous recommandez ?",
   "englishMeaning": "What do you recommend?",
-  "pronunciationCue": "kehs-kuh voo ruh-koh-mahn-DAY",
+  "pronunciationCue": "kehs kuh voo ruh-koh-mahn-DAY",
   "referenceAudio": {
     "file": "content/media/fr/fr.m02.ask_recommendation.wav",
     "sha256": "88c7057310848c9cc79e07555f6a9a52090ed77138f4bc25e280caae86002b85",

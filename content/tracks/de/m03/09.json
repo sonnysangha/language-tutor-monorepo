@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m03.confirm_new_plan",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 3,
   "position": 9,
@@ -9,8 +9,8 @@
   "title": "Repeat the new plan back to confirm",
   "objective": "Repeat the new plan back to confirm",
   "examplePhrase": "Wenn ich Sie richtig verstanden habe, muss ich in Köln umsteigen.",
-  "englishMeaning": "If I understood correctly, I need to transfer in Lyon / Cologne / Madrid.",
-  "pronunciationCue": "vehn ikh zee RIKH-tikh fair-SHTAHN-den HAH-beh, moos ikh in kuhln OOM-shty-gen",
+  "englishMeaning": "If I understood correctly, I need to transfer in Cologne.",
+  "pronunciationCue": "ven ikh zee RIKH-tikh fair-SHTAHN-den HAH-beh moos ikh in kurln OOM-shty-gen",
   "referenceAudio": {
     "file": "content/media/de/de.m03.confirm_new_plan.wav",
     "sha256": "f8ee387748700ef6349b8b6fbf6ea98327d10a7443d659bbf1cedb6eff24eb6f",

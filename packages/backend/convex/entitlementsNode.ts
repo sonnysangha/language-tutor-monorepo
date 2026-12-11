@@ -7,6 +7,14 @@ import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { action, internalAction, type ActionCtx } from "./_generated/server";
 import { entitlementStatusValidator } from "./schema";
+import {
+  FORCED_SYNC_MIN_INTERVAL_MS,
+  SYNC_THROTTLE_MS,
+  VERIFIED_PRO_CACHE_MS,
+} from "./entitlements";
+
+const STALE_PRO_REFRESH_AGE_MS = 12 * 60 * 60 * 1000;
+const STALE_PRO_REFRESH_BATCH = 50;
 
 type EntitlementStatus =
   | "free"
@@ -147,7 +155,11 @@ export const syncMyEntitlement = action({
       });
     }
 
-    if (syncCtx.throttled && !args.force) {
+    const reservation = await ctx.runMutation(internal.entitlements.reserveSyncInternal, {
+      learnerId: syncCtx.learnerId,
+      minIntervalMs: args.force ? FORCED_SYNC_MIN_INTERVAL_MS : SYNC_THROTTLE_MS,
+    });
+    if (!reservation.reserved) {
       return {
         planSlug: syncCtx.planSlug,
         hasProLessons: syncCtx.hasProLessons,
@@ -168,11 +180,63 @@ export const verifyLessonEntitlement = internalAction({
   args: { clerkUserId: v.string() },
   returns: v.boolean(),
   handler: async (ctx, { clerkUserId }): Promise<boolean> => {
-    const learnerId = await ctx.runQuery(internal.entitlements.getLearnerByClerkId, { clerkUserId });
-    if (!learnerId) {
+    const cached = await ctx.runQuery(internal.entitlements.getVerificationCacheInternal, { clerkUserId });
+    if (!cached) {
       throw new ConvexError({ code: "AUTH_EXPIRED", message: "Sign in required to verify access." });
     }
-    const verified = await verifyClerkEntitlement(ctx, learnerId, clerkUserId);
+    // Reuse a fresh positive verification instead of calling Clerk on every chat turn.
+    if (cached.hasProLessons && Date.now() - cached.lastVerifiedAt < VERIFIED_PRO_CACHE_MS) {
+      return true;
+    }
+    const reservation = await ctx.runMutation(internal.entitlements.reserveSyncInternal, {
+      learnerId: cached.learnerId,
+      minIntervalMs: FORCED_SYNC_MIN_INTERVAL_MS,
+    });
+    if (!reservation.reserved) {
+      return reservation.hasProLessons;
+    }
+    const verified = await verifyClerkEntitlement(ctx, cached.learnerId, clerkUserId);
     return verified.hasProLessons;
+  },
+});
+
+/** Re-verifies one Clerk user (scheduled by the Clerk Billing webhook). */
+export const refreshEntitlementForClerkUser = internalAction({
+  args: { clerkUserId: v.string() },
+  returns: v.null(),
+  handler: async (ctx, { clerkUserId }) => {
+    const learnerId = await ctx.runQuery(internal.entitlements.getLearnerByClerkId, { clerkUserId });
+    if (!learnerId) return null;
+    await ctx.runMutation(internal.entitlements.reserveSyncInternal, { learnerId, minIntervalMs: 0 });
+    await verifyClerkEntitlement(ctx, learnerId, clerkUserId);
+    return null;
+  },
+});
+
+/** Cron: re-verifies Pro rows before their verification TTL runs out. */
+export const refreshStaleProEntitlements = internalAction({
+  args: {},
+  returns: v.object({ checked: v.number(), failed: v.number() }),
+  handler: async (ctx): Promise<{ checked: number; failed: number }> => {
+    const stale: Array<{ learnerId: Id<"learners">; clerkUserId: string }> = await ctx.runQuery(internal.entitlements.listStaleProEntitlementsInternal, {
+      verifiedBefore: Date.now() - STALE_PRO_REFRESH_AGE_MS,
+      limit: STALE_PRO_REFRESH_BATCH,
+    });
+    let failed = 0;
+    for (const row of stale) {
+      try {
+        await ctx.runMutation(internal.entitlements.reserveSyncInternal, {
+          learnerId: row.learnerId,
+          minIntervalMs: 0,
+        });
+        await verifyClerkEntitlement(ctx, row.learnerId, row.clerkUserId);
+      } catch {
+        failed += 1;
+      }
+    }
+    if (stale.length === STALE_PRO_REFRESH_BATCH && failed < stale.length) {
+      await ctx.scheduler.runAfter(1_000, internal.entitlementsNode.refreshStaleProEntitlements, {});
+    }
+    return { checked: stale.length, failed };
   },
 });

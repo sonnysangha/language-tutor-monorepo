@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m02.pay_by_card",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 2,
   "position": 9,
@@ -10,7 +10,7 @@
   "objective": "Ask to pay by card",
   "examplePhrase": "¿Puedo pagar con tarjeta?",
   "englishMeaning": "Can I pay by card?",
-  "pronunciationCue": "PWEH-doh pah-GAHR kohn tahr-HEH-tah",
+  "pronunciationCue": "PWEH-doh pah-GAR kohn tar-HEH-tah",
   "referenceAudio": {
     "file": "content/media/es/es.m02.pay_by_card.wav",
     "sha256": "0ec9239f114980719f2002b1cee8db00bea754e3d57f08bf18573a073224140e",

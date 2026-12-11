@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m03.check_ticket_validity",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 3,
   "position": 7,
@@ -10,7 +10,7 @@
   "objective": "Ask whether your ticket is valid",
   "examplePhrase": "Gilt meine Fahrkarte auch für den nächsten Zug?",
   "englishMeaning": "Is my ticket valid for the next train?",
-  "pronunciationCue": "gilt MY-neh FAR-kar-teh owkh foor dayn NEKH-sten tsoog",
+  "pronunciationCue": "gilt MY-neh FAR-kar-teh owkh für dayn NEKH-sten tsook",
   "referenceAudio": {
     "file": "content/media/de/de.m03.check_ticket_validity.wav",
     "sha256": "d7d200e08f8c4cf95c52342447d4452b1c2d972099172aa830e87a92ed0f8dea",

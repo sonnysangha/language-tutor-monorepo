@@ -1,4 +1,4 @@
-import type { TrackSlug } from "./lesson.js";
+import type { TrackSlug } from "./lesson-meta.js";
 import type {
   LessonQuickStarter,
   LessonSkillBlueprint,
@@ -16,9 +16,13 @@ export const ALL_LESSON_BLUEPRINTS: readonly LessonSkillBlueprint[] = [
   ...MODULE_3_GUIDES,
 ];
 
-const BLUEPRINT_BY_SKILL = new Map<string, LessonSkillBlueprint>(
-  ALL_LESSON_BLUEPRINTS.map((bp) => [bp.skillKey, bp])
-);
+// Built on first lookup so importing this module does no work up front.
+let blueprintBySkill: Map<string, LessonSkillBlueprint> | null = null;
+
+function blueprintFor(skillKey: string): LessonSkillBlueprint | undefined {
+  blueprintBySkill ??= new Map(ALL_LESSON_BLUEPRINTS.map((bp) => [bp.skillKey, bp]));
+  return blueprintBySkill.get(skillKey);
+}
 
 function parseLessonKey(lessonKey: string): { trackSlug: TrackSlug; skillKey: string } | null {
   const dot = lessonKey.indexOf(".");
@@ -51,7 +55,7 @@ export function buildLessonQuickStarters(
 export function getLessonGuide(lessonKey: string): LessonStudyGuide | null {
   const parsed = parseLessonKey(lessonKey);
   if (!parsed) return null;
-  const blueprint = BLUEPRINT_BY_SKILL.get(parsed.skillKey);
+  const blueprint = blueprintFor(parsed.skillKey);
   if (!blueprint) return null;
   const localeContent = blueprint.locales[parsed.trackSlug];
   const corePhrase = localeContent.keyPhrases[0]?.phrase ?? "";
@@ -63,6 +67,7 @@ export function getLessonGuide(lessonKey: string): LessonStudyGuide | null {
     estimatedMinutes: blueprint.estimatedMinutes,
     levelLabel: blueprint.levelLabel,
     setting: localeContent.setting,
+    ...(blueprint.tutorRole ? { tutorRole: blueprint.tutorRole } : {}),
     roleplayBrief: blueprint.roleplayBrief,
     twistPrompt: blueprint.twistPrompt,
     practiceSteps: blueprint.practiceSteps,
@@ -77,5 +82,5 @@ export function getLessonGuide(lessonKey: string): LessonStudyGuide | null {
 }
 
 export function getLessonSkillBlueprint(skillKey: string): LessonSkillBlueprint | null {
-  return BLUEPRINT_BY_SKILL.get(skillKey) ?? null;
+  return blueprintFor(skillKey) ?? null;
 }

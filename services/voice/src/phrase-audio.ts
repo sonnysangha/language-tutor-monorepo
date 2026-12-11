@@ -39,26 +39,55 @@ export async function generateTutorPhrase(
   return new Uint8Array(audio);
 }
 
-export function createTutorAudioResolver(cache: TutorAudioCache, key: string) {
+export class TutorAudioTimeoutError extends Error {
+  constructor() {
+    super("The tutor phrase is still being prepared. Please try again.");
+    this.name = "TutorAudioTimeoutError";
+  }
+}
+
+/** Rejects when `deadline` passes first, so one stalled call cannot overrun the resolver's budget. */
+export async function beforeDeadline<T>(work: Promise<T>, deadline: number): Promise<T> {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) {
+    work.catch(() => {});
+    throw new TutorAudioTimeoutError();
+  }
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    return await Promise.race([
+      work,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new TutorAudioTimeoutError()), remaining);
+        timer.unref?.();
+      }),
+    ]);
+  } finally {
+    if (timer) clearTimeout(timer);
+    work.catch(() => {});
+  }
+}
+
+export function createTutorAudioResolver(cache: TutorAudioCache, key: string, budgetMs = 23_000) {
   return async (lessonKey: string, caller: AuthenticatedCaller): Promise<string> => {
     const lease = randomUUID();
-    const deadline = Date.now() + 23_000;
+    const deadline = Date.now() + budgetMs;
     do {
-      const claim = await cache.claimTutorAudio({ lessonKey, ...caller, lease });
+      const claim = await beforeDeadline(cache.claimTutorAudio({ lessonKey, ...caller, lease }), deadline);
       if (claim.status === "ready") return claim.url;
       if (claim.status === "generate") {
         try {
           if (!key) throw new Error("Phrase audio is unavailable.");
-          const audio = await generateTutorPhrase(key, claim.phrase, claim.locale);
-          const url = await cache.finishTutorAudio(claim.revisionId, lease, audio);
+          const audio = await beforeDeadline(generateTutorPhrase(key, claim.phrase, claim.locale), deadline);
+          const url = await beforeDeadline(cache.finishTutorAudio(claim.revisionId, lease, audio), deadline);
           if (url) return url;
         } catch (error) {
           await cache.finishTutorAudio(claim.revisionId, lease).catch(() => {});
           throw error;
         }
       }
-      await delay(500);
+      await delay(Math.max(0, Math.min(500, deadline - Date.now())));
     } while (Date.now() < deadline);
-    throw new Error("The tutor phrase is still being prepared. Please try again.");
+    throw new TutorAudioTimeoutError();
   };
 }

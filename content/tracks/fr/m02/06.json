@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m02.check_ingredient",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 2,
   "position": 6,
@@ -10,7 +10,7 @@
   "objective": "Check an ingredient",
   "examplePhrase": "Il y a du lait dedans ?",
   "englishMeaning": "Is there milk in it?",
-  "pronunciationCue": "eel yah doo leh duh-DAHN",
+  "pronunciationCue": "eel yah dü lay duh-DAHN",
   "referenceAudio": {
     "file": "content/media/fr/fr.m02.check_ingredient.wav",
     "sha256": "2444b81f7cea522f44d2a0d1641b0d192c2f155b6905ed6eb3cd3fdc04a7d774",

@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m02.cafe_roleplay",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 2,
   "position": 10,
@@ -10,7 +10,7 @@
   "objective": "Order, answer a follow-up, and ask for the bill",
   "examplePhrase": "Die Rechnung, bitte.",
   "englishMeaning": "The bill, please.",
-  "pronunciationCue": "dee REKH-noong, BIH-teh",
+  "pronunciationCue": "dee REKH-noong, BIT-teh",
   "referenceAudio": {
     "file": "content/media/de/de.m02.cafe_roleplay.wav",
     "sha256": "1474ddd24f9c3c94ba8b36414e22487d56084c5a63425d87ca91dbb8b5300777",

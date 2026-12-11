@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m03.repeat_slowly",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 3,
   "position": 2,
@@ -10,7 +10,7 @@
   "objective": "Ask someone to repeat more slowly",
   "examplePhrase": "Können Sie das langsamer wiederholen?",
   "englishMeaning": "Could you repeat that more slowly?",
-  "pronunciationCue": "KUH-nen zee dahs LAHNG-zah-mer vee-der-HOH-len",
+  "pronunciationCue": "KUR-nen zee dahs LAHNG-zah-mer vee-der-HOH-len",
   "referenceAudio": {
     "file": "content/media/de/de.m03.repeat_slowly.wav",
     "sha256": "46c94e415c23e9951e4ad2f1332521e464764a3b3cbeb05ed062b11f2cb40292",

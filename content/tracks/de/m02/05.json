@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m02.ask_different_size",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 2,
   "position": 5,
@@ -10,7 +10,7 @@
   "objective": "Ask for a different size",
   "examplePhrase": "Haben Sie eine kleinere Größe?",
   "englishMeaning": "Do you have a smaller size?",
-  "pronunciationCue": "HAH-ben zee EYE-neh KLY-neh-reh GRUH-seh",
+  "pronunciationCue": "HAH-ben zee EYE-neh KLY-neh-reh GRUR-seh",
   "referenceAudio": {
     "file": "content/media/de/de.m02.ask_different_size.wav",
     "sha256": "bc90cbb8fc3bdf5a856f85020a0037575c87fc34da1b7e644e3fac509357c200",

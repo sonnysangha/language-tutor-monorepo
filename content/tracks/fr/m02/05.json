@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m02.ask_different_size",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 2,
   "position": 5,
@@ -10,7 +10,7 @@
   "objective": "Ask for a different size",
   "examplePhrase": "Vous avez une taille plus petite ?",
   "englishMeaning": "Do you have a smaller size?",
-  "pronunciationCue": "voo zah-VAY oon tye ploo puh-TEET",
+  "pronunciationCue": "voo zah-VAY ün tye plü puh-TEET",
   "referenceAudio": {
     "file": "content/media/fr/fr.m02.ask_different_size.wav",
     "sha256": "f80059a2f4cd567703af4e73daff2e0ecf9ae2356acc3cddf863a3a77fe10dc1",

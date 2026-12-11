@@ -200,7 +200,7 @@ export const recordCompletionFromTutor = internalMutation({
     }
 
     const learner = await ctx.db.get(attempt.learnerId);
-    if (!learner || learner.clerkUserId !== args.clerkUserId) {
+    if (!learner || learner.deletedAt !== undefined || learner.clerkUserId !== args.clerkUserId) {
       throw new ConvexError({
         code: "FORBIDDEN_PRO_REQUIRED",
         message: "Attempt does not belong to this learner.",

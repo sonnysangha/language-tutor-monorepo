@@ -5,7 +5,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.describe_problem",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
     roleplayBrief:
       "You realize you left your bag on the platform or train and walk up to the station information desk. Explain calmly what happened, ask for help, and answer where you last saw it.",
     practiceSteps: [
@@ -20,10 +20,10 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "The SNCF information desk at Gare de Lyon, Paris",
         keyPhrases: [
-          { phrase: "J’ai perdu mon sac. Vous pouvez m’aider ?", meaning: "I lost my bag. Can you help me?", pronunciation: "zhay pair-DOO mohn sahk voo poo-VAY may-DAY", register: "core", note: "Clear past-tense report plus polite request." },
-          { phrase: "Je crois que je l’ai laissé dans le train.", meaning: "I think I left it on the train.", pronunciation: "zhuh krwah kuh zhuh lay leh-SAY dahn luh trahn", register: "follow-up", note: "Adds crucial location context." },
+          { phrase: "J’ai perdu mon sac. Vous pouvez m’aider ?", meaning: "I lost my bag. Can you help me?", pronunciation: "zhay pair-DÜ mohn sahk voo poo-VAY may-DAY", register: "core", note: "Clear past-tense report plus polite request." },
+          { phrase: "Je crois que je l’ai laissé dans le train.", meaning: "I think I left it on the train.", pronunciation: "zhuh krwah kuh zhuh lay leh-SAY dahn luh tran", register: "follow-up", note: "Adds crucial location context." },
           { phrase: "C’est un sac à dos noir.", meaning: "It's a black backpack.", pronunciation: "seh tuhn sahk ah doh nwahr", register: "follow-up", note: "Helps staff identify your item." },
-          { phrase: "Où est le bureau des objets trouvés ?", meaning: "Where is the lost-and-found office?", pronunciation: "oo ay luh boo-ROH day zohb-ZHAY troo-VAY", register: "polite", note: "Essential travel survival phrase." },
+          { phrase: "Où est le bureau des objets trouvés ?", meaning: "Where is the lost-and-found office?", pronunciation: "oo ay luh bü-ROH day zohb-ZHAY troo-VAY", register: "polite", note: "Essential travel survival phrase." },
         ],
         languageNote: {
           title: "Passé composé for completed events: 'J’ai perdu'",
@@ -44,7 +44,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
           { phrase: "Ich habe meine Tasche verloren. Können Sie mir helfen?", meaning: "I lost my bag. Can you help me?", pronunciation: "ikh HAH-beh MY-neh TAH-sheh fair-LOH-ren KUR-nen zee meer HEL-fen", register: "core", note: "Notice verloren sits at the very end of the clause!" },
           { phrase: "Ich glaube, ich habe sie im Zug vergessen.", meaning: "I think I left it on the train.", pronunciation: "ikh GLOW-beh ikh HAH-beh zee im tsook fair-GES-sen", register: "follow-up", note: "Explains where it happened." },
           { phrase: "Es ist ein schwarzer Rucksack.", meaning: "It's a black backpack.", pronunciation: "ehs ist ine SHVAR-tser ROOK-zahk", register: "follow-up", note: "Clear physical description." },
-          { phrase: "Wo ist das Fundbüro?", meaning: "Where is the lost-and-found?", pronunciation: "voh ist dahs FOONT-boo-roh", register: "polite", note: "Great compound word: Fund (find) + Büro (office)." },
+          { phrase: "Wo ist das Fundbüro?", meaning: "Where is the lost-and-found?", pronunciation: "voh ist dahs FOONT-bü-roh", register: "polite", note: "Great compound word: Fund (find) + Büro (office)." },
         ],
         languageNote: {
           title: "German sentence bracket: 'habe … verloren'",
@@ -64,7 +64,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
         keyPhrases: [
           { phrase: "He perdido mi bolso. ¿Puede ayudarme?", meaning: "I lost my bag. Can you help me?", pronunciation: "eh pehr-DEE-doh mee BOHL-soh PWEH-deh ah-yoo-DAR-meh", register: "core", note: "He perdido is the go-to in Spain for something that just happened." },
           { phrase: "Creo que lo dejé en el tren.", meaning: "I think I left it on the train.", pronunciation: "KREH-oh keh loh deh-HEH ehn ehl trehn", register: "follow-up", note: "Gives the clerk actionable info." },
-          { phrase: "Es una mochila negra.", meaning: "It's a black backpack.", pronunciation: "ehs OO-nah moh-CHEE-lah NEH-grah", register: "follow-up", note: "Describes the item." },
+          { phrase: "Es un bolso negro.", meaning: "It's a black bag.", pronunciation: "ehs oon BOHL-soh NEH-groh", register: "follow-up", note: "Describes the item." },
           { phrase: "¿Dónde está la oficina de objetos perdidos?", meaning: "Where is the lost-and-found office?", pronunciation: "DOHN-deh ehs-TAH lah oh-fee-SEE-nah deh ohb-HEH-tohs pehr-DEE-dohs", register: "polite", note: "Essential station vocabulary." },
         ],
         languageNote: {
@@ -77,7 +77,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
           { speaker: "tutor", text: "Buenos días, ¿en qué puedo ayudarle?", translation: "Good morning, how can I help you?" },
           { speaker: "learner", text: "Buenos días, he perdido mi bolso. ¿Puede ayudarme?", translation: "Good morning, I lost my bag. Can you help me?" },
           { speaker: "tutor", text: "Por supuesto. ¿Dónde lo vio por última vez?", translation: "Of course. Where did you last see it?" },
-          { speaker: "learner", text: "Creo que lo dejé en el andén 3. Es una mochila negra.", translation: "I think I left it on platform 3. It's a black backpack." },
+          { speaker: "learner", text: "Creo que lo dejé en el andén 3. Es un bolso negro.", translation: "I think I left it on platform 3. It's a black bag." },
         ],
       },
     },
@@ -86,14 +86,14 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.repeat_slowly",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
     roleplayBrief:
-      "A station agent gives you quick directions with a platform number and transfer time. Ask them politely to repeat more slowly, then repeat back the key detail to confirm you understood.",
+      "A station agent gives you quick directions with a platform number and transfer time. Politely ask the agent to repeat more slowly, then repeat back the key detail to confirm you understood.",
     practiceSteps: [
       "Politely ask the agent to repeat more slowly",
       "Listen carefully to the slower explanation",
       "Check one specific detail (like the platform number or time)",
-      "Confirm you understood and thank them",
+      "Confirm you understood and say thanks",
     ],
     twistPrompt:
       "Start with a brisk two-part instruction (platform + departure time), slow down clearly when asked, and check if they caught the platform number.",
@@ -101,10 +101,10 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "A crowded ticket window in Marseille",
         keyPhrases: [
-          { phrase: "Vous pouvez répéter plus lentement ?", meaning: "Could you repeat that more slowly?", pronunciation: "voo poo-VAY ray-pay-TAY ploo lahnt-MAHN", register: "core", note: "Polite, practical lifesaver for real conversations." },
-          { phrase: "Pardon, je n’ai pas bien compris.", meaning: "Sorry, I didn't quite catch that.", pronunciation: "par-DOHN zhuh nay pah byahn kohm-PREE", register: "polite", note: "Softens the request smoothly." },
-          { phrase: "C’est bien le quai 7 ?", meaning: "Is it definitely platform 7?", pronunciation: "seh byahn luh kay set", register: "follow-up", note: "Double-checks a key detail." },
-          { phrase: "Ah oui, c’est clair maintenant, merci !", meaning: "Oh yes, it's clear now, thanks!", pronunciation: "ah wee seh klair mahnt-NAHN mehr-SEE", register: "follow-up", note: "Confirms comprehension." },
+          { phrase: "Vous pouvez répéter plus lentement ?", meaning: "Could you repeat that more slowly?", pronunciation: "voo poo-VAY ray-pay-TAY plü lahnt-MAHN", register: "core", note: "Polite, practical lifesaver for real conversations." },
+          { phrase: "Pardon, je n’ai pas bien compris.", meaning: "Sorry, I didn't quite catch that.", pronunciation: "par-DOHN zhuh nay pah byan kohm-PREE", register: "polite", note: "Softens the request smoothly." },
+          { phrase: "C’est bien le quai 7 ?", meaning: "Is it definitely platform 7?", pronunciation: "seh byan luh kay set", register: "follow-up", note: "Double-checks a key detail." },
+          { phrase: "Ah oui, c’est clair maintenant, merci !", meaning: "Oh yes, it's clear now, thanks!", pronunciation: "ah wee seh klair mant-NAHN mehr-SEE", register: "follow-up", note: "Confirms comprehension." },
         ],
         languageNote: {
           title: "Turning adjectives into adverbs: 'lent' → 'lentement'",
@@ -122,7 +122,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "An info counter at Frankfurt Hauptbahnhof",
         keyPhrases: [
-          { phrase: "Könnten Sie das langsamer wiederholen?", meaning: "Could you repeat that more slowly?", pronunciation: "KURN-ten zee dahs LAHNG-zah-mer vee-der-HOH-len", register: "core", note: "Könnten Sie ('Could you') is extra polite." },
+          { phrase: "Können Sie das langsamer wiederholen?", meaning: "Could you repeat that more slowly?", pronunciation: "KUR-nen zee dahs LAHNG-zah-mer vee-der-HOH-len", register: "core", note: "Polite and clear; Könnten Sie…? ('Could you…?') is even softer." },
           { phrase: "Entschuldigung, ich habe das nicht ganz verstanden.", meaning: "Sorry, I didn't quite understand that.", pronunciation: "ent-SHOOL-dee-goong ikh HAH-beh dahs nikht gahnts fair-SHTAHN-den", register: "polite", note: "Honest, natural opener." },
           { phrase: "Also Gleis 9, richtig?", meaning: "So platform 9, right?", pronunciation: "AHL-zoh glice noyn RIKH-tikh", register: "follow-up", note: "Verifies the exact detail." },
           { phrase: "Alles klar, jetzt habe ich es verstanden!", meaning: "All clear, now I got it!", pronunciation: "AH-les klahr yetst HAH-beh ikh ehs fair-SHTAHN-den", register: "follow-up", note: "Closes cleanly." },
@@ -167,9 +167,9 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.clarify_misunderstanding",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
     roleplayBrief:
-      "The ticket clerk accidentally looks up a train for tonight instead of tomorrow morning. Politely clear up the misunderstanding, confirm the new option they find, and check the time.",
+      "The ticket clerk accidentally looks up a train for tonight instead of tomorrow morning. Politely clear up the misunderstanding, confirm the new option the clerk finds, and check the time.",
     practiceSteps: [
       "Politely signal the misunderstanding",
       "State clearly what you actually meant (e.g., tomorrow morning)",
@@ -182,10 +182,10 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "A train booking counter in Lyon",
         keyPhrases: [
-          { phrase: "Je voulais dire demain matin.", meaning: "I meant tomorrow morning.", pronunciation: "zhuh voo-LAY deer duh-MAHN mah-TAHN", register: "core", note: "Literally 'I wanted to say…' — the exact French idiom for 'I meant'." },
+          { phrase: "Je voulais dire demain matin.", meaning: "I meant tomorrow morning.", pronunciation: "zhuh voo-LAY deer duh-MAN mah-TAN", register: "core", note: "Literally 'I wanted to say…' — the exact French idiom for 'I meant'." },
           { phrase: "Pardon, je me suis mal exprimé.", meaning: "Sorry, I expressed myself poorly.", pronunciation: "par-DOHN zhuh muh swee mahl ehk-spree-MAY", register: "polite", note: "Super polite way to correct someone without blaming them." },
-          { phrase: "Pas ce soir, demain matin.", meaning: "Not tonight, tomorrow morning.", pronunciation: "pah suh swahr duh-MAHN mah-TAHN", register: "casual", note: "Contrasts the two options cleanly." },
-          { phrase: "Oui, 8h30 me convient très bien.", meaning: "Yes, 8:30 suits me very well.", pronunciation: "wee weet ur trahnt muh kohn-VYAHN tray byahn", register: "follow-up", note: "Polished way to accept a time." },
+          { phrase: "Pas ce soir, demain matin.", meaning: "Not tonight, tomorrow morning.", pronunciation: "pah suh swahr duh-MAN mah-TAN", register: "casual", note: "Contrasts the two options cleanly." },
+          { phrase: "Oui, 8h30 me convient très bien.", meaning: "Yes, 8:30 suits me very well.", pronunciation: "wee weet ur trahnt muh kohn-VYAN tray byan", register: "follow-up", note: "Polished way to accept a time." },
         ],
         languageNote: {
           title: "The idiom 'Je voulais dire' = 'I meant'",
@@ -203,9 +203,9 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "A travel counter in Cologne",
         keyPhrases: [
-          { phrase: "Ich meinte morgen früh.", meaning: "I meant tomorrow morning.", pronunciation: "ikh MINE-teh MOR-gen froo", register: "core", note: "Simple past of meinen — crisp and exact." },
+          { phrase: "Ich meinte morgen früh.", meaning: "I meant tomorrow morning.", pronunciation: "ikh MINE-teh MOR-gen frü", register: "core", note: "Simple past of meinen — crisp and exact." },
           { phrase: "Entschuldigung, das war ein Missverständnis.", meaning: "Sorry, that was a misunderstanding.", pronunciation: "ent-SHOOL-dee-goong dahs vahr ine MISS-fair-shtehnt-nis", register: "polite", note: "Polite B1 phrasing." },
-          { phrase: "Nicht heute Abend, sondern morgen früh.", meaning: "Not tonight, but rather tomorrow morning.", pronunciation: "nikht HOY-teh AH-bent ZON-dern MOR-gen froo", register: "follow-up", note: "Uses sondern after nicht for clean contrast!" },
+          { phrase: "Nicht heute Abend, sondern morgen früh.", meaning: "Not tonight, but rather tomorrow morning.", pronunciation: "nikht HOY-teh AH-bent ZON-dern MOR-gen frü", register: "follow-up", note: "Uses sondern after nicht for clean contrast!" },
           { phrase: "Ja, 8 Uhr 30 passt super!", meaning: "Yes, 8:30 works great!", pronunciation: "yah ahkht oor DRY-sikh pahst ZOO-per", register: "follow-up", note: "Confirms the new plan." },
         ],
         languageNote: {
@@ -248,7 +248,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.missed_connection",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
     roleplayBrief:
       "Your incoming train was delayed and you missed your connecting train. Explain clearly what happened and why, then discuss a new route with the station agent.",
     practiceSteps: [
@@ -263,9 +263,9 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "The transfer desk at Lyon Part-Dieu station",
         keyPhrases: [
-          { phrase: "J’ai raté ma correspondance parce que mon train était en retard.", meaning: "I missed my connection because my train was delayed.", pronunciation: "zhay rah-TAY mah koh-rehs-pohn-DAHNS pars kuh mohn trahn ay-TAY ahn ruh-TAR", register: "core", note: "Combines passé composé (action) + imparfait (background cause)." },
+          { phrase: "J’ai raté ma correspondance parce que mon train était en retard.", meaning: "I missed my connection because my train was delayed.", pronunciation: "zhay rah-TAY mah koh-rehs-pohn-DAHNS pars kuh mohn tran ay-TAY ahn ruh-TAR", register: "core", note: "Combines passé composé (action) + imparfait (background cause)." },
           { phrase: "Je dois arriver avant 18 heures.", meaning: "I need to arrive before 6 PM.", pronunciation: "zhuh dwah zah-ree-VAY ah-VAHN deez-weet ur", register: "follow-up", note: "States a practical timing constraint." },
-          { phrase: "Il y a un autre train bientôt ?", meaning: "Is there another train soon?", pronunciation: "eel yah uhn OH-truh trahn byahn-TOH", register: "follow-up", note: "Moves the conversation toward a solution." },
+          { phrase: "Il y a un autre train bientôt ?", meaning: "Is there another train soon?", pronunciation: "eel yah uhn OH-truh tran byan-TOH", register: "follow-up", note: "Moves the conversation toward a solution." },
           { phrase: "Merci pour votre aide !", meaning: "Thank you for your help!", pronunciation: "mehr-SEE poor voh-truh ed", register: "polite", note: "Warm appreciation." },
         ],
         languageNote: {
@@ -287,7 +287,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
           { phrase: "Ich habe meinen Anschluss verpasst, weil mein Zug Verspätung hatte.", meaning: "I missed my connection because my train was delayed.", pronunciation: "ikh HAH-beh MY-nen AHN-shloos fair-PAHST vile mine tsook fair-SHPAY-toong HAH-teh", register: "core", note: "Notice weil sends the verb 'hatte' to the end!" },
           { phrase: "Ich muss vor 18 Uhr ankommen.", meaning: "I have to arrive before 6 PM.", pronunciation: "ikh moos for ahkht-tsayn oor AHN-kom-men", register: "follow-up", note: "States your schedule constraint clearly." },
           { phrase: "Welche Alternative gibt es?", meaning: "What alternative is there?", pronunciation: "VEL-kheh ahl-ter-nah-TEE-veh gipt ehs", register: "follow-up", note: "Asks for the next option." },
-          { phrase: "Vielen Dank für Ihre Hilfe!", meaning: "Many thanks for your help!", pronunciation: "FEE-len dahnk foor EE-reh HIL-feh", register: "polite", note: "Polite closing." },
+          { phrase: "Vielen Dank für Ihre Hilfe!", meaning: "Many thanks for your help!", pronunciation: "FEE-len dahnk für EE-reh HIL-feh", register: "polite", note: "Polite closing." },
         ],
         languageNote: {
           title: "'Weil' kicks the verb to the end!",
@@ -303,7 +303,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
         ],
       },
       es: {
-        setting: "Customer service at Zaragoza-Delicias station",
+        setting: "The customer service desk at Zaragoza-Delicias station",
         keyPhrases: [
           { phrase: "Perdí mi conexión porque mi tren se retrasó.", meaning: "I missed my connection because my train was delayed.", pronunciation: "pehr-DEE mee koh-nehk-SYOHN POR-keh mee trehn seh reh-trah-SOH", register: "core", note: "Clear cause-and-effect in the past tense." },
           { phrase: "Necesito llegar antes de las seis.", meaning: "I need to arrive before six.", pronunciation: "neh-seh-SEE-toh yeh-GAR AHN-tehs deh lahs says", register: "follow-up", note: "Communicates your deadline." },
@@ -329,7 +329,8 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.next_departure",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
+    tutorRole: "the station agent",
     roleplayBrief:
       "You're standing in the main concourse looking for the next train to your destination. Ask what time the next departure leaves, ask which platform it uses, and check how long the ride takes.",
     practiceSteps: [
@@ -344,10 +345,10 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "The departures hall at Gare Montparnasse",
         keyPhrases: [
-          { phrase: "À quelle heure part le prochain train ?", meaning: "What time does the next train leave?", pronunciation: "ah kel ur par luh proh-SHAHN trahn", register: "core", note: "Crystal-clear question for any train or bus." },
+          { phrase: "À quelle heure part le prochain train ?", meaning: "What time does the next train leave?", pronunciation: "ah kel ur par luh proh-SHAN tran", register: "core", note: "Crystal-clear question for any train or bus." },
           { phrase: "De quel quai part-il ?", meaning: "Which platform does it leave from?", pronunciation: "duh kel kay par-TEEL", register: "follow-up", note: "Essential practical follow-up." },
-          { phrase: "C’est un train direct ?", meaning: "Is it a direct train?", pronunciation: "seh tuhn trahn dee-REKT", register: "follow-up", note: "Checks if you'll need to transfer." },
-          { phrase: "Le trajet dure combien de temps ?", meaning: "How long does the trip take?", pronunciation: "luh trah-ZHAY door kohm-BYAHN duh tahn", register: "follow-up", note: "Helps you plan your arrival." },
+          { phrase: "C’est un train direct ?", meaning: "Is it a direct train?", pronunciation: "seh tuhn tran dee-REKT", register: "follow-up", note: "Checks if you'll need to transfer." },
+          { phrase: "Le trajet dure combien de temps ?", meaning: "How long does the trip take?", pronunciation: "luh trah-ZHAY dür kohm-BYAN duh tahn", register: "follow-up", note: "Helps you plan your arrival." },
         ],
         languageNote: {
           title: "24-hour clock on French timetables",
@@ -365,7 +366,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "The main concourse at Munich Hauptbahnhof",
         keyPhrases: [
-          { phrase: "Wann fährt der nächste Zug ab?", meaning: "When does the next train depart?", pronunciation: "vahn fairt dair NEKH-steh tsook ahp", register: "core", note: "Separable verb abfahren splits: fährt … ab!" },
+          { phrase: "Wann fährt der nächste Zug?", meaning: "What time does the next train leave?", pronunciation: "vahn fairt dair NEKH-steh tsook", register: "core", note: "Fahren alone works; add ab at the end (Wann fährt der nächste Zug ab?) for 'depart' — abfahren splits: fährt … ab!" },
           { phrase: "Von welchem Gleis fährt er ab?", meaning: "From which platform does it depart?", pronunciation: "fon VEL-khem glice fairt air ahp", register: "follow-up", note: "Asks for the platform." },
           { phrase: "Ist das eine Direktverbindung?", meaning: "Is that a direct connection?", pronunciation: "ist dahs EYE-neh dee-REKT-fair-bin-doong", register: "follow-up", note: "Classic German compound noun!" },
           { phrase: "Wie lange dauert die Fahrt?", meaning: "How long does the journey take?", pronunciation: "vee LAHNG-eh DOW-ert dee fahrt", register: "follow-up", note: "Checks total travel time." },
@@ -410,7 +411,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.compare_alternatives",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
     roleplayBrief:
       "The station agent offers two ways to reach your destination — a cheaper bus or a faster train. Compare the pros and cons out loud, weigh what matters most to you today, and choose one.",
     practiceSteps: [
@@ -425,9 +426,9 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "A regional transport counter in Bordeaux",
         keyPhrases: [
-          { phrase: "Le bus coûte moins cher, mais le train est plus rapide.", meaning: "The bus is cheaper, but the train is faster.", pronunciation: "luh boos koot mwahn shair may luh trahn ay ploo rah-PEED", register: "core", note: "Classic B1 comparison using moins… / plus… and mais." },
-          { phrase: "Le train est plus confortable aussi.", meaning: "The train is more comfortable too.", pronunciation: "luh trahn ay ploo kohn-for-TAH-bluh oh-SEE", register: "follow-up", note: "Adds a second reason for your choice." },
-          { phrase: "Comme je suis pressé(e), je choisis le train.", meaning: "Since I'm in a hurry, I'll choose the train.", pronunciation: "kohm zhuh swee preh-SAY zhuh shwah-ZEE luh trahn", register: "follow-up", note: "Uses comme at the start of a sentence to mean 'since'." },
+          { phrase: "Le bus coûte moins cher, mais le train est plus rapide.", meaning: "The bus is cheaper, but the train is faster.", pronunciation: "luh büs koot mwan shair may luh tran ay plü rah-PEED", register: "core", note: "Classic B1 comparison using moins… / plus… and mais." },
+          { phrase: "Le train est plus confortable aussi.", meaning: "The train is more comfortable too.", pronunciation: "luh tran ay plü kohn-for-TAH-bluh oh-SEE", register: "follow-up", note: "Adds a second reason for your choice." },
+          { phrase: "Comme je suis pressé(e), je choisis le train.", meaning: "Since I'm in a hurry, I'll choose the train.", pronunciation: "kohm zhuh swee preh-SAY zhuh shwah-ZEE luh tran", register: "follow-up", note: "Uses comme at the start of a sentence to mean 'since'." },
           { phrase: "Ça vaut le coup.", meaning: "It's worth it.", pronunciation: "sah voh luh koo", register: "casual", note: "Super natural French idiom for weighing value!" },
         ],
         languageNote: {
@@ -446,10 +447,10 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "A travel agency counter in Hamburg",
         keyPhrases: [
-          { phrase: "Der Bus ist günstiger, aber der Zug ist schneller.", meaning: "The bus is cheaper, but the train is faster.", pronunciation: "dair boos ist GOON-stee-ger AH-ber dair tsook ist SHNEL-ler", register: "core", note: "Natural B1 comparison using -er + aber." },
+          { phrase: "Der Bus ist günstiger, aber der Zug ist schneller.", meaning: "The bus is cheaper, but the train is faster.", pronunciation: "dair boos ist GÜN-stee-ger AH-ber dair tsook ist SHNEL-ler", register: "core", note: "Natural B1 comparison using -er + aber." },
           { phrase: "Der Zug ist auch bequemer.", meaning: "The train is more comfortable too.", pronunciation: "dair tsook ist owkh beh-KVAY-mer", register: "follow-up", note: "Adds a practical reason." },
           { phrase: "Weil ich es eilig habe, nehme ich den Zug.", meaning: "Because I'm in a hurry, I'll take the train.", pronunciation: "vile ikh ehs EYE-likh HAH-beh NAY-meh ikh dayn tsook", register: "follow-up", note: "Notice verb-verb right across the comma!" },
-          { phrase: "Das lohnt sich für mich.", meaning: "That's worth it for me.", pronunciation: "dahs lohnt zikh foor mikh", register: "casual", note: "Idiomatic way to justify a choice." },
+          { phrase: "Das lohnt sich für mich.", meaning: "That's worth it for me.", pronunciation: "dahs lohnt zikh für mikh", register: "casual", note: "Idiomatic way to justify a choice." },
         ],
         languageNote: {
           title: "'Günstiger' vs. 'Billiger'",
@@ -491,7 +492,8 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.check_ticket_validity",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
+    tutorRole: "the station agent",
     roleplayBrief:
       "You already have a ticket for an earlier train and want to know if it still works for the next departure — or whether you need a seat reservation or supplement.",
     practiceSteps: [
@@ -504,11 +506,11 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       "Ask whether they have a flexible ticket or a discount fare, then explain if a quick stamp/exchange is needed.",
     locales: {
       fr: {
-        setting: "Platform check-in at Gare de l'Est, Paris",
+        setting: "The platform check-in at Gare de l'Est, Paris",
         keyPhrases: [
-          { phrase: "Est-ce que mon billet est valable pour le prochain train ?", meaning: "Is my ticket valid for the next train?", pronunciation: "ehs kuh mohn bee-YAY ay vah-LAH-bluh poor luh proh-SHAHN trahn", register: "core", note: "Valable is the exact word for ticket validity." },
-          { phrase: "Faut-il payer un supplément ?", meaning: "Do I need to pay a supplement?", pronunciation: "foh-teel pay-YAY uhn soo-play-MAHN", register: "follow-up", note: "Checks for hidden fees." },
-          { phrase: "Est-ce que je dois réserver une place ?", meaning: "Do I have to reserve a seat?", pronunciation: "ehs kuh zhuh dwah ray-zair-VAY oon plahs", register: "follow-up", note: "Important on French TGVs!" },
+          { phrase: "Est-ce que mon billet est valable pour le prochain train ?", meaning: "Is my ticket valid for the next train?", pronunciation: "ehs kuh mohn bee-YAY ay vah-LAH-bluh poor luh proh-SHAN tran", register: "core", note: "Valable is the exact word for ticket validity." },
+          { phrase: "Faut-il payer un supplément ?", meaning: "Do I need to pay a supplement?", pronunciation: "foh-teel pay-YAY uhn sü-play-MAHN", register: "follow-up", note: "Checks for hidden fees." },
+          { phrase: "Est-ce que je dois réserver une place ?", meaning: "Do I have to reserve a seat?", pronunciation: "ehs kuh zhuh dwah ray-zair-VAY ün plahs", register: "follow-up", note: "Important on French TGVs!" },
           { phrase: "Merci, je vais l’échanger au guichet.", meaning: "Thanks, I'll exchange it at the counter.", pronunciation: "mehr-SEE zhuh vay lay-shahn-ZHAY oh gee-SHAY", register: "follow-up", note: "Confirms your next step." },
         ],
         languageNote: {
@@ -525,9 +527,9 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
         ],
       },
       de: {
-        setting: "Platform entrance at Düsseldorf Hauptbahnhof",
+        setting: "The platform entrance at Düsseldorf Hauptbahnhof",
         keyPhrases: [
-          { phrase: "Gilt mein Ticket für den nächsten Zug?", meaning: "Is my ticket valid for the next train?", pronunciation: "gilt mine TIK-et foor dayn NEKH-sten tsook", register: "core", note: "Gelten ('to be valid') → gilt is super concise and native." },
+          { phrase: "Gilt meine Fahrkarte auch für den nächsten Zug?", meaning: "Is my ticket valid for the next train?", pronunciation: "gilt MY-neh FAR-kar-teh owkh für dayn NEKH-sten tsook", register: "core", note: "Gelten ('to be valid') → gilt is super concise and native. Ticket works too: Gilt mein Ticket…?" },
           { phrase: "Ist mein Ticket zuggebunden?", meaning: "Is my ticket tied to a specific train?", pronunciation: "ist mine TIK-et TSOOK-geh-boon-den", register: "follow-up", note: "Key Deutsche Bahn vocabulary!" },
           { phrase: "Muss ich einen Aufpreis zahlen?", meaning: "Do I have to pay a surcharge?", pronunciation: "moos ikh EYE-nen OWF-price TSAH-len", register: "follow-up", note: "Checks for extra cost." },
           { phrase: "Super, dann nehme ich den nächsten!", meaning: "Great, then I'll take the next one!", pronunciation: "ZOO-per dahn NAY-meh ikh dayn NEKH-sten", register: "follow-up", note: "Confirms your plan." },
@@ -546,7 +548,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
         ],
       },
       es: {
-        setting: "Boarding gate at Seville Santa Justa station",
+        setting: "The boarding gate at Seville Santa Justa station",
         keyPhrases: [
           { phrase: "¿Mi billete sirve para el próximo tren?", meaning: "Is my ticket valid for the next train?", pronunciation: "mee bee-YEH-teh SEER-beh PAH-rah ehl PROHK-see-moh trehn", register: "core", note: "Servir para is the most natural way to ask if something works/is valid." },
           { phrase: "¿Tengo que pagar alguna diferencia?", meaning: "Do I have to pay any price difference?", pronunciation: "TEHN-goh keh pah-GAR ahl-GOO-nah dee-feh-REHN-syah", register: "follow-up", note: "Asks about extra fees." },
@@ -572,7 +574,8 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.request_change",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
+    tutorRole: "the reservations agent",
     roleplayBrief:
       "Your plans shifted and you need to move a train or hotel reservation to a different day or time. Make the request politely using conditional phrasing, provide the new date/time, and confirm the updated booking.",
     practiceSteps: [
@@ -588,7 +591,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
         setting: "A hotel & travel reservations desk in Nice",
         keyPhrases: [
           { phrase: "Est-ce que je pourrais changer ma réservation ?", meaning: "Could I change my reservation?", pronunciation: "ehs kuh zhuh poo-RAY shahn-ZHAY mah ray-zair-vah-SYOHN", register: "core", note: "Je pourrais (conditional) is the gold standard of French politeness." },
-          { phrase: "Je voudrais la décaler à vendredi matin.", meaning: "I'd like to move it to Friday morning.", pronunciation: "zhuh voo-DRAY lah day-kah-LAY ah vahn-druh-DEE mah-TAHN", register: "follow-up", note: "Décaler ('to shift/reschedule') sounds very native!" },
+          { phrase: "Je voudrais la décaler à vendredi matin.", meaning: "I'd like to move it to Friday morning.", pronunciation: "zhuh voo-DRAY lah day-kah-LAY ah vahn-druh-DEE mah-TAN", register: "follow-up", note: "Décaler ('to shift/reschedule') sounds very native!" },
           { phrase: "Est-ce qu’il y a des frais de modification ?", meaning: "Is there a change fee?", pronunciation: "ehs keel yah day fray duh moh-dee-fee-kah-SYOHN", register: "follow-up", note: "Practical B1 question." },
           { phrase: "Parfait, merci de confirmer le nouvel horaire.", meaning: "Perfect, thanks for confirming the new time.", pronunciation: "par-FAY mehr-SEE duh kohn-feer-MAY luh noo-vel oh-RAIR", register: "polite", note: "Wraps up smoothly." },
         ],
@@ -653,7 +656,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.confirm_new_plan",
     moduleNumber: 3,
     estimatedMinutes: 8,
-    levelLabel: "Advanced · B1",
+    levelLabel: "Intermediate · B1",
     roleplayBrief:
       "The station agent gives you a multi-step reroute with a transfer city, departure time, and platform. Repeat the full plan back in your own words to confirm every detail is right.",
     practiceSteps: [
@@ -668,10 +671,10 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       fr: {
         setting: "The rebooking desk at Gare de Lyon",
         keyPhrases: [
-          { phrase: "Si j’ai bien compris, je dois changer à Lyon.", meaning: "If I understood correctly, I need to transfer in Lyon.", pronunciation: "see zhay byahn kohm-PREE zhuh dwah shahn-ZHAY ah lyohn", register: "core", note: "Classic B1 paraphrasing opener." },
-          { phrase: "Donc je pars à 15h et j’ai 12 minutes pour la correspondance ?", meaning: "So I leave at 3 PM and have 12 minutes for the transfer?", pronunciation: "dohnk zhuh par ah kahnz ur ay zhay dooz mee-NOOT poor lah koh-rehs-pohn-DAHNS", register: "follow-up", note: "Verifies timing cleanly." },
-          { phrase: "Et mon nouveau siège est en voiture 4 ?", meaning: "And my new seat is in coach 4?", pronunciation: "ay mohn noo-VOH syehzh ay ahn vwah-TOOR kah-truh", register: "follow-up", note: "Checks a practical detail." },
-          { phrase: "Tout est noté, merci infiniment !", meaning: "Everything is noted, thank you so much!", pronunciation: "too tay noh-TAY mehr-SEE ahn-fee-nee-MAHN", register: "polite", note: "Polished closing." },
+          { phrase: "Si j’ai bien compris, je dois changer à Lyon.", meaning: "If I understood correctly, I need to transfer in Lyon.", pronunciation: "see zhay byan kohm-PREE zhuh dwah shahn-ZHAY ah lyohn", register: "core", note: "Classic B1 paraphrasing opener." },
+          { phrase: "Donc je pars à 15h et j’ai 12 minutes pour la correspondance ?", meaning: "So I leave at 3 PM and have 12 minutes for the transfer?", pronunciation: "dohnk zhuh par ah kanz ur ay zhay dooz mee-NÜT poor lah koh-rehs-pohn-DAHNS", register: "follow-up", note: "Verifies timing cleanly." },
+          { phrase: "Et mon nouveau siège est en voiture 4 ?", meaning: "And my new seat is in coach 4?", pronunciation: "ay mohn noo-VOH syehzh ay ahn vwah-TÜR kah-truh", register: "follow-up", note: "Checks a practical detail." },
+          { phrase: "Tout est noté, merci infiniment !", meaning: "Everything is noted, thank you so much!", pronunciation: "too tay noh-TAY mehr-SEE an-fee-nee-MAHN", register: "polite", note: "Polished closing." },
         ],
         languageNote: {
           title: "Paraphrasing with 'Si j’ai bien compris…'",
@@ -689,26 +692,26 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
       de: {
         setting: "The DB service point in Frankfurt",
         keyPhrases: [
-          { phrase: "Wenn ich es richtig verstanden habe, muss ich in Köln umsteigen.", meaning: "If I understood correctly, I need to transfer in Cologne.", pronunciation: "ven ikh ehs RIKH-tikh fair-SHTAHN-den HAH-beh moos ikh in kurln OOM-shty-gen", register: "core", note: "Umsteigen = to transfer/change trains." },
-          { phrase: "Also Abfahrt um 15 Uhr von Gleis 6?", meaning: "So departure at 3 PM from platform 6?", pronunciation: "AHL-zoh AHP-fahrt oom foonf-tsayn oor fon glice zeks", register: "follow-up", note: "Quick confirmation with Also." },
+          { phrase: "Wenn ich Sie richtig verstanden habe, muss ich in Köln umsteigen.", meaning: "If I understood you correctly, I need to transfer in Cologne.", pronunciation: "ven ikh zee RIKH-tikh fair-SHTAHN-den HAH-beh moos ikh in kurln OOM-shty-gen", register: "core", note: "Umsteigen = to transfer/change trains." },
+          { phrase: "Also Abfahrt um 15 Uhr von Gleis 6?", meaning: "So departure at 3 PM from platform 6?", pronunciation: "AHL-zoh AHP-fahrt oom fünf-tsayn oor fon glice zeks", register: "follow-up", note: "Quick confirmation with Also." },
           { phrase: "Wie viel Zeit habe ich zum Umsteigen?", meaning: "How much time do I have to transfer?", pronunciation: "vee feel tsite HAH-beh ikh tsoom OOM-shty-gen", register: "follow-up", note: "Smart follow-up question." },
           { phrase: "Alles notiert, vielen Dank!", meaning: "All noted, many thanks!", pronunciation: "AH-les noh-TEERT FEE-len dahnk", register: "polite", note: "Clean wrap-up." },
         ],
         languageNote: {
           title: "Verb-comma-verb with 'Wenn…'",
           explanation:
-            "When a sentence starts with Wenn (if), the subordinate verb goes to the comma, and the main clause's verb comes immediately after: Wenn ich es richtig verstanden habe, muss ich in Köln umsteigen.",
+            "When a sentence starts with Wenn (if), the subordinate verb goes to the comma, and the main clause's verb comes immediately after: Wenn ich Sie richtig verstanden habe, muss ich in Köln umsteigen.",
           tip: "Umsteigen (transfer), einsteigen (board), and aussteigen (get off) are the three golden German transit verbs!",
         },
         sampleDialogue: [
           { speaker: "tutor", text: "Sie nehmen den ICE um 14 Uhr 30 von Gleis 6 und steigen in Köln um.", translation: "You take the ICE at 2:30 PM from platform 6 and transfer in Cologne." },
-          { speaker: "learner", text: "Wenn ich es richtig verstanden habe, fahre ich um 14 Uhr 30 und muss in Köln umsteigen.", translation: "If I understood correctly, I leave at 2:30 and need to transfer in Cologne." },
+          { speaker: "learner", text: "Wenn ich Sie richtig verstanden habe, fahre ich um 14 Uhr 30 und muss in Köln umsteigen.", translation: "If I understood you correctly, I leave at 2:30 and need to transfer in Cologne." },
           { speaker: "tutor", text: "Genau! Sie haben dort 15 Minuten Zeit. Gleis 6 ist hier rechts.", translation: "Exactly! You have 15 minutes there. Platform 6 is right here on the right." },
           { speaker: "learner", text: "Super, Gleis 6 und 15 Minuten in Köln. Vielen Dank!", translation: "Great, platform 6 and 15 minutes in Cologne. Many thanks!" },
         ],
       },
       es: {
-        setting: "Customer care desk at Madrid Atocha",
+        setting: "The customer care desk at Valencia Joaquín Sorolla station",
         keyPhrases: [
           { phrase: "Si he entendido bien, tengo que hacer transbordo en Madrid.", meaning: "If I understood correctly, I need to transfer in Madrid.", pronunciation: "see eh ehn-tehn-DEE-doh byehn TEHN-goh keh ah-SEHR trahns-BOR-doh ehn mah-DREED", register: "core", note: "Hacer transbordo = to transfer trains." },
           { phrase: "Entonces salgo a las tres desde la vía 4, ¿verdad?", meaning: "So I leave at three from track 4, right?", pronunciation: "ehn-TOHN-sehs SAHL-goh ah lahs trehs DEHS-deh lah BEE-ah KWAH-troh behr-DAHD", register: "follow-up", note: "Checks time and track." },
@@ -734,25 +737,26 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
     skillKey: "m03.travel_roleplay",
     moduleNumber: 3,
     estimatedMinutes: 10,
-    levelLabel: "Advanced · B1 Capstone",
+    levelLabel: "Intermediate · B1 Capstone",
+    tutorRole: "the station agent",
     roleplayBrief:
       "Course Capstone! You missed your train due to a delay and need to get to your destination tonight. Explain the problem, ask about the next departure and ticket validity, compare options if offered, and repeat the final plan back to confirm.",
     practiceSteps: [
       "Explain that you missed your train and why",
       "Ask about the next departure and whether your ticket is still valid",
       "Clarify or compare options with the agent",
-      "Repeat the full new itinerary back to confirm and thank them",
+      "Repeat the full new itinerary back to confirm and say thanks",
     ],
     twistPrompt:
       "Offer two alternatives (a faster train with a transfer vs. a later direct bus/train) and give a clear departure time & platform so they weigh, choose, and confirm back.",
     locales: {
       fr: {
-        setting: "Full station recovery at Gare de Lyon, Paris",
+        setting: "Sorting out a missed train at the Gare de Lyon station desk, Paris",
         keyPhrases: [
-          { phrase: "J’ai raté mon train. Je peux prendre le suivant ?", meaning: "I missed my train. Can I take the next one?", pronunciation: "zhay rah-TAY mohn trahn zhuh puh PRAHN-druh luh swee-VAHN", register: "core", note: "Opens the recovery smoothly." },
+          { phrase: "J’ai raté mon train. Je peux prendre le suivant ?", meaning: "I missed my train. Can I take the next one?", pronunciation: "zhay rah-TAY mohn tran zhuh puh PRAHN-druh luh swee-VAHN", register: "core", note: "Opens the recovery smoothly." },
           { phrase: "Est-ce que mon billet est encore valable ?", meaning: "Is my ticket still valid?", pronunciation: "ehs kuh mohn bee-YAY ay ahn-KOR vah-LAH-bluh", register: "follow-up", note: "Checks validity right away." },
-          { phrase: "Je préfère le train plus rapide, même avec un changement.", meaning: "I prefer the faster train, even with a transfer.", pronunciation: "zhuh pray-FAIR luh trahn ploo rah-PEED mem ah-VEK uhn shahnzh-MAHN", register: "follow-up", note: "Weighs options like a B1 speaker." },
-          { phrase: "Si j’ai bien compris, départ à 16h20 voie 5. Merci beaucoup !", meaning: "If I understood right, departure at 4:20 PM track 5. Thank you!", pronunciation: "see zhay byahn kohm-PREE day-PAR ah sayz ur vahn vwah sahnk mehr-SEE boh-KOO", register: "polite", note: "Confirms the full plan." },
+          { phrase: "Je préfère le train plus rapide, même avec un changement.", meaning: "I prefer the faster train, even with a transfer.", pronunciation: "zhuh pray-FAIR luh tran plü rah-PEED mem ah-VEK uhn shahnzh-MAHN", register: "follow-up", note: "Weighs options like a B1 speaker." },
+          { phrase: "Si j’ai bien compris, départ à 16h20 voie 5. Merci beaucoup !", meaning: "If I understood right, departure at 4:20 PM track 5. Thank you!", pronunciation: "see zhay byan kohm-PREE day-PAR ah sayz ur van vwah sank mehr-SEE boh-KOO", register: "polite", note: "Confirms the full plan." },
         ],
         languageNote: {
           title: "Putting your whole B1 toolkit together",
@@ -768,12 +772,12 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
         ],
       },
       de: {
-        setting: "Full station recovery at Berlin Hauptbahnhof",
+        setting: "Sorting out a missed train at the Berlin Hauptbahnhof station desk",
         keyPhrases: [
           { phrase: "Ich habe meinen Zug verpasst. Kann ich den nächsten nehmen?", meaning: "I missed my train. Can I take the next one?", pronunciation: "ikh HAH-beh MY-nen tsook fair-PAHST kahn ikh dayn NEKH-sten NAY-men", register: "core", note: "Clear B1 opener." },
-          { phrase: "Gilt mein Ticket dafür noch?", meaning: "Is my ticket still valid for that?", pronunciation: "gilt mine TIK-et dah-FOOR nokh", register: "follow-up", note: "Dafür ('for that') avoids repeating the noun!" },
+          { phrase: "Gilt mein Ticket dafür noch?", meaning: "Is my ticket still valid for that?", pronunciation: "gilt mine TIK-et dah-FÜR nokh", register: "follow-up", note: "Dafür ('for that') avoids repeating the noun!" },
           { phrase: "Der direkte Zug ist bequemer, also nehme ich den.", meaning: "The direct train is more comfortable, so I'll take that one.", pronunciation: "dair dee-REK-teh tsook ist beh-KVAY-mer AHL-zoh NAY-meh ikh dayn", register: "follow-up", note: "Clean reasoning and choice." },
-          { phrase: "Wenn ich es richtig verstanden habe, Gleis 7 um 16 Uhr 15.", meaning: "If I understood correctly, platform 7 at 4:15 PM.", pronunciation: "ven ikh ehs RIKH-tikh fair-SHTAHN-den HAH-beh glice ZEE-ben oom zekhs-tsayn oor foonf-tsayn", register: "polite", note: "Confirms every detail." },
+          { phrase: "Wenn ich es richtig verstanden habe, Gleis 7 um 16 Uhr 15.", meaning: "If I understood correctly, platform 7 at 4:15 PM.", pronunciation: "ven ikh ehs RIKH-tikh fair-SHTAHN-den HAH-beh glice ZEE-ben oom zekhs-tsayn oor fünf-tsayn", register: "polite", note: "Confirms every detail." },
         ],
         languageNote: {
           title: "Sounding fluent with 'also' and 'dafür'",
@@ -789,7 +793,7 @@ export const MODULE_3_GUIDES: readonly LessonSkillBlueprint[] = [
         ],
       },
       es: {
-        setting: "Full station recovery at Atocha Station, Madrid",
+        setting: "Sorting out a missed train at the Atocha Station desk, Madrid",
         keyPhrases: [
           { phrase: "He perdido mi tren. ¿Puedo tomar el siguiente?", meaning: "I missed my train. Can I take the next one?", pronunciation: "eh pehr-DEE-doh mee trehn PWEH-doh toh-MAR ehl see-GYEHN-teh", register: "core", note: "Direct, calm opener." },
           { phrase: "¿Mi billete sigue siendo válido?", meaning: "Is my ticket still valid?", pronunciation: "mee bee-YEH-teh SEE-geh SYEHN-doh BAH-lee-doh", register: "follow-up", note: "Sigue siendo = continues to be / is still." },

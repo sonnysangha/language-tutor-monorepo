@@ -1,6 +1,6 @@
 {
   "lessonKey": "es.m03.missed_connection",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "es",
   "moduleNumber": 3,
   "position": 4,
@@ -10,7 +10,7 @@
   "objective": "Explain why you missed a connection",
   "examplePhrase": "Perdí mi conexión porque mi tren se retrasó.",
   "englishMeaning": "I missed my connection because my train was delayed.",
-  "pronunciationCue": "pehr-DEE mee koh-nehk-SYOHN POHR-keh mee trehn seh reh-trah-SOH",
+  "pronunciationCue": "pehr-DEE mee koh-nehk-SYOHN POR-keh mee trehn seh reh-trah-SOH",
   "referenceAudio": {
     "file": "content/media/es/es.m03.missed_connection.wav",
     "sha256": "1f722012e5a1a888687deab0a3aa87942d4ddf9b722ad24f68e15537c8aec8fa",

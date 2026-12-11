@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m01.say_name",
-  "revisionNumber": 1,
+  "revisionNumber": 3,
   "trackSlug": "fr",
   "moduleNumber": 1,
   "position": 2,
@@ -17,7 +17,7 @@
     "mimeType": "audio/wav"
   },
   "tutorConfig": {
-    "opener": "Bonjour ! Je m’appelle Sally. Et toi ?",
+    "opener": "Bonsoir ! Je m’appelle Sally. Et toi ?",
     "acceptableVariants": [
       "Je m'appelle",
       "Moi c'est",

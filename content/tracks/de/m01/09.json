@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m01.say_goodbye",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 1,
   "position": 9,
@@ -10,7 +10,7 @@
   "objective": "Say goodbye",
   "examplePhrase": "Tschüss!",
   "englishMeaning": "Goodbye!",
-  "pronunciationCue": "chooss",
+  "pronunciationCue": "chüss",
   "referenceAudio": {
     "file": "content/media/de/de.m01.say_goodbye.wav",
     "sha256": "233478413f7b40bb8f582e3edeed57158930220908a8303519e11a4380f7ae90",

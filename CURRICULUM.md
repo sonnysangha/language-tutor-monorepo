@@ -18,7 +18,7 @@ Three modules per language. Each module has ten lessons, for 30 per track and 90
 | 2 | 2. Ask for the price | Ça coûte combien ? | Wie viel kostet das? | ¿Cuánto cuesta? |
 | 2 | 3. Ask to see the menu | Vous avez un menu ? | Haben Sie eine Speisekarte? | ¿Tiene un menú? |
 | 2 | 4. Ask for a recommendation | Qu’est-ce que vous recommandez ? | Was empfehlen Sie? | ¿Qué recomienda? |
-| 2 | 5. Ask for a different size | Vous avez une taille plus petite ? | Haben Sie eine kleinere Größe? | ¿Tiene una talla más pequeña? |
+| 2 | 5. Ask for a different size | Vous avez une taille plus petite ? | Haben Sie eine kleinere Größe? | ¿Tiene un tamaño más pequeño? |
 | 2 | 6. Check an ingredient | Il y a du lait dedans ? | Ist da Milch drin? | ¿Lleva leche? |
 | 2 | 7. Choose between two drinks | Je préfère le thé. | Ich nehme lieber Tee. | Prefiero el té. |
 | 2 | 8. Say where you’ll have your order | Sur place, s’il vous plaît. | Zum Hiertrinken, bitte. | Para tomar aquí, por favor. |

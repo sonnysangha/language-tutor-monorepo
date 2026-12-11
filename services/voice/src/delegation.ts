@@ -153,18 +153,58 @@ export async function handleDelegatedToolCall(
   ctx.send({ type: "response.create" });
 }
 
-export function attachOpenAISideband(options: SidebandOptions): SidebandHandle {
+/** The slice of a `ws` WebSocket the sideband uses, so tests can inject a fake socket. */
+export interface SidebandSocket {
+  readonly readyState: number;
+  send(data: string): void;
+  close(code?: number, reason?: string): void;
+  on(event: "open", listener: () => void): unknown;
+  on(event: "message", listener: (data: { toString(): string }) => void): unknown;
+  on(event: "error", listener: (error: Error) => void): unknown;
+  on(event: "close", listener: (code: number, reason: { toString(): string }) => void): unknown;
+}
+
+export type SidebandSocketFactory = (url: string, options: { headers: Record<string, string>; handshakeTimeout: number }) => SidebandSocket;
+
+export const SIDEBAND_HANDSHAKE_TIMEOUT_MS = 10_000;
+/** Backoff between reconnect attempts after the sideband drops; the sideband gives up after the last one. */
+export const SIDEBAND_RECONNECT_DELAYS_MS = [250, 1_000, 2_000, 4_000, 8_000];
+/** Outbound frames buffered while reconnecting (tool outputs computed during a blip). */
+const MAX_PENDING_FRAMES = 32;
+
+/**
+ * Attach to a GPT-Live session's sideband WebSocket. The sideband is where the delegated
+ * `complete_lesson` / `navigate_lesson` tool calls arrive, so a dropped socket is reconnected with
+ * bounded backoff (keeping `handledCallIds`, so a redelivered call is not applied twice) and frames
+ * sent while it is down are buffered and flushed on reconnect. When every reconnect fails,
+ * `onClosed` fires once so the owner can end the call cleanly. `close()` is the intentional
+ * shutdown: it never reconnects and never calls `onClosed`.
+ */
+export function attachOpenAISideband(options: SidebandOptions & {
+  createSocket?: SidebandSocketFactory;
+  reconnectDelaysMs?: number[];
+  handshakeTimeoutMs?: number;
+}): SidebandHandle {
   const url = `wss://api.openai.com/v1/live/sessions/${encodeURIComponent(
     options.providerSessionId
   )}/attach`;
-
-  const ws = new WebSocket(url, {
-    headers: {
-      Authorization: `Bearer ${options.openaiApiKey}`,
-    },
-  });
+  const createSocket: SidebandSocketFactory = options.createSocket ??
+    ((socketUrl, socketOptions) => new WebSocket(socketUrl, socketOptions) as unknown as SidebandSocket);
+  const reconnectDelays = options.reconnectDelaysMs ?? SIDEBAND_RECONNECT_DELAYS_MS;
+  const handshakeTimeout = options.handshakeTimeoutMs ?? SIDEBAND_HANDSHAKE_TIMEOUT_MS;
+  const logBase = {
+    attemptId: options.attemptId,
+    lessonKey: options.lessonKey,
+    providerSessionId: options.providerSessionId,
+  };
 
   const handledCallIds = new Set<string>();
+  const pending: string[] = [];
+  let ws: SidebandSocket;
+  let closedByOwner = false;
+  let gaveUp = false;
+  let failedAttempts = 0;
+  let reconnectTimer: NodeJS.Timeout | undefined;
   let nextOperation: Promise<unknown> = Promise.resolve();
   const enqueue = <T>(operation: () => Promise<T>) => {
     const running = nextOperation.then(operation);
@@ -173,44 +213,84 @@ export function attachOpenAISideband(options: SidebandOptions): SidebandHandle {
   };
 
   const send = (msg: Record<string, unknown>) => {
+    if (closedByOwner || gaveUp) return;
+    const frame = JSON.stringify(msg);
     if (ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify(msg));
+      ws.send(frame);
+    } else if (pending.length < MAX_PENDING_FRAMES) {
+      pending.push(frame);
+    } else {
+      options.onLog?.({ event: "voice.sideband_frame_dropped", ...logBase });
     }
   };
 
-  ws.on("message", (raw) => {
-    try {
-      const payload = JSON.parse(raw.toString()) as Record<string, unknown>;
-      const call = extractLessonToolCall(payload);
-      if (call && call.callId && !handledCallIds.has(call.callId)) {
-        handledCallIds.add(call.callId);
-        void enqueue(() => handleDelegatedToolCall(call, {
-          attemptId: options.attemptId,
-          clerkUserId: options.clerkUserId,
-          hasClerkProFeature: options.hasClerkProFeature,
-          convexClient: options.convexClient,
-          send,
-          onLog: options.onLog,
-        }));
-      }
-    } catch {
-      // Ignore non-JSON frames
-    }
-  });
-
-  ws.on("error", (err) => {
-    options.onLog?.({
-      event: "voice.sideband_error",
-      attemptId: options.attemptId,
-      lessonKey: options.lessonKey,
-      providerSessionId: options.providerSessionId,
-      message: err.message,
+  const connect = () => {
+    const socket = createSocket(url, {
+      headers: { Authorization: `Bearer ${options.openaiApiKey}` },
+      handshakeTimeout,
     });
-  });
+    ws = socket;
 
-  ws.on("close", () => {
-    options.onClosed?.();
-  });
+    socket.on("open", () => {
+      if (socket !== ws) return;
+      if (failedAttempts > 0) {
+        options.onLog?.({ event: "voice.sideband_reconnected", ...logBase, attempts: failedAttempts });
+      }
+      failedAttempts = 0;
+      for (const frame of pending.splice(0)) socket.send(frame);
+    });
+
+    socket.on("message", (raw) => {
+      try {
+        const payload = JSON.parse(raw.toString()) as Record<string, unknown>;
+        const call = extractLessonToolCall(payload);
+        if (call && call.callId && !handledCallIds.has(call.callId)) {
+          handledCallIds.add(call.callId);
+          void enqueue(() => handleDelegatedToolCall(call, {
+            attemptId: options.attemptId,
+            clerkUserId: options.clerkUserId,
+            hasClerkProFeature: options.hasClerkProFeature,
+            convexClient: options.convexClient,
+            send,
+            onLog: options.onLog,
+          }));
+        }
+      } catch {
+        // Ignore non-JSON frames
+      }
+    });
+
+    socket.on("error", (err) => {
+      options.onLog?.({ event: "voice.sideband_error", ...logBase, message: err.message });
+    });
+
+    socket.on("close", (code, reason) => {
+      if (socket !== ws || closedByOwner) return;
+      const delay = reconnectDelays[failedAttempts];
+      options.onLog?.({
+        event: "voice.sideband_closed",
+        ...logBase,
+        code,
+        reason: reason?.toString().slice(0, 200) ?? "",
+        willReconnect: delay !== undefined,
+      });
+      if (delay === undefined) {
+        gaveUp = true;
+        pending.length = 0;
+        options.onLog?.({ event: "voice.sideband_gave_up", ...logBase, attempts: failedAttempts });
+        options.onClosed?.();
+        return;
+      }
+      failedAttempts += 1;
+      reconnectTimer = setTimeout(() => {
+        reconnectTimer = undefined;
+        if (!closedByOwner) connect();
+      }, delay);
+      reconnectTimer.unref?.();
+    });
+  };
+
+  connect();
 
   return {
     navigate: (direction, fromLessonKey, callId, hasClerkProFeature, targetLessonKey) => enqueue(async () => {
@@ -233,6 +313,9 @@ export function attachOpenAISideband(options: SidebandOptions): SidebandHandle {
       return result;
     }),
     close: () => {
+      closedByOwner = true;
+      pending.length = 0;
+      if (reconnectTimer) clearTimeout(reconnectTimer);
       if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) {
         ws.close();
       }

@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m02.ask_price",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 2,
   "position": 2,
@@ -10,7 +10,7 @@
   "objective": "Ask for the price",
   "examplePhrase": "Ça coûte combien ?",
   "englishMeaning": "How much does that cost?",
-  "pronunciationCue": "sah koot kohm-BYAHN",
+  "pronunciationCue": "sah koot kohm-BYAN",
   "referenceAudio": {
     "file": "content/media/fr/fr.m02.ask_price.wav",
     "sha256": "a34068f40dd86df46c2457aa7e639b56f8fa8a824fa840bb5191caf509acc39e",

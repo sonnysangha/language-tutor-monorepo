@@ -1,6 +1,6 @@
 {
   "lessonKey": "de.m02.ask_price",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "de",
   "moduleNumber": 2,
   "position": 2,
@@ -10,7 +10,7 @@
   "objective": "Ask for the price",
   "examplePhrase": "Wie viel kostet das?",
   "englishMeaning": "How much does that cost?",
-  "pronunciationCue": "vee feel KOHS-tet dahs",
+  "pronunciationCue": "vee feel KOS-tet dahs",
   "referenceAudio": {
     "file": "content/media/de/de.m02.ask_price.wav",
     "sha256": "a848553402647040f493bbd042bec1219f86ef6be3dd9d318df0f581c921e180",

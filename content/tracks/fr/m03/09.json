@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m03.confirm_new_plan",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 3,
   "position": 9,
@@ -9,8 +9,8 @@
   "title": "Repeat the new plan back to confirm",
   "objective": "Repeat the new plan back to confirm",
   "examplePhrase": "Si j’ai bien compris, je dois changer à Lyon.",
-  "englishMeaning": "If I understood correctly, I need to transfer in Lyon / Cologne / Madrid.",
-  "pronunciationCue": "see zhay byahn kohm-PREE, zhuh dwah shahn-ZHAY ah lee-OHN",
+  "englishMeaning": "If I understood correctly, I need to transfer in Lyon.",
+  "pronunciationCue": "see zhay byan kohm-PREE zhuh dwah shahn-ZHAY ah lyohn",
   "referenceAudio": {
     "file": "content/media/fr/fr.m03.confirm_new_plan.wav",
     "sha256": "29d38871a07923e2ebae6107a5104989b288e6e0ea50b77a895d7659f585bee8",

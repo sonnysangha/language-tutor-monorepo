@@ -11,7 +11,7 @@ http.route({
   path: "/internal/tutor-chat/lesson",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireInternalAuth(request);
     if (denied) return denied;
     try {
       const { lessonKey, clerkUserId } = (await request.json()) as { lessonKey: string; clerkUserId: string };
@@ -29,7 +29,7 @@ http.route({
   path: "/internal/tutor-audio/claim",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireInternalAuth(request);
     if (denied) return denied;
     try {
       return Response.json(await ctx.runMutation(internal.tutorAudio.claimClip, await request.json()));
@@ -43,7 +43,7 @@ http.route({
   path: "/internal/tutor-audio/finish",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireInternalAuth(request);
     if (denied) return denied;
     try {
       const search = new URL(request.url).searchParams;
@@ -68,16 +68,46 @@ http.route({
   }),
 });
 
-function requireInternalAuth(request: Request): Response | null {
-  const expected = process.env.CONVEX_INTERNAL_SECRET;
-  const auth = request.headers.get("authorization");
-  if (!expected || auth !== `Bearer ${expected}`) {
-    return new Response(
-      JSON.stringify({ code: "AUTH_EXPIRED", message: "Unauthorized internal call." }),
-      { status: 401, headers: { "content-type": "application/json" } }
-    );
+function unauthorized(): Response {
+  return new Response(
+    JSON.stringify({ code: "AUTH_EXPIRED", message: "Unauthorized internal call." }),
+    { status: 401, headers: { "content-type": "application/json" } }
+  );
+}
+
+async function sha256(value: string): Promise<Uint8Array> {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
+}
+
+/** Compares two secrets in constant time by comparing fixed-length digests. */
+async function secretsMatch(provided: string, expected: string): Promise<boolean> {
+  const [a, b] = await Promise.all([sha256(provided), sha256(expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i]! ^ b[i]!;
+  return diff === 0;
+}
+
+async function requireBearer(request: Request, expected: string | undefined): Promise<Response | null> {
+  const auth = request.headers.get("authorization") ?? "";
+  if (!expected || !auth.startsWith("Bearer ")) return unauthorized();
+  return (await secretsMatch(auth.slice("Bearer ".length), expected)) ? null : unauthorized();
+}
+
+/** Voice worker routes: CONVEX_INTERNAL_SECRET. */
+function requireInternalAuth(request: Request): Promise<Response | null> {
+  return requireBearer(request, process.env.CONVEX_INTERNAL_SECRET);
+}
+
+/**
+ * Catalog admin routes use their own CONVEX_SEED_SECRET (held only by the
+ * operator seed script), so a leaked voice-worker secret cannot rewrite the catalog.
+ */
+function requireSeedAuth(request: Request): Promise<Response | null> {
+  const seedSecret = process.env.CONVEX_SEED_SECRET;
+  if (seedSecret && seedSecret === process.env.CONVEX_INTERNAL_SECRET) {
+    return Promise.resolve(unauthorized());
   }
-  return null;
+  return requireBearer(request, seedSecret);
 }
 
 // The worker authenticates the caller. Convex checks the current subscription
@@ -144,7 +174,7 @@ http.route({
   path: "/internal/attempts/start-voice",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireInternalAuth(request);
     if (denied) return denied;
     try {
       const { attemptId, clerkUserId } = (await request.json()) as {
@@ -168,7 +198,7 @@ http.route({
   path: "/internal/attempts/mark-live",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireInternalAuth(request);
     if (denied) return denied;
     try {
       const body = (await request.json()) as {
@@ -193,7 +223,7 @@ http.route({
   path: "/internal/attempts/end",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireInternalAuth(request);
     if (denied) return denied;
     try {
       const body = (await request.json()) as {
@@ -222,7 +252,7 @@ http.route({
   path: "/internal/attempts/navigate-lesson",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireInternalAuth(request);
     if (denied) return denied;
     try {
       const { attemptId, clerkUserId, direction, callId, fromLessonKey, targetLessonKey } = (await request.json()) as {
@@ -249,7 +279,7 @@ http.route({
   path: "/internal/progress/tutor-complete",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireInternalAuth(request);
     if (denied) return denied;
     try {
       const body = (await request.json()) as {
@@ -281,7 +311,7 @@ http.route({
   path: "/internal/catalog/seed-upload-url",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireSeedAuth(request);
     if (denied) return denied;
     const uploadUrl = await ctx.runMutation(
       internal.catalog.generateSeedUploadUrl,
@@ -298,7 +328,7 @@ http.route({
   path: "/internal/catalog/publish-lesson",
   method: "POST",
   handler: httpAction(async (ctx, request) => {
-    const denied = requireInternalAuth(request);
+    const denied = await requireSeedAuth(request);
     if (denied) return denied;
     try {
       const body = (await request.json()) as {
@@ -371,5 +401,72 @@ http.route({
     }
   }),
 });
+
+// Clerk Billing webhook (Svix-signed). Any subscription event triggers a fresh
+// Clerk lookup for that user, so a cancelled or lapsed plan relocks promptly.
+http.route({
+  path: "/webhooks/clerk-billing",
+  method: "POST",
+  handler: httpAction(async (ctx, request) => {
+    const secret = process.env.CLERK_WEBHOOK_SIGNING_SECRET;
+    if (!secret) {
+      return new Response("Webhook signing secret is not configured.", { status: 503 });
+    }
+    const body = await request.text();
+    const valid = await verifySvixSignature(secret, request.headers, body);
+    if (!valid) return new Response("Invalid signature.", { status: 400 });
+
+    let event: { type?: string; data?: Record<string, unknown> };
+    try {
+      event = JSON.parse(body) as typeof event;
+    } catch {
+      return new Response("Invalid JSON.", { status: 400 });
+    }
+    const type = event.type ?? "";
+    if (!type.startsWith("subscription") && !type.startsWith("subscriptionItem")) {
+      return new Response(null, { status: 204 });
+    }
+    const clerkUserId = billingEventUserId(event.data);
+    if (clerkUserId) {
+      await ctx.scheduler.runAfter(0, internal.entitlementsNode.refreshEntitlementForClerkUser, {
+        clerkUserId,
+      });
+    }
+    return new Response(null, { status: 204 });
+  }),
+});
+
+function billingEventUserId(data: Record<string, unknown> | undefined): string | null {
+  if (!data) return null;
+  const payer = data.payer as Record<string, unknown> | undefined;
+  const candidates = [payer?.user_id, payer?.userId, data.payer_id, data.user_id];
+  for (const candidate of candidates) {
+    if (typeof candidate === "string" && candidate.startsWith("user_")) return candidate;
+  }
+  return null;
+}
+
+const SVIX_TOLERANCE_SECONDS = 5 * 60;
+
+async function verifySvixSignature(secret: string, headers: Headers, body: string): Promise<boolean> {
+  const id = headers.get("svix-id");
+  const timestamp = headers.get("svix-timestamp");
+  const signatures = headers.get("svix-signature");
+  if (!id || !timestamp || !signatures) return false;
+  const ts = Number(timestamp);
+  if (!Number.isFinite(ts) || Math.abs(Date.now() / 1000 - ts) > SVIX_TOLERANCE_SECONDS) return false;
+
+  const keyBytes = Uint8Array.from(atob(secret.replace(/^whsec_/, "")), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(
+    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${id}.${timestamp}.${body}`))
+  );
+  const expected = btoa(String.fromCharCode(...mac));
+  for (const part of signatures.split(" ")) {
+    const [version, signature] = part.split(",");
+    if (version === "v1" && signature && (await secretsMatch(signature, expected))) return true;
+  }
+  return false;
+}
 
 export default http;

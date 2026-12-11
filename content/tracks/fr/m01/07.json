@@ -1,6 +1,6 @@
 {
   "lessonKey": "fr.m01.ask_origin",
-  "revisionNumber": 1,
+  "revisionNumber": 2,
   "trackSlug": "fr",
   "moduleNumber": 1,
   "position": 7,
@@ -10,7 +10,7 @@
   "objective": "Ask where someone is from",
   "examplePhrase": "Tu viens d’où ?",
   "englishMeaning": "Where are you from?",
-  "pronunciationCue": "too vyahn DOO",
+  "pronunciationCue": "tü vyan doo",
   "referenceAudio": {
     "file": "content/media/fr/fr.m01.ask_origin.wav",
     "sha256": "3d515600d3e6b6e58afe0dfa9487c8423f8bc3a4ec7e0281329e6f1d5f275fa3",

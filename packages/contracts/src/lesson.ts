@@ -1,7 +1,16 @@
 import { z } from "zod";
+import { TRACK_SLUGS } from "./lesson-meta.js";
 
-export const TrackSlugSchema = z.enum(["fr", "de", "es"]);
-export type TrackSlug = z.infer<typeof TrackSlugSchema>;
+export {
+  MODULE_CEFR_LEVELS,
+  MODULE_TITLES,
+  TRACK_METADATA,
+  TRACK_SLUGS,
+  type TrackMeta,
+  type TrackSlug,
+} from "./lesson-meta.js";
+
+export const TrackSlugSchema = z.enum(TRACK_SLUGS);
 
 export const AccessTierSchema = z.enum(["free", "pro"]);
 export type AccessTier = z.infer<typeof AccessTierSchema>;
@@ -74,16 +83,3 @@ export const TrackMetaSchema = z.object({
   displayName: z.string().min(1),
   sortOrder: z.number().int().min(1),
 });
-export type TrackMeta = z.infer<typeof TrackMetaSchema>;
-
-export const TRACK_METADATA: readonly TrackMeta[] = [
-  { slug: "fr", locale: "fr-FR", displayName: "French", sortOrder: 1 },
-  { slug: "de", locale: "de-DE", displayName: "German", sortOrder: 2 },
-  { slug: "es", locale: "es-ES", displayName: "Spanish", sortOrder: 3 },
-] as const;
-
-export const MODULE_TITLES: Record<1 | 2 | 3, string> = {
-  1: "Beginner",
-  2: "Intermediate",
-  3: "Advanced",
-};
